@@ -67,9 +67,10 @@ export function AuthForm({ mode, nextPath }: AuthFormProps) {
     setErrorMsg(null);
     const supabase = createClient();
     const origin = window.location.origin;
-    const redirectTo = `${origin}/auth/callback?next=${encodeURIComponent(
-      nextPath || '/times'
-    )}`;
+    if (nextPath && nextPath.startsWith('/')) {
+      document.cookie = `futnaldos_next=${encodeURIComponent(nextPath)}; path=/; max-age=600; SameSite=Lax`;
+    }
+    const redirectTo = `${origin}/auth/callback`;
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: { redirectTo },

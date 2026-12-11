@@ -1,0 +1,3397 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FutNaldos — Design System v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       FUTNALDOS DESIGN SYSTEM v1.0 — DESIGN TOKENS
+       Tema: Arcade Gamificado Vibrante | Light-first ("Dia de Jogo") + Dark ("Estádio Noturno")
+       ========================================================================== */
+    :root {
+      /* Brand Palette — Gramado Arcade */
+      --fn-green-500: #58CC02;
+      --fn-green-600: #46A302;
+      --fn-green-400: #7AE626;
+      --fn-green-100: #E7F9D6;
+      --fn-green-text: #2D6A00;
+
+      --fn-gold-500: #FFC800;
+      --fn-gold-600: #D99B00;
+      --fn-gold-400: #FFD94D;
+      --fn-gold-100: #FFF7D6;
+      --fn-gold-text: #855B00;
+
+      --fn-sky-500: #1CB0F6;
+      --fn-sky-600: #1489C4;
+      --fn-sky-400: #55C8FF;
+      --fn-sky-100: #DFF4FF;
+      --fn-sky-text: #0B5D87;
+
+      --fn-purple-500: #A855F7;
+      --fn-purple-600: #7E22CE;
+      --fn-purple-400: #C084FC;
+      --fn-purple-100: #F3E8FF;
+      --fn-purple-text: #6B21A8;
+
+      --fn-coral-500: #FF4B4B;
+      --fn-coral-600: #D62828;
+      --fn-coral-400: #FF7676;
+      --fn-coral-100: #FFE4E4;
+      --fn-coral-text: #A61B1B;
+
+      --fn-orange-500: #FF9600;
+      --fn-orange-600: #CC7600;
+      --fn-orange-100: #FFF0D6;
+
+      /* Light Surfaces ("Dia de Jogo") */
+      --bg-canvas: #F5F8FC;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EDF2F8;
+      --bg-elevated: #FFFFFF;
+      --bg-code: #141C2B;
+
+      --text-primary: #1E293B;
+      --text-secondary: #52637A;
+      --text-muted: #7F90A6;
+      --text-inverse: #FFFFFF;
+
+      --border-default: #DAE3EE;
+      --border-strong: #C2CFE0;
+      --border-ledge: #CFD9E6;
+
+      /* Rarity System */
+      --rarity-common-bg: linear-gradient(155deg, #F8FAFC 0%, #E2E8F0 100%);
+      --rarity-common-border: #94A3B8;
+      --rarity-common-edge: #64748B;
+
+      --rarity-rare-bg: linear-gradient(155deg, #E0F5FF 0%, #7DD3FC 55%, #1CB0F6 100%);
+      --rarity-rare-border: #0284C7;
+      --rarity-rare-edge: #0369A1;
+
+      --rarity-epic-bg: linear-gradient(155deg, #F3E8FF 0%, #C084FC 50%, #7E22CE 100%);
+      --rarity-epic-border: #9333EA;
+      --rarity-epic-edge: #581C87;
+
+      --rarity-legend-bg: linear-gradient(155deg, #FFF7CC 0%, #FFD633 45%, #FF9600 100%);
+      --rarity-legend-border: #E5A000;
+      --rarity-legend-edge: #B45309;
+
+      /* Typography */
+      --font-display: 'Fredoka', 'Arial Rounded MT Bold', system-ui, sans-serif;
+      --font-body: 'Nunito', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+      /* Radii */
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-xl: 28px;
+      --radius-pill: 9999px;
+
+      /* Tactile 3D Shadows */
+      --shadow-card: 0 4px 0 var(--border-ledge);
+      --shadow-card-hover: 0 6px 0 var(--border-ledge);
+      --shadow-float: 0 12px 28px rgba(15, 23, 42, 0.12), 0 4px 0 var(--border-ledge);
+
+      /* Motion */
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+      /* Layout */
+      --sidebar-width: 268px;
+      --topbar-height: 68px;
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #0F172A;
+      --bg-surface: #182338;
+      --bg-subtle: #21304C;
+      --bg-elevated: #1E2C46;
+      --bg-code: #090E1A;
+
+      --text-primary: #F8FAFC;
+      --text-secondary: #B0C2DA;
+      --text-muted: #7C92B0;
+
+      --border-default: #2B3D5E;
+      --border-strong: #3B527B;
+      --border-ledge: #0A101E;
+
+      --fn-green-100: rgba(88, 204, 2, 0.16);
+      --fn-green-text: #8FF242;
+      --fn-gold-100: rgba(255, 200, 0, 0.16);
+      --fn-gold-text: #FFD94D;
+      --fn-sky-100: rgba(28, 176, 246, 0.16);
+      --fn-sky-text: #6CD1FF;
+      --fn-purple-100: rgba(168, 85, 247, 0.18);
+      --fn-purple-text: #D8B4FE;
+      --fn-coral-100: rgba(255, 75, 75, 0.17);
+      --fn-coral-text: #FF8787;
+      --fn-orange-100: rgba(255, 150, 0, 0.18);
+
+      --shadow-card: 0 4px 0 #09101E;
+      --shadow-card-hover: 0 6px 0 #09101E;
+      --shadow-float: 0 16px 36px rgba(0, 0, 0, 0.45), 0 4px 0 #09101E;
+    }
+
+    /* ==========================================================================
+       RESET & BASE
+       ========================================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topbar-height) + 24px); }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.5;
+      transition: background 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, .font-display { font-family: var(--font-display); letter-spacing: -0.01em; margin: 0; }
+    p { margin: 0; }
+    button, input, select { font-family: inherit; }
+    code, pre, .font-mono { font-family: var(--font-mono); }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* ==========================================================================
+       APP SHELL (TOPBAR + SIDEBAR + MAIN)
+       ========================================================================== */
+    .ds-topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--topbar-height);
+      background: var(--bg-surface);
+      border-bottom: 2px solid var(--border-default);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 100;
+      gap: 16px;
+    }
+    .ds-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+    .ds-brand-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ds-version-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--fn-green-100);
+      color: var(--fn-green-text);
+      border: 1.5px solid var(--fn-green-500);
+    }
+    .ds-topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ds-sidebar {
+      position: fixed;
+      top: var(--topbar-height);
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-width);
+      background: var(--bg-surface);
+      border-right: 2px solid var(--border-default);
+      padding: 20px 14px 32px;
+      overflow-y: auto;
+      z-index: 90;
+    }
+    .ds-nav-group {
+      margin-bottom: 18px;
+    }
+    .ds-nav-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding: 0 12px 6px;
+    }
+    .ds-nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 14px;
+      border: 2px solid transparent;
+      transition: all 0.15s var(--ease-snappy);
+      margin-bottom: 3px;
+    }
+    .ds-nav-link:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+    .ds-nav-link.active {
+      background: var(--fn-sky-100);
+      color: var(--fn-sky-text);
+      border-color: var(--fn-sky-500);
+    }
+    .ds-nav-dot {
+      width: 10px; height: 10px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .ds-main {
+      margin-left: var(--sidebar-width);
+      padding: calc(var(--topbar-height) + 32px) 40px 96px;
+      max-width: 1320px;
+    }
+
+    .ds-section {
+      margin-bottom: 72px;
+    }
+    .ds-section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--border-default);
+    }
+    .ds-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--fn-green-text);
+      background: var(--fn-green-100);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 8px;
+    }
+    .ds-section-title {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+    .ds-section-desc {
+      color: var(--text-secondary);
+      font-size: 15px;
+      font-weight: 600;
+      max-width: 720px;
+      margin-top: 6px;
+    }
+
+    .ds-subsection-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 28px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       CARDS & GRIDS
+       ========================================================================== */
+    .fn-card {
+      background: var(--bg-surface);
+      border: 2px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 20px;
+      transition: transform 0.18s var(--ease-spring), box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .fn-card-interactive:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card-hover);
+      border-color: var(--border-strong);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .grid-auto { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+    .flex-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+    /* ==========================================================================
+       TACTILE 3D ARCADE BUTTONS
+       ========================================================================== */
+    .fn-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.01em;
+      padding: 11px 20px;
+      border-radius: 14px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      user-select: none;
+      text-decoration: none;
+      transition: transform 0.1s var(--ease-snappy), box-shadow 0.1s var(--ease-snappy), filter 0.15s ease;
+      position: relative;
+    }
+    .fn-btn:hover:not(:disabled) { filter: brightness(1.04); }
+    .fn-btn:active:not(:disabled), .fn-btn.is-pressed {
+      transform: translateY(3px);
+    }
+    .fn-btn:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+      filter: grayscale(0.4);
+    }
+
+    /* Variants */
+    .fn-btn-primary {
+      background: var(--fn-green-500);
+      color: #FFFFFF;
+      border-color: var(--fn-green-600);
+      box-shadow: 0 4px 0 var(--fn-green-600);
+    }
+    .fn-btn-primary:active:not(:disabled) { box-shadow: 0 1px 0 var(--fn-green-600); }
+
+    .fn-btn-sky {
+      background: var(--fn-sky-500);
+      color: #FFFFFF;
+      border-color: var(--fn-sky-600);
+      box-shadow: 0 4px 0 var(--fn-sky-600);
+    }
+    .fn-btn-sky:active:not(:disabled) { box-shadow: 0 1px 0 var(--fn-sky-600); }
+
+    .fn-btn-gold {
+      background: var(--fn-gold-500);
+      color: #3A2500;
+      border-color: var(--fn-gold-600);
+      box-shadow: 0 4px 0 var(--fn-gold-600);
+    }
+    .fn-btn-gold:active:not(:disabled) { box-shadow: 0 1px 0 var(--fn-gold-600); }
+
+    .fn-btn-coral {
+      background: var(--fn-coral-500);
+      color: #FFFFFF;
+      border-color: var(--fn-coral-600);
+      box-shadow: 0 4px 0 var(--fn-coral-600);
+    }
+    .fn-btn-coral:active:not(:disabled) { box-shadow: 0 1px 0 var(--fn-coral-600); }
+
+    .fn-btn-purple {
+      background: var(--fn-purple-500);
+      color: #FFFFFF;
+      border-color: var(--fn-purple-600);
+      box-shadow: 0 4px 0 var(--fn-purple-600);
+    }
+    .fn-btn-purple:active:not(:disabled) { box-shadow: 0 1px 0 var(--fn-purple-600); }
+
+    .fn-btn-outline {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+      box-shadow: 0 4px 0 var(--border-ledge);
+    }
+    .fn-btn-outline:active:not(:disabled) { box-shadow: 0 1px 0 var(--border-ledge); }
+
+    .fn-btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      border-color: transparent;
+      box-shadow: none;
+    }
+    .fn-btn-ghost:hover:not(:disabled) { background: var(--bg-subtle); color: var(--text-primary); }
+
+    /* Sizes */
+    .fn-btn-sm { font-size: 13px; padding: 7px 13px; border-radius: 11px; }
+    .fn-btn-lg { font-size: 17px; padding: 14px 26px; border-radius: 16px; }
+    .fn-btn-icon { width: 42px; height: 42px; padding: 0; border-radius: 13px; }
+
+    /* Loading spinner */
+    .fn-spinner {
+      width: 16px; height: 16px;
+      border: 2.5px solid rgba(255,255,255,0.35);
+      border-top-color: currentColor;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ==========================================================================
+       BADGES, PILLS & CHIPS
+       ========================================================================== */
+    .fn-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 2px solid transparent;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+    .fn-badge-green { background: var(--fn-green-100); color: var(--fn-green-text); border-color: var(--fn-green-500); }
+    .fn-badge-gold { background: var(--fn-gold-100); color: var(--fn-gold-text); border-color: var(--fn-gold-500); }
+    .fn-badge-sky { background: var(--fn-sky-100); color: var(--fn-sky-text); border-color: var(--fn-sky-500); }
+    .fn-badge-purple { background: var(--fn-purple-100); color: var(--fn-purple-text); border-color: var(--fn-purple-500); }
+    .fn-badge-coral { background: var(--fn-coral-100); color: var(--fn-coral-text); border-color: var(--fn-coral-500); }
+    .fn-badge-neutral { background: var(--bg-subtle); color: var(--text-secondary); border-color: var(--border-default); }
+
+    /* ==========================================================================
+       FORM CONTROLS
+       ========================================================================== */
+    .fn-field { display: flex; flex-direction: column; gap: 6px; }
+    .fn-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .fn-input {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 2px solid var(--border-default);
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 15px;
+      font-weight: 700;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .fn-input:focus {
+      background: var(--bg-surface);
+      border-color: var(--fn-sky-500);
+      box-shadow: 0 0 0 4px rgba(28, 176, 246, 0.18);
+    }
+    .fn-input.is-error {
+      border-color: var(--fn-coral-500);
+      box-shadow: 0 0 0 4px rgba(255, 75, 75, 0.14);
+    }
+    .fn-input.is-success {
+      border-color: var(--fn-green-500);
+      box-shadow: 0 0 0 4px rgba(88, 204, 2, 0.14);
+    }
+    .fn-hint { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+    .fn-hint.is-error { color: var(--fn-coral-500); }
+    .fn-hint.is-success { color: var(--fn-green-600); }
+
+    /* Position chips & segmented presence */
+    .fn-chip {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border-default);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      box-shadow: 0 3px 0 var(--border-ledge);
+      cursor: pointer;
+      transition: all 0.12s var(--ease-snappy);
+    }
+    .fn-chip:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--border-ledge); }
+    .fn-chip.active {
+      background: var(--fn-sky-500);
+      color: #fff;
+      border-color: var(--fn-sky-600);
+      box-shadow: 0 3px 0 var(--fn-sky-600);
+    }
+
+    .fn-segmented {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 2px solid var(--border-default);
+      border-radius: 15px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .fn-seg-btn {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 11px;
+      border: 2px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .fn-seg-btn.active-yes { background: var(--fn-green-500); color: #fff; border-color: var(--fn-green-600); box-shadow: 0 2px 0 var(--fn-green-600); }
+    .fn-seg-btn.active-maybe { background: var(--fn-gold-500); color: #3A2500; border-color: var(--fn-gold-600); box-shadow: 0 2px 0 var(--fn-gold-600); }
+    .fn-seg-btn.active-no { background: var(--fn-coral-500); color: #fff; border-color: var(--fn-coral-600); box-shadow: 0 2px 0 var(--fn-coral-600); }
+    .fn-seg-btn.active-default { background: var(--bg-surface); color: var(--text-primary); border-color: var(--border-strong); box-shadow: 0 2px 0 var(--border-ledge); }
+
+    /* Score Stepper */
+    .fn-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-subtle);
+      border: 2px solid var(--border-default);
+      border-radius: 16px;
+      padding: 6px;
+    }
+    .fn-stepper-val {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      min-width: 34px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Switch */
+    .fn-switch {
+      position: relative;
+      width: 52px;
+      height: 30px;
+      border-radius: var(--radius-pill);
+      background: var(--border-strong);
+      border: 2px solid var(--border-strong);
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+      padding: 0;
+    }
+    .fn-switch::after {
+      content: "";
+      position: absolute;
+      top: 2px; left: 2px;
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 2px 0 rgba(0,0,0,0.2);
+      transition: transform 0.2s var(--ease-spring);
+    }
+    .fn-switch[aria-checked="true"] {
+      background: var(--fn-green-500);
+      border-color: var(--fn-green-600);
+    }
+    .fn-switch[aria-checked="true"]::after {
+      transform: translateX(22px);
+    }
+
+    /* ==========================================================================
+       HERO BANNER
+       ========================================================================== */
+    .ds-hero {
+      background: linear-gradient(135deg, #22C55E 0%, #58CC02 45%, #1CB0F6 100%);
+      border: 3px solid #2D8A00;
+      border-radius: var(--radius-xl);
+      box-shadow: 0 7px 0 #2D8A00;
+      padding: 36px;
+      color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+    .ds-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.2) 2px, transparent 2px);
+      background-size: 22px 22px;
+      pointer-events: none;
+    }
+    .ds-hero-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .ds-hero h1 {
+      font-size: 44px;
+      line-height: 1.06;
+      text-shadow: 0 3px 0 rgba(0, 0, 0, 0.22);
+      margin-bottom: 12px;
+    }
+    .ds-hero p {
+      font-size: 16px;
+      font-weight: 700;
+      opacity: 0.96;
+      max-width: 580px;
+      margin-bottom: 20px;
+    }
+    .ds-hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .ds-hero-pill {
+      background: rgba(15, 23, 42, 0.22);
+      backdrop-filter: blur(6px);
+      border: 2px solid rgba(255,255,255,0.35);
+      border-radius: 14px;
+      padding: 8px 14px;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       SWATCHES & FOUNDATIONS
+       ========================================================================== */
+    .swatch-card {
+      background: var(--bg-surface);
+      border: 2px solid var(--border-default);
+      border-radius: 16px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.14s var(--ease-spring);
+      text-align: left;
+      padding: 0;
+      width: 100%;
+    }
+    .swatch-card:hover { transform: translateY(-3px); }
+    .swatch-card:active { transform: translateY(1px); }
+    .swatch-color {
+      height: 76px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 8px;
+    }
+    .swatch-copy-hint {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      background: rgba(0,0,0,0.45);
+      color: #fff;
+      padding: 2px 7px;
+      border-radius: 6px;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+    .swatch-card:hover .swatch-copy-hint { opacity: 1; }
+    .swatch-info { padding: 10px 12px; }
+    .swatch-name { font-family: var(--font-display); font-size: 14px; font-weight: 700; color: var(--text-primary); }
+    .swatch-meta { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+    .type-row {
+      display: grid;
+      grid-template-columns: 200px 1fr 180px;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 2px dashed var(--border-default);
+    }
+    .type-row:last-child { border-bottom: none; }
+
+    /* Motion demos */
+    .motion-card {
+      cursor: pointer;
+      text-align: center;
+      padding: 20px 14px;
+    }
+    @keyframes fnPopBounce {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.16) rotate(-3deg); }
+      70% { transform: scale(0.95) rotate(2deg); }
+      100% { transform: scale(1) rotate(0); }
+    }
+    @keyframes fnGoalShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px) rotate(-4deg); }
+      40% { transform: translateX(8px) rotate(4deg); }
+      60% { transform: translateX(-6px) rotate(-2deg); }
+      80% { transform: translateX(6px) rotate(2deg); }
+    }
+    @keyframes fnXpPulse {
+      0% { box-shadow: 0 0 0 0 rgba(88,204,2,0.7); }
+      70% { box-shadow: 0 0 0 18px rgba(88,204,2,0); }
+      100% { box-shadow: 0 0 0 0 rgba(88,204,2,0); }
+    }
+    .anim-pop { animation: fnPopBounce 0.55s var(--ease-spring); }
+    .anim-shake { animation: fnGoalShake 0.45s ease; }
+    .anim-pulse { animation: fnXpPulse 0.8s ease; }
+
+    /* ==========================================================================
+       GAMIFICATION SIGNATURE COMPONENTS
+       ========================================================================== */
+    /* Evolutive Player Card */
+    .player-card {
+      width: 248px;
+      border-radius: 24px;
+      padding: 14px;
+      position: relative;
+      overflow: hidden;
+      border: 3px solid var(--rarity-legend-border);
+      box-shadow: 0 7px 0 var(--rarity-legend-edge), 0 14px 28px rgba(0,0,0,0.16);
+      color: #1E293B;
+      transition: transform 0.25s var(--ease-spring), box-shadow 0.25s ease;
+    }
+    .player-card:hover { transform: translateY(-4px) rotate(-0.6deg); }
+    .player-card::after {
+      content: "";
+      position: absolute;
+      top: -60%; left: -60%;
+      width: 60%; height: 220%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.42), transparent);
+      transform: rotate(25deg);
+      transition: left 0.6s ease;
+      pointer-events: none;
+    }
+    .player-card:hover::after { left: 130%; }
+
+    .player-card.rarity-common {
+      background: var(--rarity-common-bg);
+      border-color: var(--rarity-common-border);
+      box-shadow: 0 7px 0 var(--rarity-common-edge);
+      color: #1E293B;
+    }
+    .player-card.rarity-rare {
+      background: var(--rarity-rare-bg);
+      border-color: var(--rarity-rare-border);
+      box-shadow: 0 7px 0 var(--rarity-rare-edge);
+      color: #082F49;
+    }
+    .player-card.rarity-epic {
+      background: var(--rarity-epic-bg);
+      border-color: var(--rarity-epic-border);
+      box-shadow: 0 7px 0 var(--rarity-epic-edge);
+      color: #FFFFFF;
+    }
+    .player-card.rarity-legend {
+      background: var(--rarity-legend-bg);
+      border-color: var(--rarity-legend-border);
+      box-shadow: 0 7px 0 var(--rarity-legend-edge);
+      color: #3A2200;
+    }
+    .pc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 6px;
+    }
+    .pc-ovr {
+      font-family: var(--font-display);
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 0.95;
+      font-variant-numeric: tabular-nums;
+    }
+    .pc-pos {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 8px;
+      background: rgba(0,0,0,0.16);
+      display: inline-block;
+      margin-top: 4px;
+    }
+    .pc-rarity-tag {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 9px;
+      border-radius: 99px;
+      background: rgba(255,255,255,0.85);
+      color: #1E293B;
+      border: 1.5px solid rgba(0,0,0,0.15);
+    }
+    .pc-avatar-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 4px 0 8px;
+    }
+    .pc-name {
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .pc-nickname {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+      opacity: 0.82;
+      margin-bottom: 10px;
+    }
+    .pc-stats {
+      background: rgba(255,255,255,0.88);
+      color: #1E293B;
+      border-radius: 14px;
+      padding: 10px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      text-align: center;
+      border: 2px solid rgba(0,0,0,0.08);
+    }
+    .pc-stat-label { font-size: 10px; font-weight: 900; color: #64748B; }
+    .pc-stat-val { font-family: var(--font-display); font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .pc-lvl-bar {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 900;
+    }
+    .pc-lvl-track {
+      flex: 1;
+      height: 8px;
+      background: rgba(0,0,0,0.18);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .pc-lvl-fill {
+      height: 100%;
+      background: #FFFFFF;
+      border-radius: 99px;
+      transition: width 0.35s var(--ease-spring);
+    }
+
+    /* XP Progress Bar */
+    .xp-track {
+      height: 18px;
+      background: var(--bg-subtle);
+      border: 2px solid var(--border-default);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      position: relative;
+    }
+    .xp-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--fn-green-500), var(--fn-green-400));
+      border-radius: var(--radius-pill);
+      position: relative;
+      transition: width 0.45s var(--ease-spring);
+    }
+    .xp-fill::after {
+      content: "";
+      position: absolute;
+      top: 3px; left: 8px; right: 8px; height: 4px;
+      background: rgba(255,255,255,0.42);
+      border-radius: 99px;
+    }
+
+    /* Division Ladder */
+    .division-ladder {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+    .div-step {
+      text-align: center;
+      padding: 12px 8px;
+      border-radius: 16px;
+      background: var(--bg-subtle);
+      border: 2px solid var(--border-default);
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .div-step.unlocked {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--fn-green-500);
+    }
+    .div-step.current {
+      background: var(--fn-gold-100);
+      color: var(--fn-gold-text);
+      border-color: var(--fn-gold-500);
+      box-shadow: 0 4px 0 var(--fn-gold-600);
+      transform: translateY(-2px);
+    }
+
+    /* Voting Row */
+    .vote-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      background: var(--bg-subtle);
+      border: 2px solid var(--border-default);
+      border-radius: 14px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      text-align: left;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+    .vote-option:hover { border-color: var(--border-strong); transform: translateX(2px); }
+    .vote-option.voted {
+      background: var(--fn-gold-100);
+      border-color: var(--fn-gold-500);
+      box-shadow: 0 3px 0 var(--fn-gold-600);
+    }
+    .vote-option.voted-coral {
+      background: var(--fn-coral-100);
+      border-color: var(--fn-coral-500);
+      box-shadow: 0 3px 0 var(--fn-coral-600);
+    }
+    .vote-bar-bg {
+      height: 8px;
+      background: rgba(148,163,184,0.28);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 5px;
+    }
+    .vote-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.35s var(--ease-spring);
+    }
+
+    /* Achievement Badge */
+    .achievement-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 18px 14px;
+      border-radius: 18px;
+      background: var(--bg-surface);
+      border: 2px solid var(--border-default);
+      box-shadow: var(--shadow-card);
+    }
+    .achievement-card.locked {
+      opacity: 0.65;
+      filter: grayscale(0.75);
+      border-style: dashed;
+      box-shadow: none;
+    }
+    .achievement-medal {
+      width: 64px; height: 64px;
+      border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 10px;
+      border: 3px solid rgba(0,0,0,0.12);
+      font-size: 28px;
+    }
+
+    /* H2H Tug of War */
+    .h2h-bar {
+      display: flex;
+      height: 16px;
+      border-radius: 99px;
+      overflow: hidden;
+      border: 2px solid var(--border-default);
+      margin: 14px 0;
+    }
+
+    /* ==========================================================================
+       DOMAIN COMPONENTS (MATCHES, PODIUM, TABLES)
+       ========================================================================== */
+    .match-card {
+      background: var(--bg-surface);
+      border: 2px solid var(--border-default);
+      border-radius: 20px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+    .match-card-head {
+      padding: 10px 16px;
+      background: var(--bg-subtle);
+      border-bottom: 2px solid var(--border-default);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-secondary);
+    }
+    .match-scoreboard {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 16px;
+      text-align: center;
+    }
+    .match-score-box {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 700;
+      background: var(--bg-subtle);
+      border: 2px solid var(--border-default);
+      border-radius: 14px;
+      padding: 6px 16px;
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Podium */
+    .podium-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1fr;
+      align-items: end;
+      gap: 12px;
+      margin: 18px 0 20px;
+      padding: 0 8px;
+    }
+    .podium-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .podium-pedestal {
+      width: 100%;
+      border-radius: 16px 16px 10px 10px;
+      padding: 12px 8px;
+      margin-top: 8px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      border: 2px solid transparent;
+    }
+    .podium-1 { background: linear-gradient(180deg, #FFE066 0%, #FFC800 100%); border-color: #D99B00; color: #3A2500; min-height: 104px; box-shadow: 0 4px 0 #D99B00; }
+    .podium-2 { background: linear-gradient(180deg, #E2E8F0 0%, #CBD5E1 100%); border-color: #94A3B8; color: #1E293B; min-height: 82px; box-shadow: 0 4px 0 #94A3B8; }
+    .podium-3 { background: linear-gradient(180deg, #FED7AA 0%, #FB923C 100%); border-color: #C2410C; color: #431407; min-height: 68px; box-shadow: 0 4px 0 #C2410C; }
+
+    /* Table */
+    .fn-table-wrap {
+      overflow-x: auto;
+      border-radius: 16px;
+      border: 2px solid var(--border-default);
+      background: var(--bg-surface);
+    }
+    .fn-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    .fn-table th {
+      text-align: left;
+      padding: 11px 14px;
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border-bottom: 2px solid var(--border-default);
+    }
+    .fn-table td {
+      padding: 11px 14px;
+      border-bottom: 1.5px solid var(--border-default);
+      font-weight: 700;
+      vertical-align: middle;
+    }
+    .fn-table tr:last-child td { border-bottom: none; }
+    .fn-table tbody tr:hover { background: var(--bg-subtle); }
+
+    /* ==========================================================================
+       DEVICE PREVIEW FRAMES (WEB & MOBILE)
+       ========================================================================== */
+    .preview-stage {
+      background: var(--bg-subtle);
+      border: 2px solid var(--border-default);
+      border-radius: 24px;
+      padding: 24px;
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .web-frame {
+      flex: 1 1 620px;
+      max-width: 820px;
+      background: var(--bg-canvas);
+      border: 3px solid var(--border-strong);
+      border-radius: 20px;
+      box-shadow: var(--shadow-float);
+      overflow: hidden;
+    }
+    .web-frame-chrome {
+      background: var(--bg-surface);
+      border-bottom: 2px solid var(--border-default);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .chrome-dot { width: 11px; height: 11px; border-radius: 50%; }
+    .chrome-url {
+      margin-left: 8px;
+      flex: 1;
+      background: var(--bg-subtle);
+      border-radius: 8px;
+      padding: 4px 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .web-app-shell {
+      display: grid;
+      grid-template-columns: 185px 1fr;
+      min-height: 510px;
+    }
+    .web-app-side {
+      background: var(--bg-surface);
+      border-right: 2px solid var(--border-default);
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .web-app-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      border: 2px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+    }
+    .web-app-nav-item.active {
+      background: var(--fn-green-100);
+      color: var(--fn-green-text);
+      border-color: var(--fn-green-500);
+    }
+    .web-app-content {
+      padding: 18px;
+      overflow-y: auto;
+      max-height: 540px;
+    }
+
+    .mobile-frame {
+      width: 344px;
+      flex-shrink: 0;
+      background: var(--bg-canvas);
+      border: 8px solid #1E293B;
+      border-radius: 38px;
+      box-shadow: var(--shadow-float);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 620px;
+    }
+    .mobile-notch {
+      width: 110px;
+      height: 20px;
+      background: #1E293B;
+      border-radius: 0 0 14px 14px;
+      margin: 0 auto;
+    }
+    .mobile-header {
+      background: var(--bg-surface);
+      border-bottom: 2px solid var(--border-default);
+      padding: 8px 14px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .mobile-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+    }
+    .mobile-bottom-nav {
+      background: var(--bg-surface);
+      border-top: 2px solid var(--border-default);
+      padding: 6px 8px 10px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      text-align: center;
+    }
+    .mob-tab {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      padding: 4px 2px;
+    }
+    .mob-tab.active { color: var(--fn-green-500); }
+    .mob-fab {
+      width: 44px; height: 44px;
+      margin: -22px auto 0;
+      border-radius: 15px;
+      background: var(--fn-green-500);
+      color: #fff;
+      border: 2px solid var(--fn-green-600);
+      box-shadow: 0 4px 0 var(--fn-green-600);
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       MODAL & TOAST
+       ========================================================================== */
+    .fn-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 300;
+    }
+    .fn-modal-backdrop.open { display: flex; }
+    .fn-modal {
+      width: 100%;
+      max-width: 460px;
+      background: var(--bg-surface);
+      border: 3px solid var(--border-strong);
+      border-radius: 24px;
+      box-shadow: 0 8px 0 var(--border-ledge), 0 24px 48px rgba(0,0,0,0.35);
+      padding: 24px;
+      animation: fnPopBounce 0.35s var(--ease-spring);
+    }
+
+    .fn-toast-stack {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 400;
+      pointer-events: none;
+    }
+    .fn-toast {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 16px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 14px;
+      color: #fff;
+      border: 2px solid transparent;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.22), 0 10px 24px rgba(0,0,0,0.2);
+      animation: toastIn 0.3s var(--ease-spring);
+    }
+    .fn-toast-green { background: var(--fn-green-500); border-color: var(--fn-green-600); }
+    .fn-toast-gold { background: var(--fn-gold-500); color: #3A2500; border-color: var(--fn-gold-600); }
+    .fn-toast-sky { background: var(--fn-sky-500); border-color: var(--fn-sky-600); }
+    .fn-toast-coral { background: var(--fn-coral-500); border-color: var(--fn-coral-600); }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.92); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Code Export */
+    .code-block {
+      background: var(--bg-code);
+      color: #E2E8F0;
+      border: 2px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 20px;
+      overflow-x: auto;
+      font-size: 12.5px;
+      line-height: 1.65;
+      max-height: 460px;
+    }
+
+    /* Responsive adjustments for DS viewer itself */
+    .mobile-menu-btn { display: none; }
+    @media (max-width: 1024px) {
+      .ds-sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.22s ease;
+      }
+      .ds-sidebar.open { transform: translateX(0); box-shadow: var(--shadow-float); }
+      .ds-main { margin-left: 0; padding: calc(var(--topbar-height) + 24px) 18px 80px; }
+      .mobile-menu-btn { display: inline-flex; }
+      .ds-hero-inner { grid-template-columns: 1fr; }
+      .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .type-row { grid-template-columns: 1fr; gap: 6px; }
+      .division-ladder { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .ds-hero h1 { font-size: 32px; }
+      .web-app-shell { grid-template-columns: 1fr; }
+      .web-app-side { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ========================================================================
+       TOP BAR & SIDEBAR NAVIGATION
+       ======================================================================== -->
+  <header class="ds-topbar">
+    <div class="flex-row" style="gap:10px;">
+      <button class="fn-btn fn-btn-outline fn-btn-icon mobile-menu-btn" id="btnMenuToggle" aria-label="Abrir menu">☰</button>
+      <a href="#visao-geral" class="ds-brand">
+        <svg width="38" height="38" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M24 3L42 10V23C42 34.2 34.4 42.1 24 45C13.6 42.1 6 34.2 6 23V10L24 3Z" fill="#58CC02" stroke="#2D6A00" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M24 7L38 12.5V22.8C38 31.5 32 37.9 24 40.5V7Z" fill="#7AE626" opacity="0.45"/>
+          <circle cx="24" cy="24" r="10.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+          <polygon points="24,17 29,21 27,27 21,27 19,21" fill="#1E293B"/>
+          <path d="M24 13.5V17M29 21L33.5 19.5M27 27L30 31.5M21 27L18 31.5M19 21L14.5 19.5" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+          <path d="M18 9L24 6L30 9" stroke="#FFC800" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <div class="ds-brand-title">FutNaldos <span class="ds-version-pill">DS v1.0</span></div>
+          <div style="font-size:11px;font-weight:800;color:var(--text-muted);margin-top:1px;">Web &amp; Mobile Arcade Design System</div>
+        </div>
+      </a>
+    </div>
+
+    <div class="ds-topbar-actions">
+      <button class="fn-btn fn-btn-outline fn-btn-sm" id="btnThemeToggle" title="Alternar tema Claro / Escuro">
+        <span id="themeIcon">☀️</span>
+        <span id="themeLabel">Dia de Jogo</span>
+      </button>
+      <a href="#export-tokens" class="fn-btn fn-btn-primary fn-btn-sm">⚡ Tokens CSS</a>
+    </div>
+  </header>
+
+  <aside class="ds-sidebar" id="dsSidebar">
+    <div class="ds-nav-group">
+      <div class="ds-nav-label">01 · Marca &amp; Diretrizes</div>
+      <a class="ds-nav-link active" href="#visao-geral"><span class="ds-nav-dot" style="background:#58CC02;"></span>Visão Geral &amp; Voz</a>
+    </div>
+    <div class="ds-nav-group">
+      <div class="ds-nav-label">02 · Fundações</div>
+      <a class="ds-nav-link" href="#cores"><span class="ds-nav-dot" style="background:#FFC800;"></span>Cores &amp; Raridades</a>
+      <a class="ds-nav-link" href="#tipografia"><span class="ds-nav-dot" style="background:#1CB0F6;"></span>Tipografia</a>
+      <a class="ds-nav-link" href="#espacamento"><span class="ds-nav-dot" style="background:#A855F7;"></span>Grid, 3D &amp; Motion</a>
+      <a class="ds-nav-link" href="#ativos-svg"><span class="ds-nav-dot" style="background:#FF9600;"></span>Avatares &amp; Escudos</a>
+    </div>
+    <div class="ds-nav-group">
+      <div class="ds-nav-label">03 · Componentes Core</div>
+      <a class="ds-nav-link" href="#botoes"><span class="ds-nav-dot" style="background:#58CC02;"></span>Botões 3D &amp; Badges</a>
+      <a class="ds-nav-link" href="#controles"><span class="ds-nav-dot" style="background:#1CB0F6;"></span>Inputs, Placar &amp; Presença</a>
+      <a class="ds-nav-link" href="#navegacao-overlays"><span class="ds-nav-dot" style="background:#FF4B4B;"></span>Nav Web/Mobile &amp; Modais</a>
+    </div>
+    <div class="ds-nav-group">
+      <div class="ds-nav-label">04 · Kit Gamificação</div>
+      <a class="ds-nav-link" href="#cartinha-jogador"><span class="ds-nav-dot" style="background:#FFC800;"></span>Cartinha Evolutiva</a>
+      <a class="ds-nav-link" href="#xp-ligas"><span class="ds-nav-dot" style="background:#58CC02;"></span>XP, Ligas &amp; Streak</a>
+      <a class="ds-nav-link" href="#votacao-zoeira"><span class="ds-nav-dot" style="background:#FF4B4B;"></span>Votação MVP &amp; Bagre</a>
+      <a class="ds-nav-link" href="#conquistas-h2h"><span class="ds-nav-dot" style="background:#A855F7;"></span>Medalhas &amp; Rivalidade</a>
+    </div>
+    <div class="ds-nav-group">
+      <div class="ds-nav-label">05 · Pelada Híbrida</div>
+      <a class="ds-nav-link" href="#partidas-sumula"><span class="ds-nav-dot" style="background:#58CC02;"></span>Partidas &amp; Súmula Rápida</a>
+      <a class="ds-nav-link" href="#rankings-podio"><span class="ds-nav-dot" style="background:#FFC800;"></span>Rankings &amp; Pódio Top 3</a>
+      <a class="ds-nav-link" href="#gestao-sorteio"><span class="ds-nav-dot" style="background:#1CB0F6;"></span>Convite, Presença &amp; Sorteio</a>
+    </div>
+    <div class="ds-nav-group">
+      <div class="ds-nav-label">06 · Telas &amp; Código</div>
+      <a class="ds-nav-link" href="#preview-telas"><span class="ds-nav-dot" style="background:#A855F7;"></span>Preview Web + Mobile</a>
+      <a class="ds-nav-link" href="#export-tokens"><span class="ds-nav-dot" style="background:#FF9600;"></span>Tokens CSS Prontos</a>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       MAIN CONTENT
+       ======================================================================== -->
+  <main class="ds-main">
+
+    <!-- ======================================================================
+         01. VISÃO GERAL & PRINCÍPIOS DA MARCA
+         ====================================================================== -->
+    <section id="visao-geral" class="ds-section">
+      <div class="ds-hero">
+        <div class="ds-hero-inner">
+          <div>
+            <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,0.2);padding:5px 12px;border-radius:99px;font-family:var(--font-mono);font-size:12px;font-weight:700;margin-bottom:14px;">
+              ⚽ ARCADE GAMIFICADO VIBRANTE · WEB + MOBILE
+            </div>
+            <h1>Design System FutNaldos</h1>
+            <p>
+              A linguagem visual e interativa da pelada semanal mais competitiva (e resenheira) do Brasil.
+              Feito para transformar gols, assistências, presença e zoeira pós-jogo em uma experiência viciante.
+            </p>
+            <div class="ds-hero-stats">
+              <span class="ds-hero-pill">🎨 Light + Estádio Noturno</span>
+              <span class="ds-hero-pill">🃏 4 Níveis de Raridade</span>
+              <span class="ds-hero-pill">⚽ Modelo Pelada Híbrida</span>
+              <span class="ds-hero-pill">📱 Web + Mobile Ready</span>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:center;">
+            <!-- Mascote / Emblema FutNaldos -->
+            <svg width="210" height="210" viewBox="0 0 220 220" fill="none" aria-label="Emblema FutNaldos">
+              <circle cx="110" cy="110" r="96" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.5)" stroke-width="4" stroke-dasharray="10 8"/>
+              <path d="M110 22L184 52V106C184 152 153 185 110 198C67 185 36 152 36 106V52L110 22Z" fill="#FFC800" stroke="#7A4F00" stroke-width="6" stroke-linejoin="round"/>
+              <path d="M110 34L172 59V105C172 145 146 173 110 185C74 173 48 145 48 105V59L110 34Z" fill="#1CB0F6" stroke="#0B5D87" stroke-width="4"/>
+              <path d="M110 34L172 59V105C172 145 146 173 110 185V34Z" fill="#55C8FF" opacity="0.35"/>
+              <!-- Bola feliz arcade -->
+              <circle cx="110" cy="106" r="40" fill="#FFFFFF" stroke="#1E293B" stroke-width="5"/>
+              <polygon points="110,78 126,90 120,108 100,108 94,90" fill="#1E293B"/>
+              <circle cx="96" cy="115" r="5" fill="#1E293B"/>
+              <circle cx="124" cy="115" r="5" fill="#1E293B"/>
+              <circle cx="94.5" cy="113.5" r="1.8" fill="#FFFFFF"/>
+              <circle cx="122.5" cy="113.5" r="1.8" fill="#FFFFFF"/>
+              <path d="M99 125C103 132 117 132 121 125" stroke="#1E293B" stroke-width="4.5" stroke-linecap="round"/>
+              <circle cx="86" cy="121" r="4.5" fill="#FF7676" opacity="0.7"/>
+              <circle cx="134" cy="121" r="4.5" fill="#FF7676" opacity="0.7"/>
+              <!-- Coroa -->
+              <path d="M84 56L93 38L110 49L127 38L136 56Z" fill="#FFC800" stroke="#7A4F00" stroke-width="4" stroke-linejoin="round"/>
+              <!-- Faixa -->
+              <rect x="42" y="150" width="136" height="32" rx="12" fill="#58CC02" stroke="#2D6A00" stroke-width="4"/>
+              <text x="110" y="172" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka, sans-serif" font-weight="700" font-size="18">FUTNALDOS</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:24px;">
+        <div class="fn-card fn-card-interactive">
+          <div style="font-size:28px;margin-bottom:8px;">🎉</div>
+          <h3 style="font-size:19px;margin-bottom:6px;">Resenha &gt; Planilha</h3>
+          <p style="font-size:14px;color:var(--text-secondary);font-weight:600;">
+            Estatísticas sérias com cara de jogo. Cada gol, assistência e título de "Bagre da Rodada" precisa gerar risada e conversa no grupo do WhatsApp.
+          </p>
+        </div>
+        <div class="fn-card fn-card-interactive">
+          <div style="font-size:28px;margin-bottom:8px;">🕹️</div>
+          <h3 style="font-size:19px;margin-bottom:6px;">Tátil &amp; Recompensador</h3>
+          <p style="font-size:14px;color:var(--text-secondary);font-weight:600;">
+            Botões 3D com profundidade física, feedback instantâneo, barras de XP elásticas e cartinhas brilhantes que recompensam quem aparece toda semana.
+          </p>
+        </div>
+        <div class="fn-card fn-card-interactive">
+          <div style="font-size:28px;margin-bottom:8px;">⚡</div>
+          <h3 style="font-size:19px;margin-bottom:6px;">Clareza na Beira do Campo</h3>
+          <p style="font-size:14px;color:var(--text-secondary);font-weight:600;">
+            Alvos de toque grandes (mín. 44px), alto contraste no sol (Light) ou no society noturno (Dark) e súmula lançável com uma mão em 30 segundos.
+          </p>
+        </div>
+      </div>
+
+      <!-- Tom de Voz -->
+      <div class="fn-card">
+        <div class="flex-between" style="margin-bottom:14px;">
+          <div>
+            <h3 style="font-size:18px;">🗣️ Guia de Tom de Voz &amp; Microcopy (Resenha Brasileira)</h3>
+            <p style="font-size:13px;color:var(--text-secondary);font-weight:600;">Direto, bem-humorado e celebratório — nunca corporativo nem ofensivo.</p>
+          </div>
+          <span class="fn-badge fn-badge-gold">Tom: Amigo da Pelada</span>
+        </div>
+        <div class="fn-table-wrap">
+          <table class="fn-table">
+            <thead>
+              <tr>
+                <th>Contexto</th>
+                <th>❌ Evitar (Frio / Planilha)</th>
+                <th>✅ Usar no FutNaldos (Resenha Arcade)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Confirmar Presença</td>
+                <td style="color:var(--text-muted);">"Confirmar participação no evento"</td>
+                <td style="color:var(--fn-green-text);">"Bora pro racha! ⚽ Tô dentro"</td>
+              </tr>
+              <tr>
+                <td>Salvar Súmula</td>
+                <td style="color:var(--text-muted);">"Dados submetidos com sucesso"</td>
+                <td style="color:var(--fn-green-text);">"Apita o juiz! Súmula fechada e +120 XP na conta"</td>
+              </tr>
+              <tr>
+                <td>Votação Negativa</td>
+                <td style="color:var(--text-muted);">"Pior desempenho da partida"</td>
+                <td style="color:var(--fn-coral-text);">"🐟 Bagre da Rodada — Quem chutou pra lua hoje?"</td>
+              </tr>
+              <tr>
+                <td>Sem jogos ainda</td>
+                <td style="color:var(--text-muted);">"Nenhum registro encontrado"</td>
+                <td style="color:var(--fn-sky-text);">"Chuteira limpa demais! Lance o 1º jogo da galera"</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         02. FUNDAÇÕES — CORES & RARIDADES
+         ====================================================================== -->
+    <section id="cores" class="ds-section">
+      <div class="ds-section-header">
+        <div>
+          <span class="ds-kicker">02 · Fundações</span>
+          <h2 class="ds-section-title">Paleta Gramado Arcade &amp; Raridades</h2>
+          <p class="ds-section-desc">
+            Clique em qualquer cor abaixo para copiar o token CSS automaticamente. Alterne entre <strong>Dia de Jogo</strong> e <strong>Estádio Noturno</strong> no topo para ver as superfícies neutras adaptarem ao vivo.
+          </p>
+        </div>
+      </div>
+
+      <h3 class="ds-subsection-title">🎨 Cores de Marca &amp; Semânticas</h3>
+      <div class="grid-auto" id="brandSwatchGrid"></div>
+
+      <h3 class="ds-subsection-title">🧱 Superfícies &amp; Neutros (Reativos ao Tema Atual)</h3>
+      <div class="grid-auto" id="neutralSwatchGrid"></div>
+
+      <h3 class="ds-subsection-title">✨ Escala de Raridades &amp; Ligas</h3>
+      <div class="grid-4">
+        <div class="fn-card" style="background:var(--rarity-common-bg);border-color:var(--rarity-common-border);box-shadow:0 5px 0 var(--rarity-common-edge);color:#1E293B;">
+          <span class="fn-badge" style="background:#fff;color:#334155;border-color:#94A3B8;">COMUM · VÁRZEA</span>
+          <h4 style="font-size:19px;margin-top:10px;">Nível 1 – 9</h4>
+          <p style="font-size:13px;font-weight:700;opacity:0.8;margin-top:4px;">Início de jornada na pelada. Prata fosco limpo.</p>
+        </div>
+        <div class="fn-card" style="background:var(--rarity-rare-bg);border-color:var(--rarity-rare-border);box-shadow:0 5px 0 var(--rarity-rare-edge);color:#082F49;">
+          <span class="fn-badge" style="background:#fff;color:#0369A1;border-color:#0284C7;">RARA · SÉRIE C</span>
+          <h4 style="font-size:19px;margin-top:10px;">Nível 10 – 19</h4>
+          <p style="font-size:13px;font-weight:700;opacity:0.88;margin-top:4px;">Titular frequente. Azul Elétrico com brilho celeste.</p>
+        </div>
+        <div class="fn-card" style="background:var(--rarity-epic-bg);border-color:var(--rarity-epic-border);box-shadow:0 5px 0 var(--rarity-epic-edge);color:#FFFFFF;">
+          <span class="fn-badge" style="background:#fff;color:#6B21A8;border-color:#9333EA;">ÉPICA · SÉRIE A</span>
+          <h4 style="font-size:19px;margin-top:10px;">Nível 20 – 34</h4>
+          <p style="font-size:13px;font-weight:700;opacity:0.92;margin-top:4px;">Decide jogos. Roxo Épico com contraste vibrante.</p>
+        </div>
+        <div class="fn-card" style="background:var(--rarity-legend-bg);border-color:var(--rarity-legend-border);box-shadow:0 5px 0 var(--rarity-legend-edge);color:#3A2200;">
+          <span class="fn-badge" style="background:#fff;color:#92400E;border-color:#D97706;">LENDÁRIA · LENDA</span>
+          <h4 style="font-size:19px;margin-top:10px;">Nível 35+ / MVP</h4>
+          <p style="font-size:13px;font-weight:700;opacity:0.9;margin-top:4px;">Craque absoluto do grupo. Dourado Troféu holográfico.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         02B. TIPOGRAFIA
+         ====================================================================== -->
+    <section id="tipografia" class="ds-section">
+      <div class="ds-section-header">
+        <div>
+          <span class="ds-kicker">02 · Fundações</span>
+          <h2 class="ds-section-title">Tipografia</h2>
+          <p class="ds-section-desc">
+            <strong>Fredoka</strong> traz o carisma arredondado arcade para títulos, placares e botões; <strong>Nunito</strong> garante leitura impecável em listas e tabelas; <strong>JetBrains Mono</strong> alinha códigos de convite e tokens.
+          </p>
+        </div>
+      </div>
+
+      <div class="fn-card">
+        <div class="type-row">
+          <div>
+            <span class="fn-badge fn-badge-green">Display / Placar</span>
+            <div class="font-mono" style="font-size:11px;color:var(--text-muted);margin-top:6px;">Fredoka · 700 · 40px</div>
+          </div>
+          <div class="font-display tabular" style="font-size:40px;font-weight:700;line-height:1.1;">FUTNALDOS 5 × 4</div>
+          <div style="font-size:12px;color:var(--text-muted);font-weight:700;">Hero, placares, OVR da cartinha</div>
+        </div>
+        <div class="type-row">
+          <div>
+            <span class="fn-badge fn-badge-sky">Heading H1</span>
+            <div class="font-mono" style="font-size:11px;color:var(--text-muted);margin-top:6px;">Fredoka · 700 · 28px</div>
+          </div>
+          <div class="font-display" style="font-size:28px;font-weight:700;">Pelada de Quarta — Temporada 2026</div>
+          <div style="font-size:12px;color:var(--text-muted);font-weight:700;">Títulos de tela e modais</div>
+        </div>
+        <div class="type-row">
+          <div>
+            <span class="fn-badge fn-badge-purple">Heading H2 / Card</span>
+            <div class="font-mono" style="font-size:11px;color:var(--text-muted);margin-top:6px;">Fredoka · 700 · 20px</div>
+          </div>
+          <div class="font-display" style="font-size:20px;font-weight:700;">Artilharia &amp; Garçons da Galera</div>
+          <div style="font-size:12px;color:var(--text-muted);font-weight:700;">Cabeçalhos de seção e cards</div>
+        </div>
+        <div class="type-row">
+          <div>
+            <span class="fn-badge fn-badge-neutral">Body Strong</span>
+            <div class="font-mono" style="font-size:11px;color:var(--text-muted);margin-top:6px;">Nunito · 700 · 15px</div>
+          </div>
+          <div style="font-size:15px;font-weight:700;">Vitinho marcou 2 gols, deu 1 assistência e assumiu a liderança da Série A.</div>
+          <div style="font-size:12px;color:var(--text-muted);font-weight:700;">Corpo principal e resenha</div>
+        </div>
+        <div class="type-row">
+          <div>
+            <span class="fn-badge fn-badge-gold">Mono / Código</span>
+            <div class="font-mono" style="font-size:11px;color:var(--text-muted);margin-top:6px;">JetBrains Mono · 700 · 13px</div>
+          </div>
+          <div class="font-mono tabular" style="font-size:14px;font-weight:700;background:var(--bg-subtle);padding:6px 12px;border-radius:10px;display:inline-block;">CONVITE: FUT-9482 · 14G / 9A · 78% APR</div>
+          <div style="font-size:12px;color:var(--text-muted);font-weight:700;">Códigos, IDs e stats tabulares</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         02C. ESPAÇAMENTO, GRID WEB + MOBILE, ELEVAÇÃO 3D & MOTION
+         ====================================================================== -->
+    <section id="espacamento" class="ds-section">
+      <div class="ds-section-header">
+        <div>
+          <span class="ds-kicker">02 · Fundações</span>
+          <h2 class="ds-section-title">Espaçamento, Grid, Profundidade 3D &amp; Motion</h2>
+          <p class="ds-section-desc">
+            Base espacial de <strong>4px / 8px</strong>, cantos generosos e sombras sólidas de borda inferior que criam o efeito arcade físico sem poluir com blur excessivo.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:20px;">
+        <!-- Escala de Espaçamento -->
+        <div class="fn-card">
+          <h3 style="font-size:18px;margin-bottom:14px;">📐 Escala de Espaçamento (Base 4px)</h3>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div class="flex-row"><span class="font-mono" style="width:74px;font-size:12px;color:var(--text-muted);">space-1</span><div style="height:12px;width:4px;background:var(--fn-green-500);border-radius:4px;"></div><span class="font-mono" style="font-size:12px;">4px</span></div>
+            <div class="flex-row"><span class="font-mono" style="width:74px;font-size:12px;color:var(--text-muted);">space-2</span><div style="height:12px;width:8px;background:var(--fn-green-500);border-radius:4px;"></div><span class="font-mono" style="font-size:12px;">8px</span></div>
+            <div class="flex-row"><span class="font-mono" style="width:74px;font-size:12px;color:var(--text-muted);">space-3</span><div style="height:12px;width:12px;background:var(--fn-sky-500);border-radius:4px;"></div><span class="font-mono" style="font-size:12px;">12px</span></div>
+            <div class="flex-row"><span class="font-mono" style="width:74px;font-size:12px;color:var(--text-muted);">space-4</span><div style="height:12px;width:16px;background:var(--fn-sky-500);border-radius:4px;"></div><span class="font-mono" style="font-size:12px;">16px (Padding padrão)</span></div>
+            <div class="flex-row"><span class="font-mono" style="width:74px;font-size:12px;color:var(--text-muted);">space-6</span><div style="height:12px;width:24px;background:var(--fn-purple-500);border-radius:4px;"></div><span class="font-mono" style="font-size:12px;">24px (Gap cards)</span></div>
+            <div class="flex-row"><span class="font-mono" style="width:74px;font-size:12px;color:var(--text-muted);">space-8</span><div style="height:12px;width:32px;background:var(--fn-gold-500);border-radius:4px;"></div><span class="font-mono" style="font-size:12px;">32px (Seções)</span></div>
+            <div class="flex-row"><span class="font-mono" style="width:74px;font-size:12px;color:var(--text-muted);">space-12</span><div style="height:12px;width:48px;background:var(--fn-coral-500);border-radius:4px;"></div><span class="font-mono" style="font-size:12px;">48px (Hero)</span></div>
+          </div>
+        </div>
+
+        <!-- Arquitetura Responsiva Web + Mobile -->
+        <div class="fn-card">
+          <h3 style="font-size:18px;margin-bottom:14px;">📱 Grid Responsivo (Web + Mobile)</h3>
+          <div style="display:grid;grid-template-columns:1.35fr 0.65fr;gap:14px;align-items:stretch;">
+            <div style="background:var(--bg-subtle);border:2px solid var(--border-default);border-radius:14px;padding:10px;">
+              <div class="font-mono" style="font-size:11px;font-weight:700;color:var(--fn-sky-text);margin-bottom:8px;">WEB DESKTOP (≥1024px · 12 Cols)</div>
+              <div style="display:grid;grid-template-columns:44px 1fr 56px;gap:6px;height:110px;">
+                <div style="background:var(--fn-green-100);border:1.5px dashed var(--fn-green-500);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:var(--fn-green-text);">NAV</div>
+                <div style="background:var(--bg-surface);border:1.5px solid var(--border-strong);border-radius:8px;padding:6px;display:grid;grid-template-columns:1fr 1fr;gap:5px;">
+                  <div style="background:var(--fn-sky-100);border-radius:5px;"></div>
+                  <div style="background:var(--fn-gold-100);border-radius:5px;"></div>
+                  <div style="grid-column:span 2;background:var(--bg-subtle);border-radius:5px;"></div>
+                </div>
+                <div style="background:var(--fn-purple-100);border:1.5px dashed var(--fn-purple-500);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;color:var(--fn-purple-text);text-align:center;">STREAK<br/>&amp; XP</div>
+              </div>
+            </div>
+            <div style="background:var(--bg-subtle);border:2px solid var(--border-default);border-radius:14px;padding:10px;display:flex;flex-direction:column;">
+              <div class="font-mono" style="font-size:11px;font-weight:700;color:var(--fn-green-text);margin-bottom:8px;">MOBILE (4 Cols)</div>
+              <div style="flex:1;background:var(--bg-surface);border:1.5px solid var(--border-strong);border-radius:10px;padding:6px;display:flex;flex-direction:column;justify-content:space-between;gap:5px;">
+                <div style="height:14px;background:var(--fn-sky-100);border-radius:4px;"></div>
+                <div style="flex:1;background:var(--bg-subtle);border-radius:5px;"></div>
+                <div style="height:18px;background:var(--fn-green-100);border:1.5px solid var(--fn-green-500);border-radius:6px;font-size:9px;font-weight:900;color:var(--fn-green-text);display:flex;align-items:center;justify-content:center;">BOTTOM BAR + FAB</div>
+              </div>
+            </div>
+          </div>
+          <p style="font-size:12px;color:var(--text-muted);font-weight:700;margin-top:10px;">
+            Breakpoints: <code class="font-mono">sm: 480px</code> · <code class="font-mono">md: 768px</code> · <code class="font-mono">lg: 1024px</code> · <code class="font-mono">xl: 1280px</code>
+          </p>
+        </div>
+      </div>
+
+      <!-- Motion & Raios -->
+      <div class="grid-3">
+        <div class="fn-card motion-card" onclick="triggerMotion(this, 'anim-pop')">
+          <div style="font-size:34px;margin-bottom:6px;">⚽</div>
+          <h4 style="font-size:16px;">Spring Pop Bounce</h4>
+          <p style="font-size:12px;color:var(--text-secondary);font-weight:700;margin-top:4px;">Clique para testar · Usado em conquistas, level up e modais</p>
+          <div class="font-mono" style="font-size:11px;color:var(--fn-green-text);margin-top:8px;">cubic-bezier(0.34, 1.56, 0.64, 1)</div>
+        </div>
+        <div class="fn-card motion-card" onclick="triggerMotion(this, 'anim-shake')">
+          <div style="font-size:34px;margin-bottom:6px;">🐟</div>
+          <h4 style="font-size:16px;">Error / Bagre Shake</h4>
+          <p style="font-size:12px;color:var(--text-secondary);font-weight:700;margin-top:4px;">Clique para testar · Usado em erros de form e voto de Bagre</p>
+          <div class="font-mono" style="font-size:11px;color:var(--fn-coral-text);margin-top:8px;">450ms ease · ±8px</div>
+        </div>
+        <div class="fn-card motion-card" onclick="triggerMotion(this, 'anim-pulse')">
+          <div style="font-size:34px;margin-bottom:6px;">⚡</div>
+          <h4 style="font-size:16px;">XP Glow Pulse</h4>
+          <p style="font-size:12px;color:var(--text-secondary);font-weight:700;margin-top:4px;">Clique para testar · Usado ao ganhar XP ou manter Streak</p>
+          <div class="font-mono" style="font-size:11px;color:var(--fn-sky-text);margin-top:8px;">800ms radial ring</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         02D. AVATARES, ESCUDOS & ICONOGRAFIA SVG
+         ====================================================================== -->
+    <section id="ativos-svg" class="ds-section">
+      <div class="ds-section-header">
+        <div>
+          <span class="ds-kicker">02 · Fundações</span>
+          <h2 class="ds-section-title">Kit de Avatares Arcade &amp; Escudos de Time</h2>
+          <p class="ds-section-desc">
+            Avatares customizáveis em SVG vetorial leve (zero dependência externa) para que cada jogador da pelada monte seu personagem e cada grupo escolha seu escudo.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="fn-card">
+          <h3 style="font-size:18px;margin-bottom:14px;">🧑‍🎤 Avatares de Peladeiro (Customizáveis)</h3>
+          <div class="grid-3" id="avatarShowcaseGrid"></div>
+        </div>
+        <div class="fn-card">
+          <h3 style="font-size:18px;margin-bottom:14px;">🛡️ Escudos de Time (Criador de Grupo)</h3>
+          <div class="grid-2" id="crestShowcaseGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         03. COMPONENTES CORE — BOTÕES 3D & BADGES
+         ====================================================================== -->
+    <section id="botoes" class="ds-section">
+      <div class="ds-section-header">
+        <div>
+          <span class="ds-kicker">03 · Componentes Core</span>
+          <h2 class="ds-section-title">Botões 3D Táteis &amp; Badges</h2>
+          <p class="ds-section-desc">
+            Pressione qualquer botão abaixo para sentir o afundamento físico de <strong>3px</strong>. A hierarquia de cores comunica instantaneamente o peso da ação.
+          </p>
+        </div>
+      </div>
+
+      <div class="fn-card" style="margin-bottom:20px;">
+        <h3 style="font-size:17px;margin-bottom:14px;">Variantes de Ação</h3>
+        <div class="flex-row" style="margin-bottom:18px;">
+          <button class="fn-btn fn-btn-primary" onclick="showToast('⚽ Ação Primária: Bora pro jogo!', 'green')">⚽ Lançar Jogo</button>
+          <button class="fn-btn fn-btn-sky" onclick="showToast('🔗 Link copiado pro WhatsApp!', 'sky')">🔗 Convidar Galera</button>
+          <button class="fn-btn fn-btn-gold" onclick="showToast('👑 Voto MVP aberto!', 'gold')">👑 Votar no Craque</button>
+          <button class="fn-btn fn-btn-purple" onclick="showToast('🎲 Times equilibrados!', 'sky')">🎲 Sortear Times</button>
+          <button class="fn-btn fn-btn-coral" onclick="showToast('🐟 Bagre indicado com sucesso!', 'coral')">🐟 Indicar Bagre</button>
+          <button class="fn-btn fn-btn-outline">Ver Histórico</button>
+          <button class="fn-btn fn-btn-ghost">Cancelar</button>
+        </div>
+
+        <h3 style="font-size:17px;margin-bottom:14px;">Tamanhos &amp; Estados Interativos</h3>
+        <div class="flex-row">
+          <button class="fn-btn fn-btn-primary fn-btn-sm">Pequeno (SM)</button>
+          <button class="fn-btn fn-btn-primary">Padrão (MD)</button>
+          <button class="fn-btn fn-btn-primary fn-btn-lg">Destaque (LG)</button>
+          <button class="fn-btn fn-btn-sky" id="btnLoadingDemo" onclick="simulateLoading(this)">Testar Loading</button>
+          <button class="fn-btn fn-btn-primary" disabled>Desabilitado</button>
+          <button class="fn-btn fn-btn-gold fn-btn-icon" title="Troféu">🏆</button>
+        </div>
+      </div>
+
+      <div class="fn-card">
+        <h3 style="font-size:17px;margin-bottom:12px;">Badges de Status, Papel &amp; Estatísticas</h3>
+        <div class="flex-row">
+          <span class="fn-badge fn-badge-green">✅ Confirmado</span>
+          <span class="fn-badge fn-badge-gold">👑 Craque da Rodada</span>
+          <span class="fn-badge fn-badge-sky">🎯 Garçom · 12 ASS</span>
+          <span class="fn-badge fn-badge-purple">🛡️ Admin do Time</span>
+          <span class="fn-badge fn-badge-gold">⭐ Capitão</span>
+          <span class="fn-badge fn-badge-coral">🐟 Bagre da Semana</span>
+          <span class="fn-badge fn-badge-green">🔥 Streak 6 semanas</span>
+          <span class="fn-badge fn-badge-neutral">🧤 Paredão</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         03B. CONTROLES DE FORMULÁRIO, PLACAR & PRESENÇA
+         ====================================================================== -->
+    <section id="controles" class="ds-section">
+      <div class="ds-section-header">
+        <div>
+          <span class="ds-kicker">03 · Componentes Core</span>
+          <h2 class="ds-section-title">Inputs, Steppers de Placar &amp; Seletor de Presença</h2>
+          <p class="ds-section-desc">
+            Controles otimizados para toque rápido no celular — tanto no cadastro do time quanto na confirmação de presença da semana.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="fn-card" style="display:flex;flex-direction:column;gap:14px;">
+          <div class="fn-field">
+            <label class="fn-label" for="inpTeamName">Nome do Time / Pelada</label>
+            <input id="inpTeamName" class="fn-input" type="text" value="FutNaldos de Quarta" placeholder="Ex: Racha da Firma" />
+            <span class="fn-hint">Aparece no escudo e nos cards compartilháveis.</span>
+          </div>
+          <div class="fn-field">
+            <label class="fn-label" for="inpInviteOk">Código de Convite (Sucesso)</label>
+            <input id="inpInviteOk" class="fn-input is-success font-mono" type="text" value="FUT-9482" />
+            <span class="fn-hint is-success">✓ Pelada encontrada! 18 jogadores ativos.</span>
+          </div>
+          <div class="fn-field">
+            <label class="fn-label" for="inpNickErr">Apelido na Camisa (Erro)</label>
+            <input id="inpNickErr" class="fn-input is-error" type="text" value="CR7" />
+            <span class="fn-hint is-error">✕ Esse apelido já está sendo usado pelo Juninho no grupo!</span>
+          </div>
+        </div>
+
+        <div class="fn-card" style="display:flex;flex-direction:column;gap:18px;">
+          <div>
+            <div class="fn-label" style="margin-bottom:8px;">Posição Preferida (Chips Selecionáveis)</div>
+            <div class="flex-row" id="positionChipGroup">
+              <button class="fn-chip" onclick="selectSingleChip(this)">🧤 GOL</button>
+              <button class="fn-chip" onclick="selectSingleChip(this)">🛡️ ZAG</button>
+              <button class="fn-chip active" onclick="selectSingleChip(this)">🎯 MEI</button>
+              <button class="fn-chip" onclick="selectSingleChip(this)">⚡ ATA</button>
+              <button class="fn-chip" onclick="selectSingleChip(this)">🔄 CORINGA</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="fn-label" style="margin-bottom:8px;">Confirmação de Presença (Segmented Control)</div>
+            <div class="fn-segmented" id="presenceDemoSeg">
+              <button class="fn-seg-btn active-yes" onclick="setPresenceSeg(this, 'yes')">✓ Vou</button>
+              <button class="fn-seg-btn" onclick="setPresenceSeg(this, 'maybe')">? Dúvida</button>
+              <button class="fn-seg-btn" onclick="setPresenceSeg(this, 'no')">✕ Não vou</button>
+            </div>
+          </div>
+
+          <div class="flex-between" style="flex-wrap:wrap;">
+            <div>
+              <div class="fn-label" style="margin-bottom:8px;">Stepper de Placar / Gols</div>
+              <div class="fn-stepper">
+                <button class="fn-btn fn-btn-outline fn-btn-sm" onclick="stepDemoScore(-1)">−</button>
+                <span class="fn-stepper-val" id="demoScoreVal">4</span>
+                <button class="fn-btn fn-btn-primary fn-btn-sm" onclick="stepDemoScore(1)">+</button>
+              </div>
+            </div>
+            <div>
+              <div class="fn-label" style="margin-bottom:8px;">Votação "Bagre" Ativa</div>
+              <div class="flex-row">
+                <button class="fn-switch" role="switch" aria-checked="true" onclick="toggleSwitch(this)"></button>
+                <span style="font-size:13px;font-weight:800;color:var(--text-secondary);">Modo Resenha ON</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         03C. NAVEGAÇÃO WEB / MOBILE, TOASTS & MODAL
+         ====================================================================== -->
+    <section id="navegacao-overlays" class="ds-section">
+      <div class="ds-section-header">
+        <div>
+          <span class="ds-kicker">03 · Componentes Core</span>
+          <h2 class="ds-section-title">Navegação Web/Mobile, Toasts &amp; Modais</h2>
+          <p class="ds-section-desc">
+            Padrões de navegação consistentes entre desktop e celular, com botão central 3D elevado (FAB) no mobile para lançar o jogo sem esforço.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="fn-card">
+          <h3 style="font-size:17px;margin-bottom:12px;">📱 Mobile Bottom Tab Bar + FAB</h3>
+          <div style="border:2px solid var(--border-default);border-radius:20px;overflow:hidden;background:var(--bg-canvas);padding-top:26px;">
+            <div class="mobile-bottom-nav" id="demoMobileNav">
+              <button class="mob-tab active" onclick="setMobDemoTab(this)"><span>🏠</span><span>Início</span></button>
+              <button class="mob-tab" onclick="setMobDemoTab(this)"><span>🏆</span><span>Rankings</span></button>
+              <button class="mob-fab" title="Lançar Jogo" onclick="showToast('⚽ Súmula rápida aberta!', 'green')">+</button>
+              <button class="mob-tab" onclick="setMobDemoTab(this)"><span>👥</span><span>Elenco</span></button>
+              <button class="mob-tab" onclick="setMobDemoTab(this)"><span>🃏</span><span>Perfil</span></button>
+            </div>
+          </div>
+          <p style="font-size:12px;color:var(--text-muted);font-weight:700;margin-top:10px;">
+            5 itens fixos com o botão central <strong>+</strong> em destaque 3D para o fluxo mais frequente pós-jogo.
+          </p>
+        </div>
+
+        <div class="fn-card">
+          <h3 style="font-size:17px;margin-bottom:12px;">🔔 Feedback Instantâneo (Toasts &amp; Modal)</h3>
+          <div class="flex-row" style="margin-bottom:14px;">
+            <button class="fn-btn fn-btn-primary fn-btn-sm" onclick="showToast('⚽ GOLAÇO! +50 XP adicionados ao perfil', 'green')">Toast Gol/XP</button>
+            <button class="fn-btn fn-btn-gold fn-btn-sm" onclick="showToast('🏆 Conquista desbloqueada: Hat-trick!', 'gold')">Toast Conquista</button>
+            <button class="fn-btn fn-btn-coral fn-btn-sm" onclick="showToast('🐟 Atenção: votação de Bagre fecha às 23h!', 'coral')">Toast Alerta</button>
+          </div>
+          <button class="fn-btn fn-btn-sky" onclick="openModal('modalCreateTeam')">✨ Abrir Modal "Criar Novo Time"</button>
+        </div>
+      </div>
+    </section>
+    <!-- ======================================================================
+         04. SIGNATURE KIT DE GAMIFICAÇÃO — CARTINHA EVOLUTIVA
+         ====================================================================== -->
+    <section id="cartinha-jogador" class="ds-section">
+      <div class="ds-section-header">
+        <div>
+          <span class="ds-kicker">04 · Kit Gamificação</span>
+          <h2 class="ds-section-title">Cartinha de Jogador Evolutiva</h2>
+          <p class="ds-section-desc">
+            O componente-estrela do <strong>FutNaldos</strong>. Conforme o jogador marca gols, dá assistências, mantém sequência de presença e ganha MVPs, sua cartinha evolui de raridade e desbloqueia efeitos visuais.
+          </p>
+        </div>
+      </div>
+
+      <div class="fn-card">
+        <div class="flex-between" style="flex-wrap:wrap;margin-bottom:20px;">
+          <div>
+            <h3 style="font-size:18px;">🃏 Playground de Evolução da Cartinha</h3>
+            <p style="font-size:13px;color:var(--text-secondary);font-weight:700;">Clique nas ligas abaixo para simular a evolução do mesmo jogador (passe o mouse sobre a carta para o brilho holográfico):</p>
+          </div>
+          <div class="flex-row" id="cardRaritySelector">
+            <button class="fn-chip" onclick="setShowcaseCardRarity('common', this)">Várzea (Comum)</button>
+            <button class="fn-chip" onclick="setShowcaseCardRarity('rare', this)">Série C (Rara)</button>
+            <button class="fn-chip" onclick="setShowcaseCardRarity('epic', this)">Série A (Épica)</button>
+            <button class="fn-chip active" onclick="setShowcaseCardRarity('legend', this)">👑 Lenda (Lendária)</button>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:center;padding:12px 0;">
+          <div id="interactivePlayerCardMount"></div>
+
+          <div style="flex:1;min-width:260px;max-width:460px;">
+            <span class="fn-badge fn-badge-gold" id="cardSpecBadge">LENDÁRIA · NÍVEL 38</span>
+            <h4 style="font-size:22px;margin:10px 0 6px;" id="cardSpecTitle">Vitinho "Canhotinha"</h4>
+            <p style="font-size:14px;color:var(--text-secondary);font-weight:700;margin-bottom:14px;" id="cardSpecDesc">
+              Cartinha dourada com borda chanfrada, efeito foil ao passar o mouse e atributos destacados para os craques que dominam a temporada.
+            </p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div style="background:var(--bg-subtle);padding:12px;border-radius:14px;border:2px solid var(--border-default);">
+                <div style="font-size:11px;font-weight:900;color:var(--text-muted);text-transform:uppercase;">Fórmula do Overall</div>
+                <div style="font-size:13px;font-weight:800;margin-top:4px;">Gols + Assistências + Vitórias + Presença + Votos MVP</div>
+              </div>
+              <div style="background:var(--bg-subtle);padding:12px;border-radius:14px;border:2px solid var(--border-default);">
+                <div style="font-size:11px;font-weight:900;color:var(--text-muted);text-transform:uppercase;">Atributos da Carta</div>
+                <div style="font-size:13px;font-weight:800;margin-top:4px;">FIN · PAS · DRI · DEF · FIS (0–99)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         04B. XP, NÍVEIS, LIGAS & STREAK
+         ====================================================================== -->
+    <section id="xp-ligas" class="ds-section">
+      <div class="ds-section-header">
+        <div>
+          <span class="ds-kicker">04 · Kit Gamificação</span>
+          <h2 class="ds-section-title">XP, Níveis, Ligas &amp; Sequência Semanal (Streak)</h2>
+          <p class="ds-section-desc">
+            Cada ação em campo vira XP imediato e alimenta a trilha de divisões da pelada. Quem não fura o futebol mantém o fogo do Streak aceso!
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:20px;">
+        <!-- Simulador XP -->
+        <div class="fn-card">
+          <div class="flex-between" style="margin-bottom:10px;">
+            <div>
+              <span class="fn-badge fn-badge-purple" id="xpLevelBadge">NÍVEL 14 · SÉRIE B</span>
+              <h3 style="font-size:20px;margin-top:6px;">Progresso de XP (Interativo)</h3>
+            </div>
+            <div class="font-display tabular" style="font-size:20px;font-weight:700;color:var(--fn-green-600);" id="xpCounterText">340 / 500 XP</div>
+          </div>
+          <div class="xp-track" style="margin-bottom:16px;">
+            <div class="xp-fill" id="xpProgressBar" style="width:68%;"></div>
+          </div>
+          <div class="flex-row">
+            <button class="fn-btn fn-btn-primary fn-btn-sm" onclick="addDemoXP(50, '⚽ Gol marcado!')">+50 XP (Gol)</button>
+            <button class="fn-btn fn-btn-sky fn-btn-sm" onclick="addDemoXP(35, '🎯 Assistência!')">+35 XP (Assist)</button>
+            <button class="fn-btn fn-btn-gold fn-btn-sm" onclick="addDemoXP(100, '👑 Craque do Jogo!')">+100 XP (MVP)</button>
+            <button class="fn-btn fn-btn-outline fn-btn-sm" onclick="addDemoXP(40, '✅ Presença confirmada!')">+40 XP (Presença)</button>
+          </div>
+        </div>
+
+        <!-- Streak Widget -->
+        <div class="fn-card" style="background:linear-gradient(135deg, var(--fn-orange-100) 0%, var(--bg-surface) 65%);border-color:var(--fn-orange-500);">
+          <div class="flex-between" style="margin-bottom:14px;">
+            <div>
+              <span class="fn-badge fn-badge-gold">🔥 FOMINHA DE PRESENÇA</span>
+              <h3 style="font-size:24px;margin-top:6px;">6 semanas seguidas!</h3>
+              <p style="font-size:13px;color:var(--text-secondary);font-weight:700;">Bônus ativo: +20% XP em toda partida jogada.</p>
+            </div>
+            <div style="font-size:44px;line-height:1;">🔥</div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(7, 1fr);gap:8px;text-align:center;">
+            <div><div style="width:36px;height:36px;margin:0 auto 4px;border-radius:12px;background:var(--fn-orange-500);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;box-shadow:0 3px 0 var(--fn-orange-600);">✓</div><span style="font-size:11px;font-weight:800;">S1</span></div>
+            <div><div style="width:36px;height:36px;margin:0 auto 4px;border-radius:12px;background:var(--fn-orange-500);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;box-shadow:0 3px 0 var(--fn-orange-600);">✓</div><span style="font-size:11px;font-weight:800;">S2</span></div>
+            <div><div style="width:36px;height:36px;margin:0 auto 4px;border-radius:12px;background:var(--fn-orange-500);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;box-shadow:0 3px 0 var(--fn-orange-600);">✓</div><span style="font-size:11px;font-weight:800;">S3</span></div>
+            <div><div style="width:36px;height:36px;margin:0 auto 4px;border-radius:12px;background:var(--fn-orange-500);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;box-shadow:0 3px 0 var(--fn-orange-600);">✓</div><span style="font-size:11px;font-weight:800;">S4</span></div>
+            <div><div style="width:36px;height:36px;margin:0 auto 4px;border-radius:12px;background:var(--fn-orange-500);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;box-shadow:0 3px 0 var(--fn-orange-600);">✓</div><span style="font-size:11px;font-weight:800;">S5</span></div>
+            <div><div style="width:36px;height:36px;margin:0 auto 4px;border-radius:12px;background:var(--fn-orange-500);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;box-shadow:0 3px 0 var(--fn-orange-600);">✓</div><span style="font-size:11px;font-weight:800;">S6</span></div>
+            <div><div style="width:36px;height:36px;margin:0 auto 4px;border-radius:12px;background:var(--bg-subtle);border:2px dashed var(--fn-orange-500);color:var(--fn-orange-500);display:flex;align-items:center;justify-content:center;font-weight:900;">HOJE</div><span style="font-size:11px;font-weight:800;color:var(--fn-orange-500);">S7</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trilha de Divisões -->
+      <div class="fn-card">
+        <h3 style="font-size:17px;margin-bottom:12px;">🪜 Trilha de Ligas / Patentes da Pelada</h3>
+        <div class="division-ladder">
+          <div class="div-step unlocked"><div style="font-size:24px;">🌱</div><div>Várzea</div><div style="font-size:11px;opacity:0.7;">0 – 500 XP</div></div>
+          <div class="div-step unlocked"><div style="font-size:24px;">🥉</div><div>Série C</div><div style="font-size:11px;opacity:0.7;">500 – 1.5k XP</div></div>
+          <div class="div-step current"><div style="font-size:24px;">🥈</div><div>Série B (Atual)</div><div style="font-size:11px;">1.5k – 3k XP</div></div>
+          <div class="div-step"><div style="font-size:24px;">🥇</div><div>Série A</div><div style="font-size:11px;opacity:0.7;">3k – 6k XP</div></div>
+          <div class="div-step"><div style="font-size:24px;">👑</div><div>Lenda</div><div style="font-size:11px;opacity:0.7;">6k+ XP</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         04C. PRÊMIOS DA RODADA & VOTAÇÃO PÓS-JOGO (ZOEIRA)
+         ====================================================================== -->
+    <section id="votacao-zoeira" class="ds-section">
+      <div class="ds-section-header">
+        <div>
+          <span class="ds-kicker">04 · Kit Gamificação</span>
+          <h2 class="ds-section-title">Prêmios da Rodada &amp; Votação Pós-Jogo</h2>
+          <p class="ds-section-desc">
+            O momento mais aguardado depois do apito final! Clique nos candidatos abaixo para votar ao vivo em <strong>Craque do Jogo</strong>, <strong>Garçom</strong>, <strong>Paredão</strong> e <strong>Bagre da Rodada</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2" id="votingGridMount"></div>
+    </section>
+
+    <!-- ======================================================================
+         04D. MEDALHAS, CONQUISTAS & RIVALIDADE HEAD-TO-HEAD
+         ====================================================================== -->
+    <section id="conquistas-h2h" class="ds-section">
+      <div class="ds-section-header">
+        <div>
+          <span class="ds-kicker">04 · Kit Gamificação</span>
+          <h2 class="ds-section-title">Medalhas, Conquistas &amp; Rivalidade Head-to-Head</h2>
+          <p class="ds-section-desc">
+            Troféus colecionáveis exibidos no perfil e comparativo cara a cara (H2H) para encerrar discussões de bar sobre quem é freguês de quem.
+          </p>
+        </div>
+      </div>
+
+      <h3 class="ds-subsection-title">🏅 Conquistas &amp; Troféus</h3>
+      <div class="grid-3" style="margin-bottom:28px;">
+        <div class="achievement-card fn-card-interactive">
+          <div class="achievement-medal" style="background:var(--fn-gold-100);border-color:var(--fn-gold-500);">🎩</div>
+          <h4 style="font-size:16px;">Hat-Trick</h4>
+          <p style="font-size:12px;color:var(--text-secondary);font-weight:700;margin:4px 0 8px;">Marque 3 gols em um único jogo</p>
+          <span class="fn-badge fn-badge-gold">✓ Desbloqueada · 3x</span>
+        </div>
+        <div class="achievement-card fn-card-interactive">
+          <div class="achievement-medal" style="background:var(--fn-green-100);border-color:var(--fn-green-500);">🛡️</div>
+          <h4 style="font-size:16px;">Invicto 5 Jogos</h4>
+          <p style="font-size:12px;color:var(--text-secondary);font-weight:700;margin:4px 0 8px;">5 partidas seguidas sem perder</p>
+          <span class="fn-badge fn-badge-green">✓ Desbloqueada</span>
+        </div>
+        <div class="achievement-card fn-card-interactive">
+          <div class="achievement-medal" style="background:var(--fn-sky-100);border-color:var(--fn-sky-500);">🎯</div>
+          <h4 style="font-size:16px;">Rei da Assistência</h4>
+          <p style="font-size:12px;color:var(--text-secondary);font-weight:700;margin:4px 0 8px;">Dê 10 assistências na temporada</p>
+          <span class="fn-badge fn-badge-sky">✓ Desbloqueada</span>
+        </div>
+        <div class="achievement-card fn-card-interactive">
+          <div class="achievement-medal" style="background:var(--fn-orange-100);border-color:var(--fn-orange-500);">🔥</div>
+          <h4 style="font-size:16px;">Fominha de Presença</h4>
+          <p style="font-size:12px;color:var(--text-secondary);font-weight:700;margin:4px 0 8px;">Jogue 6 semanas seguidas</p>
+          <span class="fn-badge fn-badge-gold">✓ Desbloqueada</span>
+        </div>
+        <div class="achievement-card fn-card-interactive">
+          <div class="achievement-medal" style="background:var(--fn-purple-100);border-color:var(--fn-purple-500);">🚀</div>
+          <h4 style="font-size:16px;">Gol de Placa</h4>
+          <p style="font-size:12px;color:var(--text-secondary);font-weight:700;margin:4px 0 8px;">Eleito gol mais bonito da semana</p>
+          <span class="fn-badge fn-badge-purple">✓ Desbloqueada</span>
+        </div>
+        <div class="achievement-card locked">
+          <div class="achievement-medal" style="background:var(--bg-subtle);border-color:var(--border-strong);">🧱</div>
+          <h4 style="font-size:16px;">Muralha (Bloqueada)</h4>
+          <p style="font-size:12px;color:var(--text-secondary);font-weight:700;margin:4px 0 8px;">3 jogos sem sofrer gol no gol</p>
+          <span class="fn-badge fn-badge-neutral">Progresso: 1 / 3</span>
+        </div>
+      </div>
+
+      <!-- Rivalidade H2H Interativa -->
+      <div class="fn-card">
+        <div class="flex-between" style="flex-wrap:wrap;margin-bottom:16px;">
+          <div>
+            <span class="fn-badge fn-badge-coral">⚔️ RIVALIDADE DIRETA · H2H</span>
+            <h3 style="font-size:20px;margin-top:6px;">Comparativo Head-to-Head (Quando jogam contra)</h3>
+          </div>
+          <div class="flex-row" id="h2hSelector">
+            <button class="fn-chip active" onclick="renderH2H(0, this)">Vitinho vs Juninho</button>
+            <button class="fn-chip" onclick="renderH2H(1, this)">Dudu vs Rafa</button>
+            <button class="fn-chip" onclick="renderH2H(2, this)">Léo vs Vitinho</button>
+          </div>
+        </div>
+        <div id="h2hMount"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         05. PELADA HÍBRIDA — PARTIDAS & SÚMULA RÁPIDA INTERATIVA
+         ====================================================================== -->
+    <section id="partidas-sumula" class="ds-section">
+      <div class="ds-section-header">
+        <div>
+          <span class="ds-kicker">05 · Pelada Híbrida</span>
+          <h2 class="ds-section-title">Cards de Partida Híbrida &amp; Súmula Rápida</h2>
+          <p class="ds-section-desc">
+            Suporte nativo aos dois modos do <strong>FutNaldos</strong>: racha interno entre a galera (<em>Time Coletes vs Sem Colete</em>) ou jogo oficial contra outro time adversário.
+          </p>
+        </div>
+      </div>
+
+      <!-- Dois Cards de Partida Lado a Lado -->
+      <div class="grid-2" style="margin-bottom:24px;">
+        <!-- Variante 1: Racha Interno -->
+        <div class="match-card">
+          <div class="match-card-head">
+            <span class="fn-badge fn-badge-sky">👕 RACHA INTERNO</span>
+            <span>Qua, 03 Dez · Arena Society Sul</span>
+          </div>
+          <div class="match-scoreboard">
+            <div>
+              <div style="font-size:26px;">🦺</div>
+              <div class="font-display" style="font-size:15px;font-weight:700;">Time Coletes</div>
+              <span class="fn-badge fn-badge-green" style="margin-top:4px;">VENCEU</span>
+            </div>
+            <div class="match-score-box">5 × 4</div>
+            <div>
+              <div style="font-size:26px;">⚫</div>
+              <div class="font-display" style="font-size:15px;font-weight:700;">Sem Colete</div>
+              <span class="fn-badge fn-badge-neutral" style="margin-top:4px;">4 GOLS</span>
+            </div>
+          </div>
+          <div style="padding:12px 16px;border-top:2px dashed var(--border-default);font-size:13px;font-weight:700;color:var(--text-secondary);">
+            <div>⚽ <strong>Gols:</strong> Vitinho (2), Dudu (2), Gui (1) · Juninho (2), Rafa (1), Cauã (1)</div>
+            <div style="margin-top:6px;" class="flex-between">
+              <span class="fn-badge fn-badge-gold">👑 MVP: Vitinho</span>
+              <span class="fn-badge fn-badge-coral">🐟 Bagre: Cauã</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Variante 2: Contra Adversário -->
+        <div class="match-card">
+          <div class="match-card-head">
+            <span class="fn-badge fn-badge-purple">🏟️ CONTRA ADVERSÁRIO</span>
+            <span>Qua, 26 Nov · Quadra Parque Norte</span>
+          </div>
+          <div class="match-scoreboard">
+            <div>
+              <div style="font-size:26px;">🛡️</div>
+              <div class="font-display" style="font-size:15px;font-weight:700;">FutNaldos FC</div>
+              <span class="fn-badge fn-badge-green" style="margin-top:4px;">VITÓRIA +80 XP</span>
+            </div>
+            <div class="match-score-box" style="background:var(--fn-green-100);border-color:var(--fn-green-500);color:var(--fn-green-text);">4 × 1</div>
+            <div>
+              <div style="font-size:26px;">🦅</div>
+              <div class="font-display" style="font-size:15px;font-weight:700;">Unidos da Vila</div>
+              <span class="fn-badge fn-badge-neutral" style="margin-top:4px;">VISITANTE</span>
+            </div>
+          </div>
+          <div style="padding:12px 16px;border-top:2px dashed var(--border-default);font-size:13px;font-weight:700;color:var(--text-secondary);">
+            <div>🎯 <strong>Garçons:</strong> Dudu (2 ass), Juninho (1 ass) · 🧤 <strong>Paredão:</strong> Léo (9 defesas)</div>
+            <div style="margin-top:6px;" class="flex-between">
+              <span class="fn-badge fn-badge-gold">👑 MVP: Léo Muralha</span>
+              <span class="fn-badge fn-badge-green">🔥 Invicto 5x</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Súmula Rápida Interativa -->
+      <div class="fn-card">
+        <div class="flex-between" style="flex-wrap:wrap;margin-bottom:16px;">
+          <div>
+            <span class="fn-badge fn-badge-green">⚡ PLAYGROUND FUNCIONAL</span>
+            <h3 style="font-size:20px;margin-top:6px;">Súmula Rápida Pós-Jogo</h3>
+            <p style="font-size:13px;color:var(--text-secondary);font-weight:700;">Teste lançar gols, assistências e gol contra com 1 toque — o placar calcula sozinho.</p>
+          </div>
+          <div class="fn-segmented" id="matchModeToggle">
+            <button class="fn-seg-btn active-default" onclick="setSumulaMode('racha', this)">👕 Racha Interno</button>
+            <button class="fn-seg-btn" onclick="setSumulaMode('adversario', this)">🏟️ Contra Adversário</button>
+          </div>
+        </div>
+
+        <div style="background:var(--bg-subtle);border:2px solid var(--border-default);border-radius:18px;padding:16px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-around;flex-wrap:wrap;gap:12px;">
+          <div style="text-align:center;">
+            <div class="font-display" style="font-size:16px;font-weight:700;" id="sumulaTeamALabel">🦺 Time Coletes</div>
+            <div class="font-display tabular" style="font-size:40px;font-weight:700;color:var(--fn-green-600);" id="sumulaScoreA">2</div>
+          </div>
+          <div class="font-display" style="font-size:24px;color:var(--text-muted);">×</div>
+          <div style="text-align:center;">
+            <div class="font-display" style="font-size:16px;font-weight:700;" id="sumulaTeamBLabel">⚫ Sem Colete</div>
+            <div style="display:flex;align-items:center;gap:10px;justify-content:center;">
+              <button class="fn-btn fn-btn-outline fn-btn-sm" id="btnOppMinus" style="display:none;" onclick="adjustOpponentScore(-1)">−</button>
+              <div class="font-display tabular" style="font-size:40px;font-weight:700;color:var(--fn-sky-600);" id="sumulaScoreB">1</div>
+              <button class="fn-btn fn-btn-sky fn-btn-sm" id="btnOppPlus" style="display:none;" onclick="adjustOpponentScore(1)">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="sumulaPlayersMount" style="display:grid;grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));gap:12px;margin-bottom:16px;"></div>
+
+        <div class="flex-between" style="flex-wrap:wrap;">
+          <button class="fn-btn fn-btn-outline fn-btn-sm" onclick="resetSumula()">↺ Zerar Súmula</button>
+          <button class="fn-btn fn-btn-primary" onclick="saveSumula()">✅ Fechar Súmula &amp; Distribuir XP</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         05B. RANKINGS COM PÓDIO TOP 3 & TABELA FILTRÁVEL
+         ====================================================================== -->
+    <section id="rankings-podio" class="ds-section">
+      <div class="ds-section-header">
+        <div>
+          <span class="ds-kicker">05 · Pelada Híbrida</span>
+          <h2 class="ds-section-title">Rankings Gamificados &amp; Pódio Top 3</h2>
+          <p class="ds-section-desc">
+            Troque de aba para ver o pódio e a classificação completa de <strong>Artilheiros</strong>, <strong>Garçons</strong>, <strong>MVP Geral</strong>, <strong>Aproveitamento</strong> e <strong>Paredão</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="fn-card">
+        <div class="flex-row" id="rankingTabGroup" style="margin-bottom:14px;">
+          <button class="fn-chip active" onclick="renderRanking('artilheiros', this)">⚽ Artilheiros</button>
+          <button class="fn-chip" onclick="renderRanking('garcons', this)">🎯 Garçons</button>
+          <button class="fn-chip" onclick="renderRanking('mvp', this)">👑 MVP Geral</button>
+          <button class="fn-chip" onclick="renderRanking('aproveitamento', this)">📈 Aproveitamento</button>
+          <button class="fn-chip" onclick="renderRanking('paredao', this)">🧤 Paredão</button>
+        </div>
+
+        <div id="rankingPodiumMount" class="podium-wrap"></div>
+        <div id="rankingTableMount" class="fn-table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         05C. GESTÃO DO TIME, CONVITE WHATSAPP & PRESENÇA + SORTEIO
+         ====================================================================== -->
+    <section id="gestao-sorteio" class="ds-section">
+      <div class="ds-section-header">
+        <div>
+          <span class="ds-kicker">05 · Pelada Híbrida</span>
+          <h2 class="ds-section-title">Gestão do Time, Convite &amp; Sorteio Balanceado</h2>
+          <p class="ds-section-desc">
+            Convide a galera com link/código pronto pro WhatsApp, gerencie papéis (<em>Admin</em>, <em>Capitão</em>, <em>Jogador</em>) e sorteie os times equilibrados pelo Overall com 1 clique!
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Card de Convite & Papéis -->
+        <div class="fn-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
+          <div>
+            <div class="flex-between" style="margin-bottom:14px;">
+              <div class="flex-row">
+                <div style="width:48px;height:48px;border-radius:14px;background:var(--fn-green-100);border:2px solid var(--fn-green-500);display:flex;align-items:center;justify-content:center;font-size:24px;">🛡️</div>
+                <div>
+                  <h3 style="font-size:19px;">FutNaldos de Quarta</h3>
+                  <div style="font-size:12px;font-weight:800;color:var(--text-muted);">18 membros · Toda Quarta às 20h</div>
+                </div>
+              </div>
+              <span class="fn-badge fn-badge-purple">🛡️ Admin</span>
+            </div>
+
+            <div style="background:var(--fn-green-100);border:2px solid var(--fn-green-500);border-radius:16px;padding:14px;margin-bottom:14px;">
+              <div style="font-size:12px;font-weight:900;color:var(--fn-green-text);text-transform:uppercase;margin-bottom:6px;">📲 Convidar no WhatsApp</div>
+              <div class="flex-between" style="flex-wrap:wrap;gap:8px;">
+                <code class="font-mono" style="font-size:16px;font-weight:700;color:var(--text-primary);background:var(--bg-surface);padding:6px 12px;border-radius:10px;border:2px solid var(--fn-green-500);">futnaldos.app/j/FUT-9482</code>
+                <button class="fn-btn fn-btn-primary fn-btn-sm" onclick="copyText('https://futnaldos.app/j/FUT-9482', '📲 Convite copiado! Agora é só mandar no zap!')">Copiar Link</button>
+              </div>
+            </div>
+
+            <div class="fn-label" style="margin-bottom:8px;">Papéis &amp; Permissões do Grupo</div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div class="flex-between" style="background:var(--bg-subtle);padding:9px 12px;border-radius:12px;">
+                <span style="font-weight:800;font-size:14px;">Vitinho (Criador)</span>
+                <span class="fn-badge fn-badge-purple">🛡️ Admin</span>
+              </div>
+              <div class="flex-between" style="background:var(--bg-subtle);padding:9px 12px;border-radius:12px;">
+                <span style="font-weight:800;font-size:14px;">Dudu "Garçom"</span>
+                <span class="fn-badge fn-badge-gold">⭐ Capitão</span>
+              </div>
+              <div class="flex-between" style="background:var(--bg-subtle);padding:9px 12px;border-radius:12px;">
+                <span style="font-weight:800;font-size:14px;">Juninho / Rafa / Léo...</span>
+                <span class="fn-badge fn-badge-neutral">⚽ Jogador</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lista de Presença & Sorteio Balanceado -->
+        <div class="fn-card">
+          <div class="flex-between" style="flex-wrap:wrap;margin-bottom:12px;">
+            <div>
+              <span class="fn-badge fn-badge-green">✅ 8 CONFIRMADOS · QUARTA 20H</span>
+              <h3 style="font-size:19px;margin-top:6px;">Lista de Presença &amp; Sorteio</h3>
+            </div>
+            <button class="fn-btn fn-btn-purple fn-btn-sm" onclick="shuffleBalancedTeams()">🎲 Sortear Equilibrado</button>
+          </div>
+          <p style="font-size:12px;color:var(--text-secondary);font-weight:700;margin-bottom:12px;">
+            O algoritmo balanceia automaticamente a soma de <strong>OVR</strong> entre Time Coletes e Time Sem Colete para ninguém reclamar de "panelinha"!
+          </p>
+          <div class="grid-2" id="drawTeamsMount" style="gap:12px;"></div>
+        </div>
+      </div>
+    </section>
+    <!-- ======================================================================
+         06. PREVIEW DE TELAS REAIS (WEB + MOBILE)
+         ====================================================================== -->
+    <section id="preview-telas" class="ds-section">
+      <div class="ds-section-header">
+        <div>
+          <span class="ds-kicker">06 · Aplicação Real</span>
+          <h2 class="ds-section-title">Preview de Telas Web &amp; Mobile</h2>
+          <p class="ds-section-desc">
+            Veja todos os componentes do <strong>FutNaldos</strong> trabalhando juntos em 4 telas completas — no navegador desktop e no app mobile. Teste também alternar o tema <strong>Dia de Jogo / Estádio Noturno</strong> no topo!
+          </p>
+        </div>
+      </div>
+
+      <div class="flex-between" style="flex-wrap:wrap;margin-bottom:16px;">
+        <div class="flex-row" id="previewScreenTabs">
+          <button class="fn-chip active" onclick="setPreviewScreen('home', this)">🏠 Home do Time</button>
+          <button class="fn-chip" onclick="setPreviewScreen('rankings', this)">🏆 Rankings &amp; Pódio</button>
+          <button class="fn-chip" onclick="setPreviewScreen('elenco', this)">🃏 Elenco &amp; H2H</button>
+          <button class="fn-chip" onclick="setPreviewScreen('sumula', this)">⚽ Súmula &amp; Votação</button>
+        </div>
+
+        <div class="fn-segmented" id="previewDeviceToggle">
+          <button class="fn-seg-btn active-default" onclick="setPreviewDevice('both', this)">🖥️ + 📱 Lado a Lado</button>
+          <button class="fn-seg-btn" onclick="setPreviewDevice('web', this)">🖥️ Só Web</button>
+          <button class="fn-seg-btn" onclick="setPreviewDevice('mobile', this)">📱 Só Mobile</button>
+        </div>
+      </div>
+
+      <div class="preview-stage">
+        <!-- DESKTOP WEB FRAME -->
+        <div class="web-frame" id="previewWebFrame">
+          <div class="web-frame-chrome">
+            <span class="chrome-dot" style="background:#FF5F56;"></span>
+            <span class="chrome-dot" style="background:#FFBD2E;"></span>
+            <span class="chrome-dot" style="background:#27C93F;"></span>
+            <div class="chrome-url" id="webFrameUrl">https://futnaldos.app/time/pelada-de-quarta</div>
+          </div>
+          <div class="web-app-shell">
+            <div class="web-app-side">
+              <div style="display:flex;align-items:center;gap:8px;padding:6px 8px 12px;border-bottom:2px solid var(--border-default);margin-bottom:6px;">
+                <span style="font-size:20px;">🛡️</span>
+                <div>
+                  <div class="font-display" style="font-size:14px;font-weight:700;line-height:1;">FutNaldos</div>
+                  <div style="font-size:10px;font-weight:800;color:var(--text-muted);">Pelada de Quarta</div>
+                </div>
+              </div>
+              <button class="web-app-nav-item active" data-screen="home" onclick="syncPreviewFromNav('home')">🏠 Início</button>
+              <button class="web-app-nav-item" data-screen="rankings" onclick="syncPreviewFromNav('rankings')">🏆 Rankings</button>
+              <button class="web-app-nav-item" data-screen="elenco" onclick="syncPreviewFromNav('elenco')">🃏 Elenco &amp; H2H</button>
+              <button class="web-app-nav-item" data-screen="sumula" onclick="syncPreviewFromNav('sumula')">⚽ Súmula &amp; Votos</button>
+              <div style="margin-top:auto;background:var(--fn-orange-100);border:2px solid var(--fn-orange-500);border-radius:12px;padding:10px;text-align:center;">
+                <div style="font-size:18px;">🔥 6 Semanas</div>
+                <div style="font-size:11px;font-weight:800;color:var(--text-secondary);">+20% XP Ativo</div>
+              </div>
+            </div>
+            <div class="web-app-content" id="webScreenMount"></div>
+          </div>
+        </div>
+
+        <!-- MOBILE APP FRAME -->
+        <div class="mobile-frame" id="previewMobileFrame">
+          <div class="mobile-notch"></div>
+          <div class="mobile-header">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span style="font-size:18px;">🛡️</span>
+              <span class="font-display" style="font-size:15px;font-weight:700;">FutNaldos</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span class="fn-badge fn-badge-gold" style="font-size:10px;padding:3px 7px;">🔥 6</span>
+              <span class="fn-badge fn-badge-green" style="font-size:10px;padding:3px 7px;">NV 14</span>
+            </div>
+          </div>
+          <div class="mobile-body" id="mobileScreenMount"></div>
+          <div class="mobile-bottom-nav" id="previewMobileNav">
+            <button class="mob-tab active" data-screen="home" onclick="syncPreviewFromNav('home')"><span>🏠</span><span>Início</span></button>
+            <button class="mob-tab" data-screen="rankings" onclick="syncPreviewFromNav('rankings')"><span>🏆</span><span>Rankings</span></button>
+            <button class="mob-fab" title="Súmula" onclick="syncPreviewFromNav('sumula')">+</button>
+            <button class="mob-tab" data-screen="elenco" onclick="syncPreviewFromNav('elenco')"><span>🃏</span><span>Elenco</span></button>
+            <button class="mob-tab" data-screen="sumula" onclick="syncPreviewFromNav('sumula')"><span>🗳️</span><span>Votos</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         07. EXPORTAÇÃO DE TOKENS CSS
+         ====================================================================== -->
+    <section id="export-tokens" class="ds-section">
+      <div class="ds-section-header">
+        <div>
+          <span class="ds-kicker">07 · Código Pronto</span>
+          <h2 class="ds-section-title">Design Tokens CSS Exportáveis</h2>
+          <p class="ds-section-desc">
+            Copie o bloco completo de variáveis CSS (Light + Dark Mode, raridades, tipografia, raios e sombras 3D) para colar direto no seu projeto Web/React/Next/Tailwind.
+          </p>
+        </div>
+        <button class="fn-btn fn-btn-primary" onclick="copyAllTokens()">📋 Copiar Tokens CSS</button>
+      </div>
+
+      <pre class="code-block" id="cssTokensExport"><code>:root {
+  /* FutNaldos Brand — Gramado Arcade */
+  --fn-green-500: #58CC02;  --fn-green-600: #46A302;  --fn-green-100: #E7F9D6;
+  --fn-gold-500:  #FFC800;  --fn-gold-600:  #D99B00;  --fn-gold-100:  #FFF7D6;
+  --fn-sky-500:   #1CB0F6;  --fn-sky-600:   #1489C4;  --fn-sky-100:   #DFF4FF;
+  --fn-purple-500:#A855F7;  --fn-purple-600:#7E22CE;  --fn-purple-100:#F3E8FF;
+  --fn-coral-500: #FF4B4B;  --fn-coral-600: #D62828;  --fn-coral-100: #FFE4E4;
+  --fn-orange-500:#FF9600;  --fn-orange-600:#CC7600;  --fn-orange-100:#FFF0D6;
+
+  /* Light Mode — Dia de Jogo */
+  --bg-canvas: #F5F8FC;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EDF2F8;
+  --text-primary: #1E293B;
+  --text-secondary: #52637A;
+  --text-muted: #7F90A6;
+  --border-default: #DAE3EE;
+  --border-strong: #C2CFE0;
+  --border-ledge: #CFD9E6;
+
+  /* Typography */
+  --font-display: 'Fredoka', system-ui, sans-serif;
+  --font-body: 'Nunito', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Radii & Tactile 3D Shadows */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --shadow-card: 0 4px 0 var(--border-ledge);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+[data-theme="dark"] {
+  /* Dark Mode — Estádio Noturno */
+  --bg-canvas: #0F172A;
+  --bg-surface: #182338;
+  --bg-subtle: #21304C;
+  --text-primary: #F8FAFC;
+  --text-secondary: #B0C2DA;
+  --text-muted: #7C92B0;
+  --border-default: #2B3D5E;
+  --border-strong: #3B527B;
+  --border-ledge: #0A101E;
+}</code></pre>
+    </section>
+
+    <footer style="text-align:center;padding:24px 0 12px;border-top:2px solid var(--border-default);color:var(--text-muted);font-size:13px;font-weight:700;">
+      ⚽ <strong>FutNaldos Design System v1.0</strong> — Feito para transformar o futebol semanal em diversão pura.
+    </footer>
+  </main>
+
+  <!-- ========================================================================
+       INTERACTIVE MODAL ("CRIAR NOVO TIME") & TOAST CONTAINER
+       ======================================================================== -->
+  <div class="fn-modal-backdrop" id="modalCreateTeam" onclick="if(event.target===this) closeModal('modalCreateTeam')">
+    <div class="fn-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="flex-between" style="margin-bottom:14px;">
+        <h3 id="modalTitle" style="font-size:22px;">🛡️ Criar Novo Time / Pelada</h3>
+        <button class="fn-btn fn-btn-ghost fn-btn-sm" onclick="closeModal('modalCreateTeam')">✕</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="fn-field">
+          <label class="fn-label">Nome da Pelada</label>
+          <input class="fn-input" type="text" value="FutNaldos de Quarta" />
+        </div>
+        <div class="fn-field">
+          <label class="fn-label">Dia &amp; Horário Padrão</label>
+          <input class="fn-input" type="text" value="Toda Quarta · 20:00" />
+        </div>
+        <div>
+          <div class="fn-label" style="margin-bottom:6px;">Modo Principal</div>
+          <div class="flex-row">
+            <span class="fn-badge fn-badge-green">✓ Híbrido (Racha + Adversários)</span>
+            <span class="fn-badge fn-badge-gold">👑 Votação MVP &amp; Bagre ON</span>
+          </div>
+        </div>
+        <div class="flex-between" style="margin-top:8px;">
+          <button class="fn-btn fn-btn-outline" onclick="closeModal('modalCreateTeam')">Fechar</button>
+          <button class="fn-btn fn-btn-primary" onclick="closeModal('modalCreateTeam');showToast('🎉 Time criado! Link de convite pronto!', 'green')">Criar &amp; Convidar 🚀</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fn-toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       INTERACTIVE ENGINE (JAVASCRIPT)
+       ======================================================================== -->
+  <script>
+    /* ------------------------------------------------------------------------
+       1. SVG AVATARS & TEAM CRESTS FACTORY
+       ------------------------------------------------------------------------ */
+    function makeAvatarSVG(opts) {
+      const { bg = '#1CB0F6', skin = '#F2C19B', hair = '#1E293B', shirt = '#58CC02', accessory = 'none', size = 64 } = opts;
+      let accSVG = '';
+      if (accessory === 'crown') {
+        accSVG = '<path d="M22 14L26 6L32 11L38 6L42 14Z" fill="#FFC800" stroke="#7A4F00" stroke-width="2" stroke-linejoin="round"/>';
+      } else if (accessory === 'headband') {
+        accSVG = '<rect x="19" y="21" width="26" height="5" rx="2.5" fill="#FF4B4B"/>';
+      } else if (accessory === 'gloves') {
+        accSVG = '<circle cx="14" cy="48" r="6" fill="#FFC800" stroke="#7A4F00" stroke-width="2"/><circle cx="50" cy="48" r="6" fill="#FFC800" stroke="#7A4F00" stroke-width="2"/>';
+      } else if (accessory === 'glasses') {
+        accSVG = '<rect x="21" y="27" width="9" height="6" rx="2" fill="#1E293B"/><rect x="34" y="27" width="9" height="6" rx="2" fill="#1E293B"/><path d="M30 30H34" stroke="#1E293B" stroke-width="2"/>';
+      }
+      return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="18" fill="${bg}" stroke="#1E293B" stroke-width="3"/>
+        <path d="M12 60C14 47 22 43 32 43C42 43 50 47 52 60" fill="${shirt}" stroke="#1E293B" stroke-width="3"/>
+        <circle cx="32" cy="29" r="14" fill="${skin}" stroke="#1E293B" stroke-width="3"/>
+        <path d="M18 27C18 17 25 13 32 13C40 13 46 17 46 27C42 22 36 20 32 20C27 20 22 22 18 27Z" fill="${hair}"/>
+        <circle cx="27" cy="30" r="2.2" fill="#1E293B"/>
+        <circle cx="37" cy="30" r="2.2" fill="#1E293B"/>
+        <path d="M27 36C29.5 39 34.5 39 37 36" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>
+        ${accSVG}
+      </svg>`;
+    }
+
+    function makeCrestSVG(primary, accent, iconText, name) {
+      return `<div style="display:flex;align-items:center;gap:12px;background:var(--bg-subtle);padding:12px;border-radius:16px;border:2px solid var(--border-default);">
+        <svg width="52" height="52" viewBox="0 0 56 56" fill="none">
+          <path d="M28 4L48 12V27C48 39.5 39.5 48.2 28 52C16.5 48.2 8 39.5 8 27V12L28 4Z" fill="${primary}" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M28 8L44 14.5V27C44 37 37 44 28 47.5V8Z" fill="${accent}" opacity="0.35"/>
+          <text x="28" y="34" text-anchor="middle" font-size="20">${iconText}</text>
+        </svg>
+        <div>
+          <div class="font-display" style="font-size:15px;font-weight:700;">${name}</div>
+          <div class="font-mono" style="font-size:11px;color:var(--text-muted);">${primary}</div>
+        </div>
+      </div>`;
+    }
+
+    const AVATARS = [
+      { name: 'Vitinho', role: 'Artilheiro · ATA', cfg: { bg: '#FFC800', skin: '#EAB68B', hair: '#1E293B', shirt: '#58CC02', accessory: 'crown' } },
+      { name: 'Dudu', role: 'Garçom · MEI', cfg: { bg: '#1CB0F6', skin: '#F5CBA7', hair: '#78350F', shirt: '#A855F7', accessory: 'headband' } },
+      { name: 'Léo', role: 'Paredão · GOL', cfg: { bg: '#58CC02', skin: '#C68642', hair: '#0F172A', shirt: '#FF9600', accessory: 'gloves' } },
+      { name: 'Juninho', role: 'Camisa 10 · MEI', cfg: { bg: '#A855F7', skin: '#8D5524', hair: '#0F172A', shirt: '#FFC800', accessory: 'glasses' } },
+      { name: 'Rafa', role: 'Xerife · ZAG', cfg: { bg: '#FF9600', skin: '#F2C19B', hair: '#334155', shirt: '#1CB0F6', accessory: 'none' } },
+      { name: 'Cauã', role: 'Resenha · ATA', cfg: { bg: '#FF4B4B', skin: '#E0AC69', hair: '#1E293B', shirt: '#334155', accessory: 'none' } }
+    ];
+
+    /* ------------------------------------------------------------------------
+       2. GLOBAL TOAST, COPY & THEME SWITCHER
+       ------------------------------------------------------------------------ */
+    function showToast(msg, variant = 'green') {
+      const stack = document.getElementById('toastStack');
+      const el = document.createElement('div');
+      el.className = `fn-toast fn-toast-${variant}`;
+      el.textContent = msg;
+      stack.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(10px)';
+        el.style.transition = 'all 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2800);
+    }
+
+    function copyText(text, toastMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      showToast(toastMsg || `📋 Copiado: ${text}`, 'sky');
+    }
+
+    function copyAllTokens() {
+      const code = document.getElementById('cssTokensExport').innerText;
+      copyText(code, '⚡ Todos os tokens CSS do FutNaldos copiados!');
+    }
+
+    const themeBtn = document.getElementById('btnThemeToggle');
+    themeBtn.addEventListener('click', () => {
+      const html = document.documentElement;
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      const next = isDark ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      document.getElementById('themeIcon').textContent = next === 'dark' ? '🌙' : '☀️';
+      document.getElementById('themeLabel').textContent = next === 'dark' ? 'Estádio Noturno' : 'Dia de Jogo';
+      renderNeutralSwatches();
+      showToast(next === 'dark' ? '🌙 Modo Estádio Noturno ativado!' : '☀️ Modo Dia de Jogo ativado!', next === 'dark' ? 'sky' : 'gold');
+    });
+
+    // Mobile sidebar toggle
+    document.getElementById('btnMenuToggle').addEventListener('click', () => {
+      document.getElementById('dsSidebar').classList.toggle('open');
+    });
+    document.querySelectorAll('.ds-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('dsSidebar').classList.remove('open');
+      });
+    });
+
+    /* ------------------------------------------------------------------------
+       3. FOUNDATIONS: COLOR SWATCHES & SVG GALLERIES
+       ------------------------------------------------------------------------ */
+    const BRAND_SWATCHES = [
+      { name: 'Gramado Arcade', token: '--fn-green-500', hex: '#58CC02', usage: 'CTA Primário / Vitória' },
+      { name: 'Gramado Edge', token: '--fn-green-600', hex: '#46A302', usage: 'Borda 3D Primária' },
+      { name: 'Amarelo Troféu', token: '--fn-gold-500', hex: '#FFC800', usage: 'MVP / Lenda / 1º Lugar' },
+      { name: 'Azul Elétrico', token: '--fn-sky-500', hex: '#1CB0F6', usage: 'Secundário / Assistência' },
+      { name: 'Roxo Épico', token: '--fn-purple-500', hex: '#A855F7', usage: 'Admin / Série A / Sorteio' },
+      { name: 'Coral Cartão', token: '--fn-coral-500', hex: '#FF4B4B', usage: 'Alerta / Bagre / Erro' },
+      { name: 'Fogo Streak', token: '--fn-orange-500', hex: '#FF9600', usage: 'Sequência Semanal' }
+    ];
+
+    function renderBrandSwatches() {
+      const mount = document.getElementById('brandSwatchGrid');
+      mount.innerHTML = BRAND_SWATCHES.map(s => `
+        <button class="swatch-card" onclick="copyText('var(${s.token})', '🎨 Token ${s.token} (${s.hex}) copiado!')">
+          <div class="swatch-color" style="background:${s.hex};">
+            <span class="swatch-copy-hint">Copiar var</span>
+          </div>
+          <div class="swatch-info">
+            <div class="swatch-name">${s.name}</div>
+            <div class="swatch-meta">${s.hex} · ${s.token}</div>
+            <div style="font-size:11px;font-weight:700;color:var(--text-secondary);margin-top:3px;">${s.usage}</div>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function renderNeutralSwatches() {
+      const cs = getComputedStyle(document.documentElement);
+      const list = [
+        { name: 'Canvas (Fundo)', token: '--bg-canvas' },
+        { name: 'Surface (Cards)', token: '--bg-surface' },
+        { name: 'Subtle (Inputs)', token: '--bg-subtle' },
+        { name: 'Texto Primário', token: '--text-primary' },
+        { name: 'Texto Secundário', token: '--text-secondary' },
+        { name: 'Borda Padrão', token: '--border-default' }
+      ];
+      document.getElementById('neutralSwatchGrid').innerHTML = list.map(s => {
+        const val = cs.getPropertyValue(s.token).trim();
+        return `<button class="swatch-card" onclick="copyText('var(${s.token})', '🧱 Token ${s.token} copiado!')">
+          <div class="swatch-color" style="background:${val};border-bottom:1.5px solid var(--border-default);">
+            <span class="swatch-copy-hint">Copiar var</span>
+          </div>
+          <div class="swatch-info">
+            <div class="swatch-name">${s.name}</div>
+            <div class="swatch-meta">${val} · ${s.token}</div>
+          </div>
+        </button>`;
+      }).join('');
+    }
+
+    function renderSVGGalleries() {
+      document.getElementById('avatarShowcaseGrid').innerHTML = AVATARS.map(a => `
+        <div style="background:var(--bg-subtle);border:2px solid var(--border-default);border-radius:16px;padding:12px;text-align:center;">
+          <div style="display:flex;justify-content:center;margin-bottom:6px;">${makeAvatarSVG({ ...a.cfg, size: 58 })}</div>
+          <div class="font-display" style="font-size:14px;font-weight:700;">${a.name}</div>
+          <div style="font-size:11px;font-weight:800;color:var(--text-muted);">${a.role}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('crestShowcaseGrid').innerHTML = [
+        makeCrestSVG('#58CC02', '#FFC800', '⚽', 'FutNaldos FC'),
+        makeCrestSVG('#1CB0F6', '#FFFFFF', '⚡', 'Racha Trovão'),
+        makeCrestSVG('#A855F7', '#FFC800', '👑', 'Reis da Quarta'),
+        makeCrestSVG('#FF4B4B', '#FFC800', '🔥', 'Fúria Society')
+      ].join('');
+    }
+
+    /* ------------------------------------------------------------------------
+       4. CORE CONTROLS INTERACTIONS
+       ------------------------------------------------------------------------ */
+    function triggerMotion(el, cls) {
+      el.classList.remove('anim-pop', 'anim-shake', 'anim-pulse');
+      void el.offsetWidth;
+      el.classList.add(cls);
+    }
+
+    function simulateLoading(btn) {
+      if (btn.disabled) return;
+      const orig = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<span class="fn-spinner"></span> Salvando...';
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.innerHTML = orig;
+        showToast('✅ Ação concluída com sucesso!', 'green');
+      }, 1300);
+    }
+
+    function selectSingleChip(btn) {
+      btn.parentElement.querySelectorAll('.fn-chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function setPresenceSeg(btn, state) {
+      btn.parentElement.querySelectorAll('.fn-seg-btn').forEach(b => b.className = 'fn-seg-btn');
+      btn.classList.add(`active-${state}`);
+      const msgs = { yes: '⚽ Boa! Presença confirmada (+40 XP)!', maybe: '🤔 Beleza, avisa até quarta 16h!', no: '😢 Faltou hoje — cuidado com o Streak!' };
+      showToast(msgs[state], state === 'yes' ? 'green' : state === 'maybe' ? 'gold' : 'coral');
+    }
+
+    let demoScore = 4;
+    function stepDemoScore(delta) {
+      demoScore = Math.max(0, Math.min(99, demoScore + delta));
+      document.getElementById('demoScoreVal').textContent = demoScore;
+    }
+
+    function toggleSwitch(el) {
+      const cur = el.getAttribute('aria-checked') === 'true';
+      el.setAttribute('aria-checked', String(!cur));
+      showToast(!cur ? '🐟 Modo Resenha ON: votação de Bagre liberada!' : '🧘 Modo Resenha OFF: apenas prêmios positivos.', 'sky');
+    }
+
+    function setMobDemoTab(btn) {
+      btn.parentElement.querySelectorAll('.mob-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    /* ------------------------------------------------------------------------
+       5. GAMIFICATION: EVOLUTIVE CARD, XP, VOTING & H2H
+       ------------------------------------------------------------------------ */
+    const CARD_TIERS = {
+      common: {
+        cls: 'rarity-common', tag: 'COMUM · VÁRZEA', ovr: 68, lvl: 4, xpPct: 35,
+        stats: { FIN: 69, PAS: 64, DRI: 70, DEF: 52, FIS: 68 },
+        badge: 'COMUM · NÍVEL 4', badgeCls: 'fn-badge-neutral',
+        desc: 'Carta inicial de todo jogador recém-chegado na pelada. Clean, leve e pronta para evoluir nos primeiros jogos.'
+      },
+      rare: {
+        cls: 'rarity-rare', tag: 'RARA · SÉRIE C', ovr: 77, lvl: 14, xpPct: 62,
+        stats: { FIN: 79, PAS: 74, DRI: 80, DEF: 61, FIS: 75 },
+        badge: 'RARA · NÍVEL 14', badgeCls: 'fn-badge-sky',
+        desc: 'Desbloqueada para titulares frequentes! Ganha moldura Azul Elétrico com brilho celeste.'
+      },
+      epic: {
+        cls: 'rarity-epic', tag: 'ÉPICA · SÉRIE A', ovr: 86, lvl: 26, xpPct: 78,
+        stats: { FIN: 88, PAS: 83, DRI: 89, DEF: 68, FIS: 82 },
+        badge: 'ÉPICA · NÍVEL 26', badgeCls: 'fn-badge-purple',
+        desc: 'Para quem decide jogos toda semana. Visual Roxo Épico de alto impacto e atributos turbinados.'
+      },
+      legend: {
+        cls: 'rarity-legend', tag: '👑 LENDA · MVP', ovr: 93, lvl: 38, xpPct: 90,
+        stats: { FIN: 95, PAS: 89, DRI: 94, DEF: 74, FIS: 88 },
+        badge: 'LENDÁRIA · NÍVEL 38', badgeCls: 'fn-badge-gold',
+        desc: 'Cartinha dourada com borda chanfrada, efeito foil ao passar o mouse e coroa de craque absoluto do grupo.'
+      }
+    };
+
+    function renderPlayerCardHTML(player, tierKey) {
+      const t = CARD_TIERS[tierKey];
+      const statsHTML = Object.entries(t.stats).map(([k, v]) =>
+        `<div><div class="pc-stat-label">${k}</div><div class="pc-stat-val">${v}</div></div>`
+      ).join('');
+      return `<div class="player-card ${t.cls}">
+        <div class="pc-top">
+          <div>
+            <div class="pc-ovr">${t.ovr}</div>
+            <span class="pc-pos">${player.pos}</span>
+          </div>
+          <span class="pc-rarity-tag">${t.tag}</span>
+        </div>
+        <div class="pc-avatar-wrap">${makeAvatarSVG({ ...player.avatar, size: 84 })}</div>
+        <div class="pc-name">${player.name}</div>
+        <div class="pc-nickname">"${player.nick}" · FutNaldos</div>
+        <div class="pc-stats">${statsHTML}</div>
+        <div class="pc-lvl-bar">
+          <span>NV ${t.lvl}</span>
+          <div class="pc-lvl-track"><div class="pc-lvl-fill" style="width:${t.xpPct}%;"></div></div>
+          <span>${t.xpPct}%</span>
+        </div>
+      </div>`;
+    }
+
+    function setShowcaseCardRarity(tierKey, btn) {
+      if (btn) selectSingleChip(btn);
+      const t = CARD_TIERS[tierKey];
+      document.getElementById('interactivePlayerCardMount').innerHTML = renderPlayerCardHTML(
+        { name: 'Vitinho', nick: 'Canhotinha', pos: 'ATA', avatar: AVATARS[0].cfg },
+        tierKey
+      );
+      const b = document.getElementById('cardSpecBadge');
+      b.className = `fn-badge ${t.badgeCls}`;
+      b.textContent = t.badge;
+      document.getElementById('cardSpecDesc').textContent = t.desc;
+    }
+
+    // XP Simulator
+    let xpState = { level: 14, xp: 340, max: 500 };
+    function addDemoXP(amount, reason) {
+      xpState.xp += amount;
+      let leveled = false;
+      while (xpState.xp >= xpState.max) {
+        xpState.xp -= xpState.max;
+        xpState.level += 1;
+        leveled = true;
+      }
+      const pct = Math.round((xpState.xp / xpState.max) * 100);
+      document.getElementById('xpProgressBar').style.width = pct + '%';
+      document.getElementById('xpCounterText').textContent = `${xpState.xp} / ${xpState.max} XP`;
+      const liga = xpState.level >= 20 ? 'SÉRIE A' : 'SÉRIE B';
+      document.getElementById('xpLevelBadge').textContent = `NÍVEL ${xpState.level} · ${liga}`;
+      if (leveled) {
+        showToast(`🎉 LEVEL UP! Você subiu para o Nível ${xpState.level}!`, 'gold');
+      } else {
+        showToast(`${reason} +${amount} XP`, 'green');
+      }
+    }
+
+    // Post-Match Voting
+    const VOTING_POLLS = [
+      {
+        id: 'mvp', title: '👑 Craque do Jogo (MVP)', sub: 'Quem carregou o piano na quarta?', color: '#FFC800', votedCls: 'voted', myVote: 0,
+        options: [
+          { name: 'Vitinho', stat: '2 gols · 1 assist', votes: 7, av: AVATARS[0].cfg },
+          { name: 'Dudu', stat: '2 gols · 2 assists', votes: 5, av: AVATARS[1].cfg },
+          { name: 'Léo Muralha', stat: '9 defesas difíceis', votes: 3, av: AVATARS[2].cfg }
+        ]
+      },
+      {
+        id: 'bagre', title: '🐟 Bagre / Bola Murcha', sub: 'Zoeira saudável: quem isolou a bola na Lua?', color: '#FF4B4B', votedCls: 'voted-coral', myVote: 0,
+        options: [
+          { name: 'Cauã', stat: 'Perdeu gol embaixo da trave', votes: 8, av: AVATARS[5].cfg },
+          { name: 'Rafa', stat: 'Furou em bola recuada', votes: 4, av: AVATARS[4].cfg },
+          { name: 'Juninho', stat: 'Tentou lambreta e caiu', votes: 3, av: AVATARS[3].cfg }
+        ]
+      },
+      {
+        id: 'garcom', title: '🎯 Garçom da Rodada', sub: 'Quem deixou os amigos na cara do gol?', color: '#1CB0F6', votedCls: 'voted', myVote: 0,
+        options: [
+          { name: 'Dudu', stat: '3 passes açucarados', votes: 9, av: AVATARS[1].cfg },
+          { name: 'Juninho', stat: '2 assistências', votes: 4, av: AVATARS[3].cfg }
+        ]
+      },
+      {
+        id: 'paredao', title: '🧤 Paredão do Dia', sub: 'Quem fechou o gol e salvou o time?', color: '#58CC02', votedCls: 'voted', myVote: 0,
+        options: [
+          { name: 'Léo Muralha', stat: 'Pegou até pênalti!', votes: 11, av: AVATARS[2].cfg },
+          { name: 'Rafa (no gol)', stat: 'Quebrou galho bem', votes: 2, av: AVATARS[4].cfg }
+        ]
+      }
+    ];
+
+    function renderVotingPolls(targetId = 'votingGridMount') {
+      const mount = document.getElementById(targetId);
+      if (!mount) return;
+      mount.innerHTML = VOTING_POLLS.map((poll, pIdx) => {
+        const total = poll.options.reduce((a, b) => a + b.votes, 0) || 1;
+        const optsHTML = poll.options.map((opt, oIdx) => {
+          const pct = Math.round((opt.votes / total) * 100);
+          const isVoted = poll.myVote === oIdx;
+          return `<button class="vote-option ${isVoted ? poll.votedCls : ''}" onclick="castPollVote(${pIdx}, ${oIdx})">
+            ${makeAvatarSVG({ ...opt.av, size: 38 })}
+            <div style="flex:1;">
+              <div class="flex-between">
+                <span class="font-display" style="font-size:14px;font-weight:700;">${opt.name} ${isVoted ? '✓' : ''}</span>
+                <span class="font-mono tabular" style="font-size:12px;font-weight:700;">${pct}% (${opt.votes})</span>
+              </div>
+              <div style="font-size:11px;color:var(--text-muted);font-weight:700;">${opt.stat}</div>
+              <div class="vote-bar-bg"><div class="vote-bar-fill" style="width:${pct}%;background:${poll.color};"></div></div>
+            </div>
+          </button>`;
+        }).join('');
+        return `<div class="fn-card">
+          <h4 style="font-size:17px;margin-bottom:2px;">${poll.title}</h4>
+          <p style="font-size:12px;color:var(--text-secondary);font-weight:700;margin-bottom:12px;">${poll.sub}</p>
+          ${optsHTML}
+        </div>`;
+      }).join('');
+    }
+
+    function castPollVote(pIdx, oIdx) {
+      const poll = VOTING_POLLS[pIdx];
+      if (poll.myVote !== oIdx) {
+        poll.options[poll.myVote].votes = Math.max(0, poll.options[poll.myVote].votes - 1);
+        poll.myVote = oIdx;
+        poll.options[oIdx].votes += 1;
+        showToast(`🗳️ Voto computado em ${poll.options[oIdx].name} (${poll.title})!`, poll.id === 'bagre' ? 'coral' : 'gold');
+        renderVotingPolls('votingGridMount');
+        renderPreviewScreens();
+      }
+    }
+
+    // Rivalidade H2H
+    const H2H_MATCHUPS = [
+      { p1: 'Vitinho', av1: AVATARS[0].cfg, w1: 9, g1: 16, p2: 'Juninho', av2: AVATARS[3].cfg, w2: 5, g2: 11, draws: 3, tag: '🔥 Juninho é freguês oficial!' },
+      { p1: 'Dudu', av1: AVATARS[1].cfg, w1: 6, g1: 9, p2: 'Rafa', av2: AVATARS[4].cfg, w2: 6, g2: 7, draws: 4, tag: '⚖️ Clássico empatado na faca!' },
+      { p1: 'Léo', av1: AVATARS[2].cfg, w1: 8, g1: 2, p2: 'Vitinho', av2: AVATARS[0].cfg, w2: 7, g2: 14, draws: 2, tag: '🧤 Muralha segura o Artilheiro!' }
+    ];
+
+    function renderH2H(idx, btn) {
+      if (btn) selectSingleChip(btn);
+      const m = H2H_MATCHUPS[idx];
+      const tot = m.w1 + m.draws + m.w2;
+      const p1Pct = Math.round((m.w1 / tot) * 100);
+      const drPct = Math.round((m.draws / tot) * 100);
+      const p2Pct = 100 - p1Pct - drPct;
+      document.getElementById('h2hMount').innerHTML = `
+        <div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;text-align:center;">
+          <div>
+            <div style="display:flex;justify-content:center;margin-bottom:6px;">${makeAvatarSVG({ ...m.av1, size: 64 })}</div>
+            <div class="font-display" style="font-size:19px;font-weight:700;">${m.p1}</div>
+            <div class="font-display tabular" style="font-size:30px;font-weight:700;color:var(--fn-green-600);">${m.w1} V</div>
+            <div style="font-size:12px;font-weight:800;color:var(--text-muted);">${m.g1} gols no confronto</div>
+          </div>
+          <div>
+            <div class="fn-badge fn-badge-neutral" style="font-size:13px;">${tot} JOGOS CONTRA</div>
+            <div class="font-display" style="font-size:24px;font-weight:700;margin:6px 0;color:var(--text-muted);">VS</div>
+            <div style="font-size:12px;font-weight:800;color:var(--text-muted);">${m.draws} empates</div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:center;margin-bottom:6px;">${makeAvatarSVG({ ...m.av2, size: 64 })}</div>
+            <div class="font-display" style="font-size:19px;font-weight:700;">${m.p2}</div>
+            <div class="font-display tabular" style="font-size:30px;font-weight:700;color:var(--fn-sky-600);">${m.w2} V</div>
+            <div style="font-size:12px;font-weight:800;color:var(--text-muted);">${m.g2} gols no confronto</div>
+          </div>
+        </div>
+        <div class="h2h-bar">
+          <div style="width:${p1Pct}%;background:var(--fn-green-500);"></div>
+          <div style="width:${drPct}%;background:var(--border-strong);"></div>
+          <div style="width:${p2Pct}%;background:var(--fn-sky-500);"></div>
+        </div>
+        <div style="text-align:center;"><span class="fn-badge fn-badge-gold">${m.tag}</span></div>
+      `;
+    }
+
+    /* ------------------------------------------------------------------------
+       6. DOMAIN: INTERACTIVE SÚMULA, RANKINGS & BALANCED TEAM DRAW
+       ------------------------------------------------------------------------ */
+    let sumulaMode = 'racha';
+    let opponentManualGoals = 1;
+    let sumulaPlayers = [
+      { id: 0, name: 'Vitinho', team: 'A', g: 1, a: 1, gc: 0, av: AVATARS[0].cfg },
+      { id: 1, name: 'Dudu', team: 'A', g: 1, a: 1, gc: 0, av: AVATARS[1].cfg },
+      { id: 2, name: 'Juninho', team: 'B', g: 1, a: 0, gc: 0, av: AVATARS[3].cfg },
+      { id: 3, name: 'Cauã', team: 'B', g: 0, a: 1, gc: 0, av: AVATARS[5].cfg }
+    ];
+
+    function setSumulaMode(mode, btn) {
+      sumulaMode = mode;
+      btn.parentElement.querySelectorAll('.fn-seg-btn').forEach(b => b.className = 'fn-seg-btn');
+      btn.classList.add('active-default');
+      document.getElementById('sumulaTeamALabel').textContent = mode === 'racha' ? '🦺 Time Coletes' : '🛡️ FutNaldos FC';
+      document.getElementById('sumulaTeamBLabel').textContent = mode === 'racha' ? '⚫ Sem Colete' : '🦅 Adversário';
+      document.getElementById('btnOppMinus').style.display = mode === 'adversario' ? 'inline-flex' : 'none';
+      document.getElementById('btnOppPlus').style.display = mode === 'adversario' ? 'inline-flex' : 'none';
+      renderSumula();
+    }
+
+    function adjustOpponentScore(delta) {
+      opponentManualGoals = Math.max(0, opponentManualGoals + delta);
+      renderSumula();
+    }
+
+    function updateSumulaStat(idx, field) {
+      sumulaPlayers[idx][field] += 1;
+      renderSumula();
+    }
+
+    function resetSumula() {
+      sumulaPlayers.forEach(p => { p.g = 0; p.a = 0; p.gc = 0; });
+      opponentManualGoals = 0;
+      renderSumula();
+      showToast('↺ Súmula zerada!', 'sky');
+    }
+
+    function saveSumula() {
+      const sA = document.getElementById('sumulaScoreA').textContent;
+      const sB = document.getElementById('sumulaScoreB').textContent;
+      showToast(`⚽ Apita o juiz! Placar ${sA} × ${sB} salvo e +120 XP distribuídos!`, 'green');
+    }
+
+    function renderSumula() {
+      let scoreA = 0, scoreB = 0;
+      if (sumulaMode === 'racha') {
+        sumulaPlayers.forEach(p => {
+          if (p.team === 'A') { scoreA += p.g; scoreB += p.gc; }
+          else { scoreB += p.g; scoreA += p.gc; }
+        });
+      } else {
+        sumulaPlayers.forEach(p => { scoreA += p.g; scoreB += p.gc; });
+        scoreB += opponentManualGoals;
+      }
+      document.getElementById('sumulaScoreA').textContent = scoreA;
+      document.getElementById('sumulaScoreB').textContent = scoreB;
+
+      document.getElementById('sumulaPlayersMount').innerHTML = sumulaPlayers.map((p, idx) => `
+        <div style="background:var(--bg-subtle);border:2px solid var(--border-default);border-radius:16px;padding:12px;">
+          <div class="flex-between" style="margin-bottom:8px;">
+            <div class="flex-row" style="gap:8px;">
+              ${makeAvatarSVG({ ...p.av, size: 36 })}
+              <div>
+                <div class="font-display" style="font-size:15px;font-weight:700;">${p.name}</div>
+                <span style="font-size:11px;font-weight:800;color:var(--text-muted);">${sumulaMode === 'racha' ? (p.team === 'A' ? '🦺 Coletes' : '⚫ Sem Colete') : '🛡️ FutNaldos'}</span>
+              </div>
+            </div>
+            <div class="font-mono tabular" style="font-size:12px;font-weight:700;">${p.g}G · ${p.a}A${p.gc ? ` · ${p.gc}GC` : ''}</div>
+          </div>
+          <div class="flex-row" style="gap:6px;">
+            <button class="fn-btn fn-btn-primary fn-btn-sm" style="flex:1;" onclick="updateSumulaStat(${idx}, 'g')">+1 ⚽</button>
+            <button class="fn-btn fn-btn-sky fn-btn-sm" style="flex:1;" onclick="updateSumulaStat(${idx}, 'a')">+1 🎯</button>
+            <button class="fn-btn fn-btn-coral fn-btn-sm" title="Gol Contra" onclick="updateSumulaStat(${idx}, 'gc')">+1 GC</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Rankings Data
+    const RANKING_DATA = {
+      artilheiros: {
+        unit: 'gols', col: 'Gols',
+        rows: [
+          { name: 'Vitinho', pos: 'ATA', val: 24, extra: '18 jogos · 1.33/j', av: AVATARS[0].cfg, badge: '👑 Artilheiro' },
+          { name: 'Juninho', pos: 'MEI', val: 19, extra: '17 jogos · 1.12/j', av: AVATARS[3].cfg, badge: '🔥 Em alta' },
+          { name: 'Dudu', pos: 'MEI', val: 15, extra: '19 jogos · 0.79/j', av: AVATARS[1].cfg, badge: '🎯 Garçom' },
+          { name: 'Cauã', pos: 'ATA', val: 11, extra: '16 jogos · 0.69/j', av: AVATARS[5].cfg, badge: '⚡ Veloz' },
+          { name: 'Rafa', pos: 'ZAG', val: 5, extra: '18 jogos · 0.28/j', av: AVATARS[4].cfg, badge: '🛡️ Xerife' }
+        ]
+      },
+      garcons: {
+        unit: 'assists', col: 'Assistências',
+        rows: [
+          { name: 'Dudu', pos: 'MEI', val: 21, extra: '19 jogos · Rei do Passe', av: AVATARS[1].cfg, badge: '🎯 Garçom Mor' },
+          { name: 'Vitinho', pos: 'ATA', val: 14, extra: '18 jogos · Completo', av: AVATARS[0].cfg, badge: '👑 Lenda' },
+          { name: 'Juninho', pos: 'MEI', val: 12, extra: '17 jogos · Visão 10', av: AVATARS[3].cfg, badge: '✨ Maestro' },
+          { name: 'Rafa', pos: 'ZAG', val: 7, extra: '18 jogos · Lançamento', av: AVATARS[4].cfg, badge: '🛡️ Xerife' },
+          { name: 'Léo', pos: 'GOL', val: 4, extra: '18 jogos · Reposição', av: AVATARS[2].cfg, badge: '🧤 Paredão' }
+        ]
+      },
+      mvp: {
+        unit: 'pts', col: 'Pontos MVP',
+        rows: [
+          { name: 'Vitinho', pos: 'ATA', val: 940, extra: '6x Craque do Jogo', av: AVATARS[0].cfg, badge: '👑 MVP Líder' },
+          { name: 'Dudu', pos: 'MEI', val: 890, extra: '5x Craque do Jogo', av: AVATARS[1].cfg, badge: '🥈 Série A' },
+          { name: 'Léo', pos: 'GOL', val: 845, extra: '4x Craque do Jogo', av: AVATARS[2].cfg, badge: '🧤 Muralha' },
+          { name: 'Juninho', pos: 'MEI', val: 780, extra: '3x Craque do Jogo', av: AVATARS[3].cfg, badge: '⚡ Camisa 10' },
+          { name: 'Rafa', pos: 'ZAG', val: 710, extra: '2x Craque do Jogo', av: AVATARS[4].cfg, badge: '🛡️ Titular' }
+        ]
+      },
+      aproveitamento: {
+        unit: '%', col: 'Aproveit.',
+        rows: [
+          { name: 'Léo', pos: 'GOL', val: 78, extra: '14V · 1E · 3D', av: AVATARS[2].cfg, badge: '🔥 Pé Quente' },
+          { name: 'Vitinho', pos: 'ATA', val: 74, extra: '13V · 2E · 3D', av: AVATARS[0].cfg, badge: '👑 Decisivo' },
+          { name: 'Dudu', pos: 'MEI', val: 68, extra: '12V · 3E · 4D', av: AVATARS[1].cfg, badge: '🎯 Constante' },
+          { name: 'Rafa', pos: 'ZAG', val: 61, extra: '10V · 3E · 5D', av: AVATARS[4].cfg, badge: '🛡️ Sólido' },
+          { name: 'Cauã', pos: 'ATA', val: 48, extra: '7V · 2E · 7D', av: AVATARS[5].cfg, badge: '🐟 Zicado' }
+        ]
+      },
+      paredao: {
+        unit: 'defesas', col: 'Defesas',
+        rows: [
+          { name: 'Léo', pos: 'GOL', val: 86, extra: '5 jogos sem sofrer gol', av: AVATARS[2].cfg, badge: '🧤 Muralha' },
+          { name: 'Rafa', pos: 'ZAG', val: 31, extra: '2 jogos no gol', av: AVATARS[4].cfg, badge: '🛡️ Quebra-galho' },
+          { name: 'Cauã', pos: 'ATA', val: 18, extra: '1 jogo no gol', av: AVATARS[5].cfg, badge: '😅 Guerreiro' }
+        ]
+      }
+    };
+
+    function renderRanking(tabKey, btn) {
+      if (btn) selectSingleChip(btn);
+      const data = RANKING_DATA[tabKey];
+      const top = data.rows;
+      // Order on podium: 2nd, 1st, 3rd
+      const slots = [
+        { item: top[1], rank: 2, cls: 'podium-2', medal: '🥈' },
+        { item: top[0], rank: 1, cls: 'podium-1', medal: '👑' },
+        { item: top[2], rank: 3, cls: 'podium-3', medal: '🥉' }
+      ];
+      document.getElementById('rankingPodiumMount').innerHTML = slots.map(s => {
+        if (!s.item) return '<div></div>';
+        return `<div class="podium-slot">
+          ${makeAvatarSVG({ ...s.item.av, size: s.rank === 1 ? 62 : 50 })}
+          <div class="font-display" style="font-size:15px;font-weight:700;margin-top:4px;">${s.item.name}</div>
+          <div class="podium-pedestal ${s.cls}">
+            <div style="font-size:20px;">${s.medal}</div>
+            <div class="tabular" style="font-size:22px;line-height:1.1;">${s.item.val}${data.unit === '%' ? '%' : ''}</div>
+            <div style="font-size:11px;opacity:0.85;">${data.unit === '%' ? 'aprov.' : data.unit}</div>
+          </div>
+        </div>`;
+      }).join('');
+
+      document.getElementById('rankingTableMount').innerHTML = `<table class="fn-table">
+        <thead>
+          <tr><th>#</th><th>Jogador</th><th>Posição</th><th>Resumo</th><th style="text-align:right;">${data.col}</th></tr>
+        </thead>
+        <tbody>
+          ${top.map((r, i) => `<tr>
+            <td class="font-display tabular" style="font-size:16px;">${i + 1}º</td>
+            <td><div class="flex-row" style="gap:10px;">${makeAvatarSVG({ ...r.av, size: 34 })}<span>${r.name}</span></div></td>
+            <td><span class="fn-badge fn-badge-neutral">${r.pos}</span></td>
+            <td style="font-size:12px;color:var(--text-secondary);">${r.extra} · <strong>${r.badge}</strong></td>
+            <td class="font-display tabular" style="text-align:right;font-size:18px;color:var(--fn-green-600);">${r.val}${data.unit === '%' ? '%' : ''}</td>
+          </tr>`).join('')}
+        </tbody>
+      </table>`;
+    }
+
+    // Balanced Team Draw
+    const CONFIRMED_POOL = [
+      { name: 'Vitinho', pos: 'ATA', ovr: 93 },
+      { name: 'Dudu', pos: 'MEI', ovr: 86 },
+      { name: 'Léo', pos: 'GOL', ovr: 85 },
+      { name: 'Juninho', pos: 'MEI', ovr: 82 },
+      { name: 'Rafa', pos: 'ZAG', ovr: 79 },
+      { name: 'Gui', pos: 'ATA', ovr: 77 },
+      { name: 'Thiago', pos: 'ZAG', ovr: 74 },
+      { name: 'Cauã', pos: 'ATA', ovr: 72 }
+    ];
+
+    function shuffleBalancedTeams(silent = false) {
+      // Add slight random jitter so clicking produces fresh balanced variations
+      const pool = CONFIRMED_POOL.map(p => ({ ...p, sortKey: p.ovr + (Math.random() * 6 - 3) }))
+        .sort((a, b) => b.sortKey - a.sortKey);
+      const teamA = [], teamB = [];
+      let sumA = 0, sumB = 0;
+      pool.forEach(p => {
+        if (teamA.length < 4 && (sumA <= sumB || teamB.length >= 4)) {
+          teamA.push(p); sumA += p.ovr;
+        } else {
+          teamB.push(p); sumB += p.ovr;
+        }
+      });
+      const avgA = (sumA / teamA.length).toFixed(1);
+      const avgB = (sumB / teamB.length).toFixed(1);
+      const renderTeam = (title, emoji, badgeCls, avg, list) => `
+        <div style="background:var(--bg-subtle);border:2px solid var(--border-default);border-radius:16px;padding:12px;">
+          <div class="flex-between" style="margin-bottom:8px;">
+            <span class="font-display" style="font-size:14px;font-weight:700;">${emoji} ${title}</span>
+            <span class="fn-badge ${badgeCls}">OVR ${avg}</span>
+          </div>
+          ${list.map(p => `<div class="flex-between" style="padding:5px 0;border-bottom:1px dashed var(--border-default);font-size:13px;font-weight:800;">
+            <span>${p.name} <small style="color:var(--text-muted);">(${p.pos})</small></span>
+            <span class="font-mono">${p.ovr}</span>
+          </div>`).join('')}
+        </div>`;
+      document.getElementById('drawTeamsMount').innerHTML =
+        renderTeam('Time Coletes', '🦺', 'fn-badge-green', avgA, teamA) +
+        renderTeam('Sem Colete', '⚫', 'fn-badge-sky', avgB, teamB);
+      if (!silent) showToast(`🎲 Times balanceados! Coletes (${avgA}) vs Sem Colete (${avgB})`, 'sky');
+    }
+
+    /* ------------------------------------------------------------------------
+       7. REAL WEB + MOBILE SCREEN PREVIEWS
+       ------------------------------------------------------------------------ */
+    let currentPreviewScreen = 'home';
+
+    function setPreviewDevice(mode, btn) {
+      btn.parentElement.querySelectorAll('.fn-seg-btn').forEach(b => b.className = 'fn-seg-btn');
+      btn.classList.add('active-default');
+      document.getElementById('previewWebFrame').style.display = mode === 'mobile' ? 'none' : 'block';
+      document.getElementById('previewMobileFrame').style.display = mode === 'web' ? 'none' : 'flex';
+    }
+
+    function setPreviewScreen(screen, btn) {
+      currentPreviewScreen = screen;
+      if (btn) selectSingleChip(btn);
+      syncPreviewNavHighlights(screen);
+      renderPreviewScreens();
+    }
+
+    function syncPreviewFromNav(screen) {
+      currentPreviewScreen = screen;
+      const chipIdx = { home: 0, rankings: 1, elenco: 2, sumula: 3 }[screen];
+      const chips = document.querySelectorAll('#previewScreenTabs .fn-chip');
+      chips.forEach((c, i) => c.classList.toggle('active', i === chipIdx));
+      syncPreviewNavHighlights(screen);
+      renderPreviewScreens();
+    }
+
+    function syncPreviewNavHighlights(screen) {
+      document.querySelectorAll('.web-app-nav-item').forEach(el => el.classList.toggle('active', el.dataset.screen === screen));
+      document.querySelectorAll('#previewMobileNav .mob-tab').forEach(el => el.classList.toggle('active', el.dataset.screen === screen));
+      const urls = {
+        home: 'https://futnaldos.app/time/pelada-de-quarta',
+        rankings: 'https://futnaldos.app/time/pelada-de-quarta/rankings',
+        elenco: 'https://futnaldos.app/time/pelada-de-quarta/elenco',
+        sumula: 'https://futnaldos.app/time/pelada-de-quarta/sumula'
+      };
+      document.getElementById('webFrameUrl').textContent = urls[screen];
+    }
+
+    function getScreenHTML(screen, isMobile) {
+      if (screen === 'home') {
+        return `
+          <div style="background:linear-gradient(135deg,#58CC02,#1CB0F6);color:#fff;border-radius:18px;padding:${isMobile ? '14px' : '18px'};border:2px solid #2D6A00;box-shadow:0 4px 0 #2D6A00;margin-bottom:14px;">
+            <div class="flex-between">
+              <span style="font-size:11px;font-weight:900;background:rgba(0,0,0,0.22);padding:3px 8px;border-radius:99px;">PRÓXIMO JOGO · QUA 20H</span>
+              <span style="font-size:12px;font-weight:900;">10 / 12 VAGAS</span>
+            </div>
+            <div class="font-display" style="font-size:${isMobile ? '18px' : '22px'};font-weight:700;margin:8px 0 4px;">Arena Society Sul ⚽</div>
+            <div style="font-size:12px;font-weight:700;opacity:0.92;margin-bottom:10px;">Confirme presença para manter seu Streak de 6 semanas!</div>
+            <div class="flex-row" style="gap:8px;">
+              <button class="fn-btn fn-btn-gold fn-btn-sm" onclick="showToast('⚽ Tô dentro confirmado! +40 XP', 'green')">✓ Bora pro racha!</button>
+              <button class="fn-btn fn-btn-outline fn-btn-sm" onclick="syncPreviewFromNav('sumula')">+ Lançar Súmula</button>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:${isMobile ? '1fr 1fr' : 'repeat(3,1fr)'};gap:10px;margin-bottom:14px;">
+            <div style="background:var(--bg-surface);border:2px solid var(--border-default);border-radius:14px;padding:10px;text-align:center;">
+              <div style="font-size:11px;font-weight:800;color:var(--text-muted);">SEUS GOLS</div>
+              <div class="font-display tabular" style="font-size:24px;font-weight:700;color:var(--fn-green-600);">24</div>
+            </div>
+            <div style="background:var(--bg-surface);border:2px solid var(--border-default);border-radius:14px;padding:10px;text-align:center;">
+              <div style="font-size:11px;font-weight:800;color:var(--text-muted);">ASSISTS</div>
+              <div class="font-display tabular" style="font-size:24px;font-weight:700;color:var(--fn-sky-600);">14</div>
+            </div>
+            ${isMobile ? '' : `<div style="background:var(--bg-surface);border:2px solid var(--border-default);border-radius:14px;padding:10px;text-align:center;">
+              <div style="font-size:11px;font-weight:800;color:var(--text-muted);">MVPs</div>
+              <div class="font-display tabular" style="font-size:24px;font-weight:700;color:var(--fn-gold-600);">6 👑</div>
+            </div>`}
+          </div>
+
+          <div style="background:var(--bg-surface);border:2px solid var(--border-default);border-radius:16px;padding:12px;">
+            <div class="flex-between" style="margin-bottom:8px;">
+              <span class="font-display" style="font-size:14px;font-weight:700;">Último Resultado</span>
+              <span class="fn-badge fn-badge-sky" style="font-size:10px;">RACHA</span>
+            </div>
+            <div class="flex-between" style="background:var(--bg-subtle);padding:10px 12px;border-radius:12px;">
+              <span class="font-display" style="font-size:13px;font-weight:700;">🦺 Coletes</span>
+              <span class="font-display tabular" style="font-size:20px;font-weight:700;color:var(--fn-green-600);">5 × 4</span>
+              <span class="font-display" style="font-size:13px;font-weight:700;">Sem Colete ⚫</span>
+            </div>
+            <div style="font-size:11px;font-weight:800;color:var(--text-secondary);margin-top:8px;">👑 MVP: Vitinho · 🐟 Bagre: Cauã</div>
+          </div>`;
+      }
+
+      if (screen === 'rankings') {
+        const rows = RANKING_DATA.artilheiros.rows;
+        return `
+          <div class="flex-between" style="margin-bottom:10px;">
+            <div class="font-display" style="font-size:${isMobile ? '17px' : '20px'};font-weight:700;">🏆 Artilharia 2026</div>
+            <span class="fn-badge fn-badge-gold" style="font-size:10px;">TEMPORADA ATIVA</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:8px;margin-bottom:12px;text-align:center;">
+            <div style="background:#E2E8F0;color:#1E293B;border-radius:12px;padding:8px 4px;border:2px solid #94A3B8;">
+              <div style="font-size:12px;font-weight:900;">🥈 Juninho</div>
+              <div class="font-display" style="font-size:18px;font-weight:700;">19G</div>
+            </div>
+            <div style="background:#FFC800;color:#3A2500;border-radius:12px;padding:12px 4px;border:2px solid #D99B00;">
+              <div style="font-size:13px;font-weight:900;">👑 Vitinho</div>
+              <div class="font-display" style="font-size:22px;font-weight:700;">24G</div>
+            </div>
+            <div style="background:#FED7AA;color:#431407;border-radius:12px;padding:6px 4px;border:2px solid #C2410C;">
+              <div style="font-size:12px;font-weight:900;">🥉 Dudu</div>
+              <div class="font-display" style="font-size:16px;font-weight:700;">15G</div>
+            </div>
+          </div>
+          <div style="background:var(--bg-surface);border:2px solid var(--border-default);border-radius:14px;overflow:hidden;">
+            ${rows.map((r, i) => `<div class="flex-between" style="padding:9px 12px;border-bottom:1.5px solid var(--border-default);font-size:13px;font-weight:800;">
+              <div class="flex-row" style="gap:8px;">
+                <span class="font-display" style="width:20px;">${i + 1}º</span>
+                ${makeAvatarSVG({ ...r.av, size: 28 })}
+                <span>${r.name}</span>
+              </div>
+              <span class="font-display tabular" style="color:var(--fn-green-600);font-size:15px;">${r.val} G</span>
+            </div>`).join('')}
+          </div>`;
+      }
+
+      if (screen === 'elenco') {
+        return `
+          <div class="flex-between" style="margin-bottom:10px;">
+            <div class="font-display" style="font-size:${isMobile ? '17px' : '20px'};font-weight:700;">🃏 Sua Cartinha &amp; Elenco</div>
+            <button class="fn-btn fn-btn-sky fn-btn-sm" onclick="copyText('https://futnaldos.app/j/FUT-9482','📲 Link copiado!')">+ Convidar</button>
+          </div>
+          <div style="display:flex;justify-content:center;margin-bottom:12px;transform:${isMobile ? 'scale(0.88)' : 'scale(0.92)'};transform-origin:top center;">
+            ${renderPlayerCardHTML({ name: 'Vitinho', nick: 'Canhotinha', pos: 'ATA', avatar: AVATARS[0].cfg }, 'legend')}
+          </div>
+          <div style="background:var(--bg-surface);border:2px solid var(--border-default);border-radius:14px;padding:10px;">
+            <div class="font-display" style="font-size:13px;font-weight:700;margin-bottom:6px;">⚔️ Sua Maior Rivalidade</div>
+            <div class="flex-between" style="font-size:12px;font-weight:800;">
+              <span style="color:var(--fn-green-600);">Vitinho (9V)</span>
+              <span>3E</span>
+              <span style="color:var(--fn-sky-600);">Juninho (5V)</span>
+            </div>
+            <div class="h2h-bar" style="height:10px;margin:6px 0 0;">
+              <div style="width:53%;background:var(--fn-green-500);"></div>
+              <div style="width:18%;background:var(--border-strong);"></div>
+              <div style="width:29%;background:var(--fn-sky-500);"></div>
+            </div>
+          </div>`;
+      }
+
+      // screen === 'sumula'
+      const mvp = VOTING_POLLS[0];
+      const bagre = VOTING_POLLS[1];
+      return `
+        <div class="font-display" style="font-size:${isMobile ? '17px' : '20px'};font-weight:700;margin-bottom:10px;">⚽ Pós-Jogo &amp; Votação</div>
+        <div style="background:var(--bg-surface);border:2px solid var(--border-default);border-radius:14px;padding:12px;margin-bottom:10px;">
+          <div class="font-display" style="font-size:14px;font-weight:700;margin-bottom:6px;">${mvp.title}</div>
+          ${mvp.options.slice(0, 2).map((o, idx) => `<div class="flex-between" style="padding:6px 8px;background:var(--bg-subtle);border-radius:10px;margin-bottom:5px;font-size:12px;font-weight:800;">
+            <span>${o.name} (${o.votes} votos)</span>
+            <button class="fn-btn fn-btn-gold fn-btn-sm" style="padding:4px 9px;font-size:11px;" onclick="castPollVote(0, ${idx})">Votar</button>
+          </div>`).join('')}
+        </div>
+        <div style="background:var(--bg-surface);border:2px solid var(--fn-coral-500);border-radius:14px;padding:12px;">
+          <div class="font-display" style="font-size:14px;font-weight:700;margin-bottom:6px;">${bagre.title}</div>
+          ${bagre.options.slice(0, 2).map((o, idx) => `<div class="flex-between" style="padding:6px 8px;background:var(--fn-coral-100);border-radius:10px;margin-bottom:5px;font-size:12px;font-weight:800;">
+            <span>${o.name} (${o.votes} votos)</span>
+            <button class="fn-btn fn-btn-coral fn-btn-sm" style="padding:4px 9px;font-size:11px;" onclick="castPollVote(1, ${idx})">Indicar 🐟</button>
+          </div>`).join('')}
+        </div>`;
+    }
+
+    function renderPreviewScreens() {
+      document.getElementById('webScreenMount').innerHTML = getScreenHTML(currentPreviewScreen, false);
+      document.getElementById('mobileScreenMount').innerHTML = getScreenHTML(currentPreviewScreen, true);
+    }
+
+    /* ------------------------------------------------------------------------
+       8. SCROLL-SPY FOR SIDEBAR NAVIGATION
+       ------------------------------------------------------------------------ */
+    function initScrollSpy() {
+      const sections = document.querySelectorAll('main .ds-section[id]');
+      const links = document.querySelectorAll('.ds-nav-link');
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === `#${id}`));
+          }
+        });
+      }, { rootMargin: '-20% 0px -65% 0px' });
+      sections.forEach(s => obs.observe(s));
+    }
+
+    /* ------------------------------------------------------------------------
+       INIT ALL MODULES
+       ------------------------------------------------------------------------ */
+    renderBrandSwatches();
+    renderNeutralSwatches();
+    renderSVGGalleries();
+    setShowcaseCardRarity('legend');
+    renderVotingPolls('votingGridMount');
+    renderH2H(0);
+    renderSumula();
+    renderRanking('artilheiros');
+    shuffleBalancedTeams(true);
+    renderPreviewScreens();
+    initScrollSpy();
+  </script>
+</body>
+</html>

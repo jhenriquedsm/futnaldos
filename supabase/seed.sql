@@ -1,0 +1,12 @@
+-- ============================================================================
+-- FUTNALDOS — Seed Opcional de Exemplo
+-- Uso: depois de criar sua conta no app e criar 1 time, substitua o UUID abaixo
+-- pelo ID do seu time se quiser popular jogadores avulsos e 2 jogos de teste!
+-- ============================================================================
+
+-- Exemplo (descomente e substitua SEU_TEAM_ID e SEU_USER_ID):
+-- insert into public.team_members (team_id, is_guest, guest_name, guest_position) values
+--   ('SEU_TEAM_ID', true, 'Vitinho (Avulso)', 'ATA'),
+--   ('SEU_TEAM_ID', true, 'Dudu (Avulso)', 'MEI'),
+--   ('SEU_TEAM_ID', true, 'Léo Muralha (Avulso)', 'GOL'),
+--   ('SEU_TEAM_ID', true, 'Cauã (Avulso)', 'ATA');

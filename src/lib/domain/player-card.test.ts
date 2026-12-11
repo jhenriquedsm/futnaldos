@@ -1,0 +1,115 @@
+import { describe, expect, it } from 'vitest';
+import { computeMemberAchievements, computePlayerCardRatings } from './player-card';
+import type { MatchPlayerStatRow, MatchRow } from '@/types/database';
+
+function makeCompletedMatch(id: string, played_at: string, score_a: number, score_b: number): MatchRow {
+  return {
+    id,
+    team_id: 't1',
+    mode: 'racha',
+    status: 'completed',
+    played_at,
+    location: 'Arena',
+    team_a_name: 'Coletes',
+    team_b_name: 'Sem Colete',
+    score_a,
+    score_b,
+    voting_status: 'finished',
+    created_by: 'u1',
+    created_at: played_at,
+  };
+}
+
+describe('player card ratings & achievements', () => {
+  it('starts a brand new player with 0 matches at balanced base OVR 65 without NaN', () => {
+    const rating = computePlayerCardRatings({
+      position: 'ATA',
+      matchesPlayed: 0,
+      wins: 0,
+      goals: 0,
+      assists: 0,
+      saves: 0,
+      cleanSheets: 0,
+      mvpCount: 0,
+      currentStreak: 0,
+    });
+    expect(rating.overall).toBe(65);
+    expect(rating.attributes).toEqual({
+      FIN: 65,
+      PAS: 65,
+      DRI: 65,
+      DEF: 65,
+      FIS: 65,
+    });
+  });
+
+  it('weights overall by position and clamps all values within 60..99', () => {
+    const striker = computePlayerCardRatings({
+      position: 'ATA',
+      matchesPlayed: 10,
+      wins: 8,
+      goals: 22,
+      assists: 5,
+      saves: 0,
+      cleanSheets: 0,
+      mvpCount: 4,
+      currentStreak: 6,
+    });
+    const keeper = computePlayerCardRatings({
+      position: 'GOL',
+      matchesPlayed: 10,
+      wins: 8,
+      goals: 0,
+      assists: 1,
+      saves: 70,
+      cleanSheets: 6,
+      mvpCount: 3,
+      currentStreak: 6,
+    });
+    expect(striker.attributes.FIN).toBe(99);
+    expect(striker.overall).toBeGreaterThanOrEqual(82);
+    expect(striker.overall).toBeLessThanOrEqual(99);
+    expect(keeper.attributes.DEF).toBeGreaterThan(85);
+    expect(keeper.overall).toBeGreaterThanOrEqual(78);
+    expect(keeper.overall).toBeLessThanOrEqual(99);
+  });
+
+  it('unlocks all 6 achievements accurately with progress tracking', () => {
+    const matches = [
+      makeCompletedMatch('m1', '2026-10-01T20:00:00Z', 4, 0),
+      makeCompletedMatch('m2', '2026-10-08T20:00:00Z', 2, 0),
+      makeCompletedMatch('m3', '2026-10-15T20:00:00Z', 3, 0),
+      makeCompletedMatch('m4', '2026-10-22T20:00:00Z', 1, 1),
+      makeCompletedMatch('m5', '2026-10-29T20:00:00Z', 5, 2),
+      makeCompletedMatch('m6', '2026-11-05T20:00:00Z', 3, 1),
+    ];
+    const stats: MatchPlayerStatRow[] = matches.map((m, idx) => ({
+      id: `s${idx}`,
+      match_id: m.id,
+      member_id: 'mem1',
+      side: 'A',
+      goals: idx === 0 || idx === 4 ? 3 : 0, // 2 hat-tricks
+      assists: 2, // 12 total assists
+      own_goals: 0,
+      saves: idx === 0 ? 9 : 0,
+      clean_sheet: idx < 3, // 3 clean sheets
+    }));
+
+    const achievements = computeMemberAchievements({
+      memberId: 'mem1',
+      completedMatches: matches,
+      memberStats: stats,
+      bestStreak: 6,
+      mvpCount: 3,
+    });
+
+    const byKey = Object.fromEntries(achievements.map((a) => [a.key, a]));
+    expect(byKey.hat_trick.unlocked).toBe(true);
+    expect(byKey.hat_trick.count).toBe(2);
+    expect(byKey.invicto_5.unlocked).toBe(true);
+    expect(byKey.rei_assistencia.unlocked).toBe(true);
+    expect(byKey.fominha.unlocked).toBe(true);
+    expect(byKey.craque_3x.unlocked).toBe(true);
+    expect(byKey.muralha.unlocked).toBe(true);
+  });
+});

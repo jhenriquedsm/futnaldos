@@ -36,6 +36,7 @@ const POSITION_WEIGHTS: Record<
 > = {
   ATA: { FIN: 0.35, PAS: 0.15, DRI: 0.25, DEF: 0.05, FIS: 0.2 },
   MEI: { FIN: 0.2, PAS: 0.32, DRI: 0.25, DEF: 0.08, FIS: 0.15 },
+  LAT: { FIN: 0.08, PAS: 0.22, DRI: 0.15, DEF: 0.3, FIS: 0.25 },
   ZAG: { FIN: 0.08, PAS: 0.15, DRI: 0.12, DEF: 0.4, FIS: 0.25 },
   GOL: { FIN: 0.04, PAS: 0.12, DRI: 0.1, DEF: 0.54, FIS: 0.2 },
   CORINGA: { FIN: 0.2, PAS: 0.2, DRI: 0.2, DEF: 0.2, FIS: 0.2 },
@@ -64,7 +65,12 @@ export function computePlayerCardRatings(input: PlayerRatingInput): PlayerRating
     60,
     99
   );
-  const defPositionBonus = input.position === 'GOL' || input.position === 'ZAG' ? 8 : 0;
+  const defPositionBonus =
+    input.position === 'GOL' || input.position === 'ZAG'
+      ? 8
+      : input.position === 'LAT'
+      ? 5
+      : 0;
   const DEF = clamp(
     55 +
       defPositionBonus +

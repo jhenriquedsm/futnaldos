@@ -16,8 +16,9 @@ Aplicação Web & Mobile (PWA) construída em **Next.js (App Router) + TypeScrip
 ## Como Configurar o Supabase (2 Minutos)
 
 1. Crie um projeto gratuito em [supabase.com](https://supabase.com).
-2. No painel do Supabase, vá em **SQL Editor → New Query** e execute todo o conteúdo de:
+2. No painel do Supabase, vá em **SQL Editor → New Query** e execute em ordem o conteúdo de:
    - `supabase/migrations/0001_initial_schema.sql`
+   - `supabase/migrations/0002_add_lat_position.sql`
 3. *(Opcional)* Para habilitar **"Continuar com Google"**, ative o provider Google em **Authentication → Providers → Google** e adicione `http://localhost:3000/auth/callback` (e sua URL da Vercel) em **Authentication → URL Configuration → Redirect URLs**.
 4. Copie `.env.example` para `.env.local` e preencha:
    ```env

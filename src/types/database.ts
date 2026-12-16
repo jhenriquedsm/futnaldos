@@ -1,4 +1,4 @@
-export type PlayerPosition = 'GOL' | 'ZAG' | 'MEI' | 'ATA' | 'CORINGA';
+export type PlayerPosition = 'GOL' | 'ZAG' | 'LAT' | 'MEI' | 'ATA' | 'CORINGA';
 export type TeamRole = 'admin' | 'captain' | 'player';
 export type MatchMode = 'racha' | 'adversario';
 export type MatchStatus = 'scheduled' | 'completed';
@@ -9,12 +9,29 @@ export type VoteCategory = 'mvp' | 'garcom' | 'paredao' | 'bagre';
 export type CardRarity = 'common' | 'rare' | 'epic' | 'legend';
 export type LeagueId = 'varzea' | 'serie_c' | 'serie_b' | 'serie_a' | 'lenda';
 
+export type AvatarHairStyle = 'classic' | 'bald';
+export type AvatarHeadSize = 'normal' | 'chefenaldo';
+export type AvatarAccessory =
+  | 'none'
+  | 'crown'
+  | 'headband'
+  | 'gloves'
+  | 'glasses'
+  | 'cangaceiro'
+  | 'cap'
+  | 'bagre_hat'
+  | 'halo'
+  | 'headphones';
+
 export interface AvatarConfig {
   bg: string;
   skin: string;
   hair: string;
+  hairStyle?: AvatarHairStyle;
+  headSize?: AvatarHeadSize;
+  beard?: boolean;
   shirt: string;
-  accessory: 'none' | 'crown' | 'headband' | 'gloves' | 'glasses';
+  accessory: AvatarAccessory;
 }
 
 export interface CrestConfig {
@@ -123,10 +140,13 @@ export interface UserVoteRow {
   nominee_member_id: string;
 }
 
-export const DEFAULT_AVATAR_CONFIG: AvatarConfig = {
+export const DEFAULT_AVATAR_CONFIG: Required<AvatarConfig> = {
   bg: '#1CB0F6',
   skin: '#F2C19B',
   hair: '#1E293B',
+  hairStyle: 'classic',
+  headSize: 'normal',
+  beard: false,
   shirt: '#58CC02',
   accessory: 'none',
 };

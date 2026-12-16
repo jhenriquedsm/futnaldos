@@ -8,18 +8,32 @@ import type { ActionResult } from './auth';
 const profileSchema = z.object({
   displayName: z.string().min(2, 'Nome precisa ter pelo menos 2 letras').max(50),
   nickname: z.string().min(2, 'Apelido precisa ter pelo menos 2 letras').max(24),
-  position: z.enum(['GOL', 'ZAG', 'MEI', 'ATA', 'CORINGA']),
+  position: z.enum(['GOL', 'ZAG', 'LAT', 'MEI', 'ATA', 'CORINGA']),
   avatarConfig: z.object({
     bg: z.string(),
     skin: z.string(),
     hair: z.string(),
+    hairStyle: z.enum(['classic', 'bald']).optional().default('classic'),
+    headSize: z.enum(['normal', 'chefenaldo']).optional().default('normal'),
+    beard: z.boolean().optional().default(false),
     shirt: z.string(),
-    accessory: z.enum(['none', 'crown', 'headband', 'gloves', 'glasses']),
+    accessory: z.enum([
+      'none',
+      'crown',
+      'headband',
+      'gloves',
+      'glasses',
+      'cangaceiro',
+      'cap',
+      'bagre_hat',
+      'halo',
+      'headphones',
+    ]),
   }),
 });
 
 export async function updateMyProfile(
-  input: z.infer<typeof profileSchema>
+  input: z.input<typeof profileSchema>
 ): Promise<ActionResult> {
   const parsed = profileSchema.safeParse(input);
   if (!parsed.success) {

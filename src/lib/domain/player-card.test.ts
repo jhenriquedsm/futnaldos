@@ -74,6 +74,53 @@ describe('player card ratings & achievements', () => {
     expect(keeper.overall).toBeLessThanOrEqual(99);
   });
 
+  it('calculates LAT ratings with balanced wing-back weights and +5 DEF bonus', () => {
+    const baseStats = {
+      matchesPlayed: 10,
+      wins: 6,
+      goals: 3,
+      assists: 6,
+      saves: 0,
+      cleanSheets: 2,
+      mvpCount: 1,
+      currentStreak: 4,
+    };
+    const lat = computePlayerCardRatings({ position: 'LAT', ...baseStats });
+    const mei = computePlayerCardRatings({ position: 'MEI', ...baseStats });
+    const zag = computePlayerCardRatings({ position: 'ZAG', ...baseStats });
+
+    expect(lat.attributes.DEF).toBe(mei.attributes.DEF + 5);
+    expect(lat.attributes.DEF).toBe(zag.attributes.DEF - 3);
+
+    const expectedOverall = Math.max(
+      60,
+      Math.min(
+        99,
+        Math.round(
+          lat.attributes.FIN * 0.08 +
+            lat.attributes.PAS * 0.22 +
+            lat.attributes.DRI * 0.15 +
+            lat.attributes.DEF * 0.3 +
+            lat.attributes.FIS * 0.25
+        )
+      )
+    );
+    expect(lat.overall).toBe(expectedOverall);
+
+    const freshLat = computePlayerCardRatings({
+      position: 'LAT',
+      matchesPlayed: 0,
+      wins: 0,
+      goals: 0,
+      assists: 0,
+      saves: 0,
+      cleanSheets: 0,
+      mvpCount: 0,
+      currentStreak: 0,
+    });
+    expect(freshLat.overall).toBe(65);
+  });
+
   it('unlocks all 6 achievements accurately with progress tracking', () => {
     const matches = [
       makeCompletedMatch('m1', '2026-10-01T20:00:00Z', 4, 0),

@@ -71,6 +71,7 @@ export default async function MatchesPage({
               </Link>
               {isAdmin && (
                 <DeleteMatchButton
+                  key={nextMatch.id}
                   teamId={ctx.team.id}
                   matchId={nextMatch.id}
                   matchStatus={nextMatch.status}
@@ -80,6 +81,7 @@ export default async function MatchesPage({
             </div>
           </div>
           <BalancedDrawWidget
+            key={nextMatch.id}
             teamId={ctx.team.id}
             matchId={nextMatch.id}
             teamAName={nextMatch.team_a_name}

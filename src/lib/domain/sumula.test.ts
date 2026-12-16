@@ -4,6 +4,7 @@ import {
   filterAvailableSumulaMembers,
   mergeMissingMembersIntoSumulaRows,
   resolveVotingStatusAfterSumulaSave,
+  syncOpenVotingWithMatchStatus,
 } from './sumula';
 import type { ComputedMemberProfile } from './compute-team-state';
 import { DEFAULT_AVATAR_CONFIG } from '@/types/database';
@@ -67,6 +68,13 @@ describe('sumula domain helpers', () => {
     expect(resolveVotingStatusAfterSumulaSave('closed', true)).toBe('open');
     expect(resolveVotingStatusAfterSumulaSave('closed', false)).toBe('closed');
     expect(resolveVotingStatusAfterSumulaSave('open', false)).toBe('closed');
+  });
+
+  it('syncs openVoting checkbox when match.voting_status transitions externally', () => {
+    expect(syncOpenVotingWithMatchStatus(true, 'finished')).toBe(false);
+    expect(syncOpenVotingWithMatchStatus(false, 'open')).toBe(true);
+    expect(syncOpenVotingWithMatchStatus(false, 'closed')).toBe(false);
+    expect(syncOpenVotingWithMatchStatus(true, 'closed')).toBe(true);
   });
 
   it('builds initial rows marking existing stat participants as included and others as available to add', () => {

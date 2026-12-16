@@ -7,6 +7,7 @@ import {
   buildInitialSumulaRows,
   filterAvailableSumulaMembers,
   mergeMissingMembersIntoSumulaRows,
+  syncOpenVotingWithMatchStatus,
   type EditablePlayerRow,
 } from '@/lib/domain/sumula';
 import { calculateMatchScoreFromStats } from '@/lib/domain/team-draw';
@@ -51,6 +52,10 @@ export function SumulaEditor({
   const [teamBName, setTeamBName] = useState(match.team_b_name);
   const [openVoting, setOpenVoting] = useState(match.voting_status !== 'finished');
   const [memberSearch, setMemberSearch] = useState('');
+
+  useEffect(() => {
+    setOpenVoting((prev) => syncOpenVotingWithMatchStatus(prev, match.voting_status));
+  }, [match.voting_status]);
 
   const initialManualOpp = useMemo(() => {
     if (match.mode !== 'adversario') return 0;

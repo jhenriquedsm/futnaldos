@@ -26,6 +26,15 @@ export function resolveVotingStatusAfterSumulaSave(
   return 'closed';
 }
 
+export function syncOpenVotingWithMatchStatus(
+  currentOpenVoting: boolean,
+  matchVotingStatus: VotingStatus
+): boolean {
+  if (matchVotingStatus === 'finished') return false;
+  if (matchVotingStatus === 'open') return true;
+  return currentOpenVoting;
+}
+
 export function buildInitialSumulaRows(
   profiles: ComputedMemberProfile[],
   attendance: MatchAttendanceRow[],

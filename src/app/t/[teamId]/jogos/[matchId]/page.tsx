@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { VotingPanel } from '@/components/gamification/VotingPanel';
 import { BalancedDrawWidget } from '@/components/match/BalancedDrawWidget';
+import { DeleteMatchButton } from '@/components/match/DeleteMatchButton';
 import { SumulaEditor } from '@/components/match/SumulaEditor';
 import { loadTeamContext } from '@/lib/data/team-queries';
 
@@ -16,8 +17,8 @@ export default async function MatchDetailPage({
   const match = ctx.matches.find((m) => m.id === matchId);
   if (!match) redirect(`/t/${teamId}/jogos`);
 
-  const isManager =
-    ctx.myMember.member.role === 'admin' || ctx.myMember.member.role === 'captain';
+  const isAdmin = ctx.myMember.member.role === 'admin';
+  const isManager = isAdmin || ctx.myMember.member.role === 'captain';
   const matchAttendance = ctx.attendance.filter((a) => a.match_id === match.id);
   const matchStats = ctx.stats.filter((s) => s.match_id === match.id);
   const membersById = new Map(ctx.profiles.map((p) => [p.member.id, p.member]));
@@ -53,13 +54,23 @@ export default async function MatchDetailPage({
             {match.location ? ` · ${match.location}` : ''}
           </p>
         </div>
-        <span
-          className={`fn-badge ${
-            match.status === 'completed' ? 'fn-badge-green' : 'fn-badge-gold'
-          }`}
-        >
-          {match.status === 'completed' ? '✅ CONCLUÍDO' : '📅 AGENDADO'}
-        </span>
+        <div className="flex flex-wrap items-center gap-2">
+          <span
+            className={`fn-badge ${
+              match.status === 'completed' ? 'fn-badge-green' : 'fn-badge-gold'
+            }`}
+          >
+            {match.status === 'completed' ? '✅ CONCLUÍDO' : '📅 AGENDADO'}
+          </span>
+          {isAdmin && (
+            <DeleteMatchButton
+              teamId={ctx.team.id}
+              matchId={match.id}
+              matchStatus={match.status}
+              redirectTo={`/t/${ctx.team.id}/jogos`}
+            />
+          )}
+        </div>
       </div>
 
       {/* Presença & Sorteio quando agendado */}

@@ -4,6 +4,7 @@ import { PlayerCard } from '@/components/gamification/PlayerCard';
 import { AttendanceWidget } from '@/components/match/AttendanceWidget';
 import { MatchCard } from '@/components/match/MatchCard';
 import { loadTeamContext } from '@/lib/data/team-queries';
+import { partitionScheduledMatches } from '@/lib/domain/match-schedule';
 
 export default async function TeamHomePage({
   params,
@@ -17,9 +18,8 @@ export default async function TeamHomePage({
     ctx.myMember.member.role === 'admin' || ctx.myMember.member.role === 'captain';
   const membersById = new Map(ctx.profiles.map((p) => [p.member.id, p.member]));
 
-  const upcomingMatch = [...ctx.matches]
-    .filter((m) => m.status === 'scheduled')
-    .sort((a, b) => new Date(a.played_at).getTime() - new Date(b.played_at).getTime())[0];
+  const schedule = partitionScheduledMatches(ctx.matches);
+  const upcomingMatch = schedule.featuredMatch;
 
   const lastCompleted = ctx.matches.find((m) => m.status === 'completed');
   const openVotingMatch = ctx.matches.find((m) => m.voting_status === 'open');
@@ -44,7 +44,7 @@ export default async function TeamHomePage({
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="rounded-full border border-white/40 bg-black/20 px-3 py-1 font-mono text-xs font-bold">
-                📅 PRÓXIMO JOGO ·{' '}
+                {schedule.featuredIsOverdue ? '⚠️ JOGO PENDENTE' : '📅 PRÓXIMO JOGO'} ·{' '}
                 {new Date(upcomingMatch.played_at).toLocaleDateString('pt-BR', {
                   weekday: 'short',
                   day: '2-digit',
@@ -101,6 +101,27 @@ export default async function TeamHomePage({
           </div>
         )}
       </section>
+
+      {/* ALERTA DE JOGOS ANTIGOS PENDENTES */}
+      {schedule.pendingOtherCount > 0 && (
+        <Link
+          href={`/t/${ctx.team.id}/jogos#pendentes`}
+          className="fn-card fn-card-interactive flex flex-wrap items-center justify-between gap-3 border-[var(--fn-coral-500)] bg-[var(--fn-coral-100)] p-4"
+        >
+          <div>
+            <div className="font-display text-base font-bold text-[var(--fn-coral-text)]">
+              ⚠️ {schedule.pendingOtherCount}{' '}
+              {schedule.pendingOtherCount === 1
+                ? 'jogo anterior em aberto'
+                : 'jogos anteriores em aberto'}
+            </div>
+            <p className="text-xs font-extrabold text-[var(--text-secondary)]">
+              Feche a súmula ou exclua jogos antigos que não ocorreram.
+            </p>
+          </div>
+          <span className="fn-btn fn-btn-coral fn-btn-sm">Ver Pendentes →</span>
+        </Link>
+      )}
 
       {/* ALERTA DE VOTAÇÃO ABERTA */}
       {openVotingMatch && (

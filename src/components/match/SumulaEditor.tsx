@@ -1,8 +1,14 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useMemo, useState, useTransition } from 'react';
+import { useEffect, useMemo, useState, useTransition } from 'react';
 import { saveSumulaAction } from '@/app/actions/matches';
+import {
+  buildInitialSumulaRows,
+  filterAvailableSumulaMembers,
+  mergeMissingMembersIntoSumulaRows,
+  type EditablePlayerRow,
+} from '@/lib/domain/sumula';
 import { calculateMatchScoreFromStats } from '@/lib/domain/team-draw';
 import { AvatarSVG } from '@/components/ui/AvatarSVG';
 import { useToast } from '@/components/ui/ToastProvider';
@@ -12,19 +18,7 @@ import type {
   MatchMode,
   MatchPlayerStatRow,
   MatchRow,
-  MatchSide,
 } from '@/types/database';
-
-interface EditablePlayerRow {
-  memberId: string;
-  included: boolean;
-  side: MatchSide;
-  goals: number;
-  assists: number;
-  ownGoals: number;
-  saves: number;
-  cleanSheet: boolean;
-}
 
 interface SumulaEditorProps {
   teamId: string;
@@ -56,6 +50,7 @@ export function SumulaEditor({
   const [teamAName, setTeamAName] = useState(match.team_a_name);
   const [teamBName, setTeamBName] = useState(match.team_b_name);
   const [openVoting, setOpenVoting] = useState(match.voting_status !== 'finished');
+  const [memberSearch, setMemberSearch] = useState('');
 
   const initialManualOpp = useMemo(() => {
     if (match.mode !== 'adversario') return 0;
@@ -65,37 +60,38 @@ export function SumulaEditor({
 
   const [manualOppGoals, setManualOppGoals] = useState(initialManualOpp);
 
-  const [rows, setRows] = useState<Record<string, EditablePlayerRow>>(() => {
-    const statMap = new Map(existingStats.map((s) => [s.member_id, s]));
-    const attMap = new Map(attendance.map((a) => [a.member_id, a]));
-    const hasExisting = existingStats.length > 0;
-    const out: Record<string, EditablePlayerRow> = {};
+  const [rows, setRows] = useState<Record<string, EditablePlayerRow>>(() =>
+    buildInitialSumulaRows(activeOrParticipated, attendance, existingStats)
+  );
 
-    activeOrParticipated.forEach((p, idx) => {
-      const st = statMap.get(p.member.id);
-      const att = attMap.get(p.member.id);
-      const included = hasExisting
-        ? Boolean(st)
-        : att
-        ? att.status === 'yes'
-        : true;
-      const side: MatchSide =
-        st?.side ?? att?.assigned_side ?? (idx % 2 === 0 ? 'A' : 'B');
+  useEffect(() => {
+    setRows((prev) =>
+      mergeMissingMembersIntoSumulaRows(
+        prev,
+        activeOrParticipated,
+        attendance,
+        existingStats
+      )
+    );
+  }, [activeOrParticipated, attendance, existingStats]);
 
-      out[p.member.id] = {
-        memberId: p.member.id,
-        included,
-        side,
-        goals: st?.goals ?? 0,
-        assists: st?.assists ?? 0,
-        ownGoals: st?.own_goals ?? 0,
-        saves: st?.saves ?? 0,
-        cleanSheet: st?.clean_sheet ?? false,
-      };
-    });
+  const participatingProfiles = useMemo(
+    () => activeOrParticipated.filter((p) => rows[p.member.id]?.included),
+    [activeOrParticipated, rows]
+  );
 
-    return out;
-  });
+  const availableProfiles = useMemo(
+    () => filterAvailableSumulaMembers(activeOrParticipated, rows, memberSearch),
+    [activeOrParticipated, rows, memberSearch]
+  );
+
+  const totalNotIncluded = useMemo(
+    () =>
+      activeOrParticipated.filter(
+        (p) => rows[p.member.id] && !rows[p.member.id].included
+      ).length,
+    [activeOrParticipated, rows]
+  );
 
   const includedRows = Object.values(rows).filter((r) => r.included);
   const scoreboard = calculateMatchScoreFromStats(
@@ -257,130 +253,224 @@ export function SumulaEditor({
         </div>
       </div>
 
-      {/* Jogadores */}
-      <div className="grid gap-3 md:grid-cols-2">
-        {activeOrParticipated.map((p) => {
-          const r = rows[p.member.id];
-          if (!r) return null;
-          if (!isManager && !r.included) return null;
+      {/* Bloco 1: Jogadores na Súmula */}
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-base font-bold">
+            👥 Jogadores na Súmula ({participatingProfiles.length})
+          </h3>
+          {isManager && (
+            <span className="text-xs font-extrabold text-[var(--text-muted)]">
+              Ajuste lado, gols, assistências, defesas ou remova da partida
+            </span>
+          )}
+        </div>
 
-          return (
-            <div
-              key={p.member.id}
-              className={`rounded-2xl border-2 p-3 transition-opacity ${
-                r.included
-                  ? 'border-[var(--border-default)] bg-[var(--bg-subtle)]'
-                  : 'border-dashed border-[var(--border-default)] bg-[var(--bg-surface)] opacity-55'
-              }`}
-            >
-              <div className="mb-2 flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  {isManager && (
-                    <input
-                      type="checkbox"
-                      checked={r.included}
-                      onChange={(e) => updateRow(p.member.id, { included: e.target.checked })}
-                      className="h-4 w-4 accent-[var(--fn-green-500)]"
-                      aria-label={`Incluir ${p.member.nickname}`}
-                    />
-                  )}
-                  <AvatarSVG config={p.member.avatar} size={36} />
-                  <div className="min-w-0">
-                    <div className="truncate font-display text-sm font-bold">
-                      {p.member.nickname}
+        {participatingProfiles.length === 0 ? (
+          <div className="rounded-2xl border-2 border-dashed border-[var(--border-default)] bg-[var(--bg-subtle)] p-5 text-center text-sm font-bold text-[var(--text-secondary)]">
+            Nenhum jogador na súmula ainda. Adicione membros do time abaixo.
+          </div>
+        ) : (
+          <div className="grid gap-3 md:grid-cols-2">
+            {participatingProfiles.map((p) => {
+              const r = rows[p.member.id];
+              if (!r) return null;
+
+              return (
+                <div
+                  key={p.member.id}
+                  className="rounded-2xl border-2 border-[var(--border-default)] bg-[var(--bg-subtle)] p-3"
+                >
+                  <div className="mb-2 flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <AvatarSVG config={p.member.avatar} size={36} />
+                      <div className="min-w-0">
+                        <div className="truncate font-display text-sm font-bold">
+                          {p.member.nickname}
+                        </div>
+                        <div className="text-[11px] font-extrabold text-[var(--text-muted)]">
+                          {p.member.position} {p.member.isGuest ? '· Avulso' : ''}
+                        </div>
+                      </div>
                     </div>
-                    <div className="text-[11px] font-extrabold text-[var(--text-muted)]">
-                      {p.member.position} {p.member.isGuest ? '· Avulso' : ''}
+
+                    <div className="flex items-center gap-1.5">
+                      {mode === 'racha' && (
+                        <button
+                          type="button"
+                          disabled={!isManager}
+                          onClick={() =>
+                            updateRow(p.member.id, { side: r.side === 'A' ? 'B' : 'A' })
+                          }
+                          className={`fn-badge !text-[11px] ${
+                            r.side === 'A' ? 'fn-badge-green' : 'fn-badge-sky'
+                          }`}
+                        >
+                          {r.side === 'A' ? '🦺 Lado A' : '⚫ Lado B'}
+                        </button>
+                      )}
+                      {isManager && (
+                        <button
+                          type="button"
+                          onClick={() => updateRow(p.member.id, { included: false })}
+                          title={`Remover ${p.member.nickname} da súmula`}
+                          aria-label={`Remover ${p.member.nickname} da súmula`}
+                          className="rounded-xl border-2 border-[var(--border-default)] bg-[var(--bg-surface)] px-2 py-1 text-[11px] font-extrabold text-[var(--text-muted)] hover:border-[var(--fn-coral-500)] hover:text-[var(--fn-coral-text)]"
+                        >
+                          ✕ Remover
+                        </button>
+                      )}
                     </div>
                   </div>
-                </div>
 
-                {mode === 'racha' && (
-                  <button
-                    type="button"
-                    disabled={!isManager}
-                    onClick={() =>
-                      updateRow(p.member.id, { side: r.side === 'A' ? 'B' : 'A' })
-                    }
-                    className={`fn-badge !text-[11px] ${
-                      r.side === 'A' ? 'fn-badge-green' : 'fn-badge-sky'
-                    }`}
-                  >
-                    {r.side === 'A' ? '🦺 Lado A' : '⚫ Lado B'}
-                  </button>
-                )}
-              </div>
+                  <div className="mb-2 font-mono tabular text-xs font-bold text-[var(--text-secondary)]">
+                    ⚽ {r.goals}G · 🎯 {r.assists}A
+                    {r.ownGoals > 0 ? ` · ❌ ${r.ownGoals}GC` : ''}
+                    {r.saves > 0 ? ` · 🧤 ${r.saves} Def` : ''}
+                    {r.cleanSheet ? ' · 🧱 Sem Gol' : ''}
+                  </div>
 
-              <div className="mb-2 font-mono tabular text-xs font-bold text-[var(--text-secondary)]">
-                ⚽ {r.goals}G · 🎯 {r.assists}A
-                {r.ownGoals > 0 ? ` · ❌ ${r.ownGoals}GC` : ''}
-                {r.saves > 0 ? ` · 🧤 ${r.saves} Def` : ''}
-                {r.cleanSheet ? ' · 🧱 Sem Gol' : ''}
-              </div>
-
-              {isManager && r.included && (
-                <div className="flex flex-wrap gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => bump(p.member.id, 'goals', 1)}
-                    className="fn-btn fn-btn-primary fn-btn-sm"
-                  >
-                    +1 ⚽
-                  </button>
-                  {r.goals > 0 && (
-                    <button
-                      type="button"
-                      onClick={() => bump(p.member.id, 'goals', -1)}
-                      className="fn-btn fn-btn-outline fn-btn-sm"
-                    >
-                      -G
-                    </button>
+                  {isManager && (
+                    <div className="flex flex-wrap gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => bump(p.member.id, 'goals', 1)}
+                        className="fn-btn fn-btn-primary fn-btn-sm"
+                      >
+                        +1 ⚽
+                      </button>
+                      {r.goals > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => bump(p.member.id, 'goals', -1)}
+                          className="fn-btn fn-btn-outline fn-btn-sm"
+                        >
+                          -G
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => bump(p.member.id, 'assists', 1)}
+                        className="fn-btn fn-btn-sky fn-btn-sm"
+                      >
+                        +1 🎯
+                      </button>
+                      {r.assists > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => bump(p.member.id, 'assists', -1)}
+                          className="fn-btn fn-btn-outline fn-btn-sm"
+                        >
+                          -A
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => bump(p.member.id, 'saves', 1)}
+                        className="fn-btn fn-btn-outline fn-btn-sm"
+                      >
+                        +1 🧤
+                      </button>
+                      {r.saves > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => bump(p.member.id, 'saves', -1)}
+                          className="fn-btn fn-btn-outline fn-btn-sm"
+                        >
+                          -Def
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => bump(p.member.id, 'ownGoals', 1)}
+                        className="fn-btn fn-btn-coral fn-btn-sm"
+                      >
+                        +GC
+                      </button>
+                      {r.ownGoals > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => bump(p.member.id, 'ownGoals', -1)}
+                          className="fn-btn fn-btn-outline fn-btn-sm"
+                        >
+                          -GC
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => updateRow(p.member.id, { cleanSheet: !r.cleanSheet })}
+                        className={`fn-btn fn-btn-sm ${
+                          r.cleanSheet ? 'fn-btn-gold' : 'fn-btn-outline'
+                        }`}
+                      >
+                        🧱 Clean Sheet
+                      </button>
+                    </div>
                   )}
-                  <button
-                    type="button"
-                    onClick={() => bump(p.member.id, 'assists', 1)}
-                    className="fn-btn fn-btn-sky fn-btn-sm"
-                  >
-                    +1 🎯
-                  </button>
-                  {r.assists > 0 && (
-                    <button
-                      type="button"
-                      onClick={() => bump(p.member.id, 'assists', -1)}
-                      className="fn-btn fn-btn-outline fn-btn-sm"
-                    >
-                      -A
-                    </button>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => bump(p.member.id, 'saves', 1)}
-                    className="fn-btn fn-btn-outline fn-btn-sm"
-                  >
-                    +1 🧤
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => bump(p.member.id, 'ownGoals', 1)}
-                    className="fn-btn fn-btn-coral fn-btn-sm"
-                  >
-                    +GC
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => updateRow(p.member.id, { cleanSheet: !r.cleanSheet })}
-                    className={`fn-btn fn-btn-sm ${
-                      r.cleanSheet ? 'fn-btn-gold' : 'fn-btn-outline'
-                    }`}
-                  >
-                    🧱 Clean Sheet
-                  </button>
                 </div>
-              )}
-            </div>
-          );
-        })}
+              );
+            })}
+          </div>
+        )}
       </div>
+
+      {/* Bloco 2: Adicionar Membros do Time à Súmula */}
+      {isManager && totalNotIncluded > 0 && (
+        <div className="rounded-2xl border-2 border-dashed border-[var(--border-default)] bg-[var(--bg-surface)] p-4 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 className="text-base font-bold">
+                ➕ Adicionar Membros do Time ({totalNotIncluded} disponíveis)
+              </h3>
+              <p className="text-xs font-bold text-[var(--text-secondary)]">
+                Inclua jogadores cadastrados do elenco nesta partida para lançar gols, assistências e defesas.
+              </p>
+            </div>
+            <input
+              type="search"
+              value={memberSearch}
+              onChange={(e) => setMemberSearch(e.target.value)}
+              placeholder="Buscar por apelido, nome ou posição..."
+              aria-label="Buscar membros do time para adicionar à súmula"
+              className="fn-input !w-full sm:!w-64 !py-1.5 !text-xs"
+            />
+          </div>
+
+          {availableProfiles.length === 0 ? (
+            <p className="text-xs font-bold text-[var(--text-muted)]">
+              Nenhum membro encontrado para &ldquo;{memberSearch}&rdquo;.
+            </p>
+          ) : (
+            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              {availableProfiles.map((p) => (
+                <div
+                  key={p.member.id}
+                  className="flex items-center justify-between gap-2 rounded-xl border-2 border-[var(--border-default)] bg-[var(--bg-subtle)] px-3 py-2"
+                >
+                  <div className="flex items-center gap-2 min-w-0">
+                    <AvatarSVG config={p.member.avatar} size={28} />
+                    <div className="min-w-0">
+                      <div className="truncate font-display text-xs font-bold">
+                        {p.member.nickname}
+                      </div>
+                      <div className="text-[10px] font-extrabold text-[var(--text-muted)]">
+                        {p.member.position} {p.member.isGuest ? '· Avulso' : ''}
+                      </div>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => updateRow(p.member.id, { included: true })}
+                    className="fn-btn fn-btn-primary fn-btn-sm !px-2.5 !py-1 !text-xs shrink-0"
+                  >
+                    + Adicionar
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
 
       {isManager && (
         <div className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-[var(--border-default)] pt-4">
@@ -391,7 +481,9 @@ export function SumulaEditor({
               onChange={(e) => setOpenVoting(e.target.checked)}
               className="h-4 w-4 accent-[var(--fn-green-500)]"
             />
-            Abrir votação pós-jogo (MVP, Garçom, Paredão &amp; Bagre) ao salvar
+            {match.voting_status === 'finished'
+              ? 'Reabrir votação pós-jogo (desmarcado mantém resultado já encerrado)'
+              : 'Abrir votação pós-jogo (MVP, Garçom, Paredão & Bagre) ao salvar'}
           </label>
 
           <button

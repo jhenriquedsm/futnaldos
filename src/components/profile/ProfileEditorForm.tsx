@@ -5,16 +5,17 @@ import { useState, useTransition } from 'react';
 import { updateMyProfile } from '@/app/actions/profile';
 import { AvatarEditor } from '@/components/ui/AvatarEditor';
 import { useToast } from '@/components/ui/ToastProvider';
-import {
-  DEFAULT_AVATAR_CONFIG,
-  type AvatarConfig,
-  type PlayerPosition,
-  type Profile,
+import { normalizeAvatarConfig } from '@/lib/domain/avatar';
+import type {
+  AvatarConfig,
+  PlayerPosition,
+  Profile,
 } from '@/types/database';
 
 const POSITIONS: Array<{ id: PlayerPosition; label: string }> = [
   { id: 'GOL', label: '🧤 GOL' },
   { id: 'ZAG', label: '🛡️ ZAG' },
+  { id: 'LAT', label: '🏃 LAT' },
   { id: 'MEI', label: '🎯 MEI' },
   { id: 'ATA', label: '⚡ ATA' },
   { id: 'CORINGA', label: '🔄 CORINGA' },
@@ -38,10 +39,9 @@ export function ProfileEditorForm({
   const [displayName, setDisplayName] = useState(profile.display_name);
   const [nickname, setNickname] = useState(profile.nickname);
   const [position, setPosition] = useState<PlayerPosition>(profile.position);
-  const [avatarConfig, setAvatarConfig] = useState<AvatarConfig>({
-    ...DEFAULT_AVATAR_CONFIG,
-    ...(profile.avatar_config ?? {}),
-  });
+  const [avatarConfig, setAvatarConfig] = useState<AvatarConfig>(() =>
+    normalizeAvatarConfig(profile.avatar_config)
+  );
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const handleSubmit = (e: React.FormEvent) => {

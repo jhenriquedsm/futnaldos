@@ -179,6 +179,7 @@ export function TeamSquadClient({
                 <option value="CORINGA">CORINGA</option>
                 <option value="ATA">ATA</option>
                 <option value="MEI">MEI</option>
+                <option value="LAT">LAT</option>
                 <option value="ZAG">ZAG</option>
                 <option value="GOL">GOL</option>
               </select>

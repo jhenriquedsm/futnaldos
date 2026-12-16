@@ -1,18 +1,33 @@
 'use client';
 
-import type { AvatarConfig } from '@/types/database';
+import {
+  normalizeAvatarConfig,
+  resolveHairColorSelection,
+} from '@/lib/domain/avatar';
+import type { AvatarAccessory, AvatarConfig } from '@/types/database';
 import { AvatarSVG } from './AvatarSVG';
 
 const BG_COLORS = ['#1CB0F6', '#58CC02', '#FFC800', '#A855F7', '#FF9600', '#FF4B4B'];
 const SKIN_TONES = ['#F5CBA7', '#F2C19B', '#E0AC69', '#C68642', '#8D5524'];
 const HAIR_COLORS = ['#1E293B', '#78350F', '#D97706', '#64748B', '#0F172A'];
 const SHIRT_COLORS = ['#58CC02', '#1CB0F6', '#FFC800', '#A855F7', '#FF4B4B', '#1E293B'];
-const ACCESSORIES: Array<{ id: AvatarConfig['accessory']; label: string }> = [
+
+const HEAD_SIZES: Array<{ id: NonNullable<AvatarConfig['headSize']>; label: string }> = [
+  { id: 'normal', label: 'Normal' },
+  { id: 'chefenaldo', label: '🗿 Chefenaldo' },
+];
+
+const ACCESSORIES: Array<{ id: AvatarAccessory; label: string }> = [
   { id: 'none', label: 'Sem' },
   { id: 'crown', label: '👑 Coroa' },
   { id: 'headband', label: '🔴 Faixa' },
   { id: 'gloves', label: '🧤 Luvas' },
   { id: 'glasses', label: '🕶️ Óculos' },
+  { id: 'cangaceiro', label: '🤠 Cangaceiro' },
+  { id: 'cap', label: '🧢 Boné' },
+  { id: 'bagre_hat', label: '🐟 Bagre' },
+  { id: 'halo', label: '😇 Auréola' },
+  { id: 'headphones', label: '🎧 Fone' },
 ];
 
 interface AvatarEditorProps {
@@ -21,10 +36,12 @@ interface AvatarEditorProps {
 }
 
 export function AvatarEditor({ value, onChange }: AvatarEditorProps) {
+  const normalized = normalizeAvatarConfig(value);
+
   const renderSwatches = (
     label: string,
     colors: string[],
-    field: 'bg' | 'skin' | 'hair' | 'shirt'
+    field: 'bg' | 'skin' | 'shirt'
   ) => (
     <div>
       <div className="mb-1.5 text-xs font-extrabold uppercase tracking-wide text-[var(--text-secondary)]">
@@ -35,9 +52,9 @@ export function AvatarEditor({ value, onChange }: AvatarEditorProps) {
           <button
             key={hex}
             type="button"
-            onClick={() => onChange({ ...value, [field]: hex })}
+            onClick={() => onChange({ ...normalized, [field]: hex })}
             className={`h-8 w-8 rounded-xl border-2 transition-transform ${
-              value[field] === hex
+              normalized[field] === hex
                 ? 'scale-110 border-[var(--text-primary)] ring-2 ring-[var(--fn-sky-500)]'
                 : 'border-[var(--border-strong)]'
             }`}
@@ -50,9 +67,9 @@ export function AvatarEditor({ value, onChange }: AvatarEditorProps) {
   );
 
   return (
-    <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+    <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
       <div className="flex flex-col items-center gap-2 rounded-2xl border-2 border-[var(--border-default)] bg-[var(--bg-subtle)] p-4">
-        <AvatarSVG config={value} size={96} />
+        <AvatarSVG config={normalized} size={96} />
         <span className="text-xs font-extrabold text-[var(--text-muted)]">
           Seu Personagem
         </span>
@@ -61,8 +78,88 @@ export function AvatarEditor({ value, onChange }: AvatarEditorProps) {
       <div className="flex-1 space-y-3">
         {renderSwatches('Fundo', BG_COLORS, 'bg')}
         {renderSwatches('Pele', SKIN_TONES, 'skin')}
-        {renderSwatches('Cabelo', HAIR_COLORS, 'hair')}
+
+        <div>
+          <div className="mb-1.5 text-xs font-extrabold uppercase tracking-wide text-[var(--text-secondary)]">
+            Cabeça
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {HEAD_SIZES.map((hs) => (
+              <button
+                key={hs.id}
+                type="button"
+                onClick={() => onChange({ ...normalized, headSize: hs.id })}
+                className={`fn-chip ${normalized.headSize === hs.id ? 'active' : ''}`}
+              >
+                {hs.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <div className="mb-1.5 text-xs font-extrabold uppercase tracking-wide text-[var(--text-secondary)]">
+            {normalized.beard ? 'Cabelo / Cor da Barba' : 'Cabelo'}
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() =>
+                onChange({
+                  ...normalized,
+                  hairStyle: normalized.hairStyle === 'bald' ? 'classic' : 'bald',
+                })
+              }
+              className={`fn-chip ${normalized.hairStyle === 'bald' ? 'active' : ''}`}
+            >
+              ✨ Careca
+            </button>
+            {HAIR_COLORS.map((hex) => {
+              const isSelected =
+                normalized.hair === hex &&
+                (normalized.hairStyle === 'classic' || normalized.beard);
+              return (
+                <button
+                  key={hex}
+                  type="button"
+                  onClick={() => onChange(resolveHairColorSelection(normalized, hex))}
+                  className={`h-8 w-8 rounded-xl border-2 transition-transform ${
+                    isSelected
+                      ? 'scale-110 border-[var(--text-primary)] ring-2 ring-[var(--fn-sky-500)]'
+                      : 'border-[var(--border-strong)]'
+                  }`}
+                  style={{ backgroundColor: hex }}
+                  aria-label={`Cor de cabelo ${hex}`}
+                />
+              );
+            })}
+          </div>
+        </div>
+
+        <div>
+          <div className="mb-1.5 text-xs font-extrabold uppercase tracking-wide text-[var(--text-secondary)]">
+            Barba
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => onChange({ ...normalized, beard: false })}
+              className={`fn-chip ${!normalized.beard ? 'active' : ''}`}
+            >
+              Sem
+            </button>
+            <button
+              type="button"
+              onClick={() => onChange({ ...normalized, beard: true })}
+              className={`fn-chip ${normalized.beard ? 'active' : ''}`}
+            >
+              🧔 Barba
+            </button>
+          </div>
+        </div>
+
         {renderSwatches('Camisa', SHIRT_COLORS, 'shirt')}
+
         <div>
           <div className="mb-1.5 text-xs font-extrabold uppercase tracking-wide text-[var(--text-secondary)]">
             Acessório
@@ -72,8 +169,8 @@ export function AvatarEditor({ value, onChange }: AvatarEditorProps) {
               <button
                 key={acc.id}
                 type="button"
-                onClick={() => onChange({ ...value, accessory: acc.id })}
-                className={`fn-chip ${value.accessory === acc.id ? 'active' : ''}`}
+                onClick={() => onChange({ ...normalized, accessory: acc.id })}
+                className={`fn-chip ${normalized.accessory === acc.id ? 'active' : ''}`}
               >
                 {acc.label}
               </button>

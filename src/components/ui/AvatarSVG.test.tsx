@@ -1,7 +1,7 @@
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { VALID_AVATAR_ACCESSORIES } from '@/lib/domain/avatar';
+import { getAvatarGeometry, VALID_AVATAR_ACCESSORIES } from '@/lib/domain/avatar';
 import { AvatarSVG } from './AvatarSVG';
 
 describe('AvatarSVG', () => {
@@ -81,6 +81,28 @@ describe('AvatarSVG', () => {
           expect(html).toContain(`data-avatar-accessory="${accessory}"`);
         }
       }
+    }
+  });
+
+  it('arches headphones headband strictly above headTopY and inside the frame in normal and chefenaldo modes', () => {
+    for (const headSize of ['normal', 'chefenaldo'] as const) {
+      const g = getAvatarGeometry(headSize);
+      const html = renderToStaticMarkup(
+        <AvatarSVG config={{ headSize, accessory: 'headphones' }} />
+      );
+
+      const match = html.match(
+        /data-avatar-accessory="headphones"><path d="M([\d.-]+) ([\d.-]+)C([\d.-]+) ([\d.-]+) ([\d.-]+) ([\d.-]+) ([\d.-]+) ([\d.-]+)"/
+      );
+      expect(match).not.toBeNull();
+      const y0 = Number(match![2]);
+      const cy1 = Number(match![4]);
+      const cy2 = Number(match![6]);
+      const y3 = Number(match![8]);
+      const apexY = 0.125 * y0 + 0.375 * cy1 + 0.375 * cy2 + 0.125 * y3;
+
+      expect(apexY).toBeLessThanOrEqual(g.headTopY - 2.5);
+      expect(apexY).toBeGreaterThanOrEqual(6);
     }
   });
 });

@@ -47,6 +47,12 @@ export function AvatarSVG({ config, size = 56, className = '' }: AvatarSVGProps)
   const lensH = isChefe ? 6.6 : 6;
   const lensY = g.eyeY - lensH / 2;
 
+  const headphoneStartY = g.eyeY - 1;
+  const headphoneTargetApexY = g.headTopY - 3;
+  const headphoneCtrlY = Number(
+    ((headphoneTargetApexY - 0.25 * headphoneStartY) / 0.75).toFixed(2)
+  );
+
   return (
     <svg
       width={size}
@@ -313,7 +319,7 @@ export function AvatarSVG({ config, size = 56, className = '' }: AvatarSVGProps)
       {merged.accessory === 'headphones' && (
         <g data-avatar-accessory="headphones">
           <path
-            d={`M${g.headLeftX - 1.5} ${g.eyeY - 1}C${g.headLeftX - 2} ${g.headTopY - 5.2} ${g.headRightX + 2} ${g.headTopY - 5.2} ${g.headRightX + 1.5} ${g.eyeY - 1}`}
+            d={`M${g.headLeftX - 1.5} ${headphoneStartY}C${g.headLeftX - 2} ${headphoneCtrlY} ${g.headRightX + 2} ${headphoneCtrlY} ${g.headRightX + 1.5} ${headphoneStartY}`}
             stroke="#334155"
             strokeWidth="3.2"
             strokeLinecap="round"

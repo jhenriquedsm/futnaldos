@@ -4,6 +4,8 @@ import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { createClient } from '@/lib/supabase/server';
 import { calculateMatchScoreFromStats } from '@/lib/domain/team-draw';
+import { resolveVotingStatusAfterSumulaSave } from '@/lib/domain/sumula';
+import type { VotingStatus } from '@/types/database';
 import type { ActionResult } from './auth';
 
 const createMatchSchema = z.object({
@@ -137,6 +139,21 @@ export async function saveSumulaAction(
   const { teamId, matchId, mode, teamAName, teamBName, manualOpponentGoals, openVoting, stats } =
     parsed.data;
 
+  const { data: existingMatch, error: matchErr } = await supabase
+    .from('matches')
+    .select('voting_status')
+    .eq('id', matchId)
+    .eq('team_id', teamId)
+    .maybeSingle();
+
+  if (matchErr) return { ok: false, error: matchErr.message };
+  if (!existingMatch) return { ok: false, error: 'Partida não encontrada' };
+
+  const nextVotingStatus = resolveVotingStatusAfterSumulaSave(
+    existingMatch.voting_status as VotingStatus,
+    openVoting
+  );
+
   const { scoreA, scoreB } = calculateMatchScoreFromStats(
     mode,
     stats.map((s) => ({ side: s.side, goals: s.goals, own_goals: s.ownGoals })),
@@ -174,7 +191,7 @@ export async function saveSumulaAction(
       score_a: scoreA,
       score_b: scoreB,
       status: 'completed',
-      voting_status: openVoting ? 'open' : 'closed',
+      voting_status: nextVotingStatus,
     })
     .eq('id', matchId)
     .eq('team_id', teamId);
@@ -207,5 +224,59 @@ export async function updateVotingStatusAction(input: {
   revalidatePath(`/t/${input.teamId}/jogos/${input.matchId}`);
   revalidatePath(`/t/${input.teamId}/rankings`);
   revalidatePath(`/t/${input.teamId}/elenco`);
+  return { ok: true };
+}
+
+const deleteMatchSchema = z.object({
+  teamId: z.string().uuid(),
+  matchId: z.string().uuid(),
+});
+
+export async function deleteMatchAction(
+  input: z.infer<typeof deleteMatchSchema>
+): Promise<ActionResult> {
+  const parsed = deleteMatchSchema.safeParse(input);
+  if (!parsed.success) {
+    return { ok: false, error: parsed.error.issues[0]?.message ?? 'Dados inválidos' };
+  }
+
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { ok: false, error: 'Usuário não autenticado' };
+
+  const { teamId, matchId } = parsed.data;
+
+  const { data: membership, error: memberErr } = await supabase
+    .from('team_members')
+    .select('id, role')
+    .eq('team_id', teamId)
+    .eq('user_id', user.id)
+    .is('left_at', null)
+    .maybeSingle();
+
+  if (memberErr) return { ok: false, error: memberErr.message };
+  if (!membership || membership.role !== 'admin') {
+    return { ok: false, error: 'Apenas Admins podem excluir partidas' };
+  }
+
+  const { data: deleted, error: delErr } = await supabase
+    .from('matches')
+    .delete()
+    .eq('id', matchId)
+    .eq('team_id', teamId)
+    .select('id')
+    .maybeSingle();
+
+  if (delErr) return { ok: false, error: delErr.message };
+  if (!deleted) {
+    return { ok: false, error: 'Partida não encontrada ou já excluída' };
+  }
+
+  revalidatePath(`/t/${teamId}`);
+  revalidatePath(`/t/${teamId}/jogos`);
+  revalidatePath(`/t/${teamId}/rankings`);
+  revalidatePath(`/t/${teamId}/elenco`);
   return { ok: true };
 }

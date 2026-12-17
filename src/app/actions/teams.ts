@@ -66,7 +66,11 @@ export async function joinTeamByCodeAction(
 
 const addGuestSchema = z.object({
   teamId: z.string().uuid(),
-  guestName: z.string().min(2, 'Nome do convidado precisa ter pelo menos 2 letras').max(36),
+  guestName: z
+    .string()
+    .trim()
+    .min(2, 'Nome do convidado precisa ter pelo menos 2 letras')
+    .max(36),
   guestPosition: z.enum(['GOL', 'ZAG', 'LAT', 'MEI', 'ATA', 'CORINGA']),
   matchId: z.string().uuid().optional(),
 });

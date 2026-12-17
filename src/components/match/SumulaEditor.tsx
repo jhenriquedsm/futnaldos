@@ -240,11 +240,14 @@ export function SumulaEditor({
     });
   };
 
+  const DRAG_MIME = 'application/x-futnaldos-member';
+
   const handleCardDragStart = (
     e: React.DragEvent<HTMLElement>,
     memberId: string
   ) => {
     if (!isManager || mode !== 'racha') return;
+    e.dataTransfer.setData(DRAG_MIME, memberId);
     e.dataTransfer.setData('text/plain', memberId);
     e.dataTransfer.effectAllowed = 'move';
     setDraggedMemberId(memberId);
@@ -260,8 +263,14 @@ export function SumulaEditor({
     side: MatchSide
   ) => {
     if (!isManager || mode !== 'racha') return;
+    if (!draggedMemberId && !e.dataTransfer.types.includes(DRAG_MIME)) return;
     e.preventDefault();
     e.dataTransfer.dropEffect = 'move';
+    const draggedRow = draggedMemberId ? rows[draggedMemberId] : null;
+    if (draggedRow?.included && draggedRow.side === side) {
+      if (dragOverSide === side) setDragOverSide(null);
+      return;
+    }
     if (dragOverSide !== side) {
       setDragOverSide(side);
     }
@@ -281,10 +290,12 @@ export function SumulaEditor({
     side: MatchSide
   ) => {
     e.preventDefault();
-    const memberId = e.dataTransfer.getData('text/plain') || draggedMemberId;
+    const memberId =
+      e.dataTransfer.getData(DRAG_MIME) || draggedMemberId;
     setDraggedMemberId(null);
     setDragOverSide(null);
     if (!isManager || mode !== 'racha' || !memberId) return;
+    if (!activeOrParticipated.some((p) => p.member.id === memberId)) return;
     movePlayerToSide(memberId, side);
   };
 

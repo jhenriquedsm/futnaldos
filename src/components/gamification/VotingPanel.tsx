@@ -89,6 +89,7 @@ export function VotingPanel({
     (c) => c.id !== 'bagre' || bagreEnabled
   );
   const eligibleParticipants = participants.filter((p) => !p.member.isGuest);
+  const eligibleParticipantIds = new Set(eligibleParticipants.map((p) => p.member.id));
 
   const handleVote = (category: VoteCategory, nomineeMemberId: string, name: string) => {
     if (match.voting_status !== 'open') return;
@@ -199,7 +200,10 @@ export function VotingPanel({
         <div className="grid gap-4 md:grid-cols-2">
           {visibleCategories.map((cat) => {
             const catTallies = tallies.filter(
-              (t) => t.match_id === match.id && t.category === cat.id
+              (t) =>
+                t.match_id === match.id &&
+                t.category === cat.id &&
+                eligibleParticipantIds.has(t.nominee_member_id)
             );
             const totalVotes = catTallies.reduce((sum, t) => sum + t.vote_count, 0);
             const myVote = myVotes.find(

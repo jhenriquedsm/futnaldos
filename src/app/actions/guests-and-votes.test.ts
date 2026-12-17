@@ -27,6 +27,17 @@ describe('addGuestMemberAction and castVoteAction', () => {
     vi.clearAllMocks();
   });
 
+  it('addGuestMemberAction rejects names with fewer than 2 non-whitespace characters', async () => {
+    const res = await addGuestMemberAction({
+      teamId: TEAM_ID,
+      guestName: '  a ',
+      guestPosition: 'CORINGA',
+    });
+
+    expect(res.ok).toBe(false);
+    expect(createClientMock).not.toHaveBeenCalled();
+  });
+
   it('addGuestMemberAction returns the created guest member and revalidates match path when matchId is provided', async () => {
     createClientMock.mockResolvedValue({
       from: vi.fn((table: string) => {

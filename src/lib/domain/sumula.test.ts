@@ -3,6 +3,7 @@ import {
   buildGuestMemberProfile,
   buildInitialSumulaRows,
   filterAvailableSumulaMembers,
+  filterNonGuestVoteTallies,
   getVotingEligibleParticipants,
   mergeMissingMembersIntoSumulaRows,
   moveSumulaPlayerToSide,
@@ -236,5 +237,18 @@ describe('sumula domain helpers', () => {
     ]);
 
     expect(eligible.map((e) => e.member.id)).toEqual(['m1']);
+  });
+
+  it('filters out stale vote tallies targeting guest members', () => {
+    const members = [
+      { id: 'm1', is_guest: false },
+      { id: 'g1', is_guest: true },
+    ];
+    const tallies = [
+      { match_id: 'match-1', category: 'mvp' as const, nominee_member_id: 'g1', vote_count: 5 },
+      { match_id: 'match-1', category: 'mvp' as const, nominee_member_id: 'm1', vote_count: 3 },
+    ];
+
+    expect(filterNonGuestVoteTallies(tallies, members)).toEqual([tallies[1]]);
   });
 });

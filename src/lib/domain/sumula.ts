@@ -8,6 +8,7 @@ import type {
   MatchSide,
   NormalizedMember,
   PlayerPosition,
+  VoteTallyRow,
   VotingStatus,
 } from '@/types/database';
 
@@ -260,4 +261,13 @@ export function getVotingEligibleParticipants<
   T extends { member: Pick<NormalizedMember, 'isGuest'> }
 >(participants: T[]): T[] {
   return participants.filter((p) => !p.member.isGuest);
+}
+
+export function filterNonGuestVoteTallies(
+  tallies: VoteTallyRow[],
+  members: Array<{ id: string; is_guest: boolean }>
+): VoteTallyRow[] {
+  const guestIds = new Set(members.filter((m) => m.is_guest).map((m) => m.id));
+  if (guestIds.size === 0) return tallies;
+  return tallies.filter((t) => !guestIds.has(t.nominee_member_id));
 }

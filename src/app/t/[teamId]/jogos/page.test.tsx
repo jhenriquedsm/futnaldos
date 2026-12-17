@@ -83,7 +83,7 @@ describe('MatchesPage featured match keys', () => {
       currentStreak: 0,
       bestStreak: 0,
       awards: { mvp: 0, garcom: 0, paredao: 0, bagre: 0 },
-      attributes: { FIN: 50, PAS: 50, DRI: 50, DEF: 50, FIS: 50 },
+      attributes: { FIN: 50, PAS: 50, DEF: 50 },
       overall: 50,
       achievements: [],
     };

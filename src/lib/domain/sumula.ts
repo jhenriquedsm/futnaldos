@@ -214,7 +214,8 @@ export function buildGuestMemberProfile(
     saves: 0,
     cleanSheets: 0,
     mvpCount: 0,
-    currentStreak: 0,
+    garcomCount: 0,
+    xerifeCount: 0,
   });
 
   const member: NormalizedMember = {

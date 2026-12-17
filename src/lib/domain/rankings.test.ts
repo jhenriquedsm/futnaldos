@@ -42,7 +42,7 @@ function makeComputedMember(
     bestStreak: 3,
     awards: { mvp: 1, garcom: 0, paredao: 0, bagre: 0 },
     overall: 78,
-    attributes: { FIN: 80, PAS: 72, DRI: 78, DEF: 62, FIS: 75 },
+    attributes: { FIN: 80, PAS: 72, DEF: 62 },
     achievements: [],
     ...overrides,
   };

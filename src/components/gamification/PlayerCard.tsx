@@ -49,11 +49,11 @@ export function PlayerCard({ profile, teamName, compact = false }: PlayerCardPro
         {member.isGuest ? 'Convidado Avulso' : member.displayName} · {teamName}
       </div>
 
-      <div className="grid grid-cols-5 gap-1 rounded-2xl border-2 border-black/10 bg-white/90 p-2 text-center text-[#1e293b]">
-        {(['FIN', 'PAS', 'DRI', 'DEF', 'FIS'] as const).map((key) => (
+      <div className="grid grid-cols-3 gap-2 rounded-2xl border-2 border-black/10 bg-white/90 p-2.5 text-center text-[#1e293b]">
+        {(['FIN', 'PAS', 'DEF'] as const).map((key) => (
           <div key={key}>
             <div className="text-[10px] font-black text-slate-500">{key}</div>
-            <div className="font-display tabular text-base font-bold">{attributes[key]}</div>
+            <div className="font-display tabular text-lg font-bold">{attributes[key]}</div>
           </div>
         ))}
       </div>

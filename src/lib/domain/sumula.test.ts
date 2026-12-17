@@ -1,9 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import {
+  buildGuestMemberProfile,
   buildInitialSumulaRows,
   filterAvailableSumulaMembers,
+  getVotingEligibleParticipants,
   mergeMissingMembersIntoSumulaRows,
+  moveSumulaPlayerToSide,
   resolveVotingStatusAfterSumulaSave,
+  splitSumulaParticipantsBySide,
   syncOpenVotingWithMatchStatus,
 } from './sumula';
 import type { ComputedMemberProfile } from './compute-team-state';
@@ -152,5 +156,85 @@ describe('sumula domain helpers', () => {
     expect(
       filterAvailableSumulaMembers([p1, p2, p3], rows, 'silva').map((p) => p.member.id)
     ).toEqual(['m1']);
+  });
+
+  it('splits included participants into teamA and teamB columns ignoring non-included members', () => {
+    const p1 = makeProfile('m1', 'João', 'ATA');
+    const p2 = makeProfile('m2', 'Carlos', 'MEI');
+    const p3 = makeProfile('m3', 'Pedro', 'GOL', 'Pedro', true);
+    const rows = buildInitialSumulaRows(
+      [p1, p2, p3],
+      [],
+      [
+        { id: 's1', match_id: 'match-1', member_id: 'm1', side: 'A', goals: 1, assists: 0, own_goals: 0, saves: 0, clean_sheet: false },
+        { id: 's2', match_id: 'match-1', member_id: 'm3', side: 'B', goals: 0, assists: 0, own_goals: 0, saves: 3, clean_sheet: false },
+      ]
+    );
+
+    const { teamA, teamB } = splitSumulaParticipantsBySide([p1, p2, p3], rows);
+
+    expect(teamA.map((p) => p.member.id)).toEqual(['m1']);
+    expect(teamB.map((p) => p.member.id)).toEqual(['m3']);
+  });
+
+  it('moves a player to the target side and marks them included without mutating other rows', () => {
+    const p1 = makeProfile('m1', 'João', 'ATA');
+    const p2 = makeProfile('m2', 'Carlos', 'MEI');
+    const rows = buildInitialSumulaRows([p1, p2], [], [
+      { id: 's1', match_id: 'match-1', member_id: 'm1', side: 'A', goals: 2, assists: 0, own_goals: 0, saves: 0, clean_sheet: false },
+    ]);
+
+    const movedExisting = moveSumulaPlayerToSide(rows, 'm1', 'B');
+    expect(movedExisting.m1.side).toBe('B');
+    expect(movedExisting.m1.goals).toBe(2);
+    expect(movedExisting.m1.included).toBe(true);
+    expect(rows.m1.side).toBe('A'); // immutable
+
+    const droppedAvailable = moveSumulaPlayerToSide(movedExisting, 'm2', 'A');
+    expect(droppedAvailable.m2.included).toBe(true);
+    expect(droppedAvailable.m2.side).toBe('A');
+    expect(droppedAvailable.m1.side).toBe('B');
+  });
+
+  it('builds a valid active guest profile for immediate insertion into the sumula', () => {
+    const guest = buildGuestMemberProfile({
+      id: 'guest-99',
+      teamId: 'team-1',
+      name: 'Zé da Quadra',
+      position: 'ATA',
+      avatar: { ...DEFAULT_AVATAR_CONFIG, bg: '#FF9600' },
+      joinedAt: '2026-12-17T14:00:00Z',
+    });
+
+    expect(guest.member.id).toBe('guest-99');
+    expect(guest.member.isGuest).toBe(true);
+    expect(guest.member.isActive).toBe(true);
+    expect(guest.member.userId).toBeNull();
+    expect(guest.member.nickname).toBe('Zé da Quadra');
+    expect(guest.member.position).toBe('ATA');
+    expect(guest.overall).toBeGreaterThanOrEqual(40);
+  });
+
+  it('excludes guest players from post-match voting participants', () => {
+    const regular = makeProfile('m1', 'João', 'ATA', 'João', false);
+    const guest = makeProfile('g1', 'Avulso', 'CORINGA', 'Avulso', true);
+    const stat = {
+      id: 's1',
+      match_id: 'match-1',
+      member_id: 'm1',
+      side: 'A' as const,
+      goals: 1,
+      assists: 0,
+      own_goals: 0,
+      saves: 0,
+      clean_sheet: false,
+    };
+
+    const eligible = getVotingEligibleParticipants([
+      { member: regular.member, stat },
+      { member: guest.member, stat: { ...stat, id: 's2', member_id: 'g1' } },
+    ]);
+
+    expect(eligible.map((e) => e.member.id)).toEqual(['m1']);
   });
 });

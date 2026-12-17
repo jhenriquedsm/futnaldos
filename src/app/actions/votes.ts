@@ -26,6 +26,26 @@ export async function castVoteAction(
   } = await supabase.auth.getUser();
   if (!user) return { ok: false, error: 'Faça login para votar' };
 
+  const { data: nominee, error: nomineeErr } = await supabase
+    .from('team_members')
+    .select('id, is_guest')
+    .eq('id', parsed.data.nomineeMemberId)
+    .eq('team_id', parsed.data.teamId)
+    .maybeSingle();
+
+  if (nomineeErr) {
+    return { ok: false, error: nomineeErr.message };
+  }
+  if (!nominee) {
+    return { ok: false, error: 'Jogador não encontrado no time.' };
+  }
+  if (nominee.is_guest) {
+    return {
+      ok: false,
+      error: 'Jogadores avulsos não concorrem à votação pós-jogo.',
+    };
+  }
+
   const { error } = await supabase.from('match_votes').upsert(
     {
       match_id: parsed.data.matchId,

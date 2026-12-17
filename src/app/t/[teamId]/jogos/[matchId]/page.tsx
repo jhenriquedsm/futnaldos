@@ -5,6 +5,7 @@ import { BalancedDrawWidget } from '@/components/match/BalancedDrawWidget';
 import { DeleteMatchButton } from '@/components/match/DeleteMatchButton';
 import { SumulaEditor } from '@/components/match/SumulaEditor';
 import { loadTeamContext } from '@/lib/data/team-queries';
+import { getVotingEligibleParticipants } from '@/lib/domain/sumula';
 
 export default async function MatchDetailPage({
   params,
@@ -29,6 +30,8 @@ export default async function MatchDetailPage({
       return member ? { member, stat } : null;
     })
     .filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+  const votingParticipants = getVotingEligibleParticipants(participants);
 
   return (
     <div className="space-y-6">
@@ -104,7 +107,7 @@ export default async function MatchDetailPage({
           bagreEnabled={ctx.team.bagre_voting_enabled}
           isManager={isManager}
           currentUserId={ctx.userId}
-          participants={participants}
+          participants={votingParticipants}
           tallies={ctx.voteTallies}
           myVotes={ctx.myVotes}
         />

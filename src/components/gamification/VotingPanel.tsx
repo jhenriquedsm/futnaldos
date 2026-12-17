@@ -88,6 +88,8 @@ export function VotingPanel({
   const visibleCategories = CATEGORIES.filter(
     (c) => c.id !== 'bagre' || bagreEnabled
   );
+  const eligibleParticipants = participants.filter((p) => !p.member.isGuest);
+  const eligibleParticipantIds = new Set(eligibleParticipants.map((p) => p.member.id));
 
   const handleVote = (category: VoteCategory, nomineeMemberId: string, name: string) => {
     if (match.voting_status !== 'open') return;
@@ -155,10 +157,10 @@ export function VotingPanel({
           </div>
           <p className="mt-0.5 text-xs font-bold text-[var(--text-secondary)]">
             {match.voting_status === 'open'
-              ? 'Ninguém vê em quem você votou — a parcial atualiza ao vivo. Só quem jogou entra na disputa.'
+              ? 'Ninguém vê em quem você votou — a parcial atualiza ao vivo. Somente membros cadastrados que jogaram entram na disputa (avulsos ficam de fora).'
               : match.voting_status === 'finished'
               ? 'Resultado oficial fechado e prêmios somados ao XP e medalhas dos vencedores.'
-              : 'O Admin ou Capitão pode abrir a votação pós-jogo quando quiser.'}
+              : 'O Admin ou Capitão pode abrir a votação pós-jogo quando quiser (somente membros cadastrados concorrem).'}
           </p>
         </div>
 
@@ -188,11 +190,20 @@ export function VotingPanel({
         )}
       </div>
 
-      {match.voting_status !== 'closed' && (
+      {match.voting_status !== 'closed' && eligibleParticipants.length === 0 && (
+        <div className="fn-card p-6 text-center text-sm font-bold text-[var(--text-secondary)]">
+          Nenhum membro cadastrado participou desta partida para concorrer à votação.
+        </div>
+      )}
+
+      {match.voting_status !== 'closed' && eligibleParticipants.length > 0 && (
         <div className="grid gap-4 md:grid-cols-2">
           {visibleCategories.map((cat) => {
             const catTallies = tallies.filter(
-              (t) => t.match_id === match.id && t.category === cat.id
+              (t) =>
+                t.match_id === match.id &&
+                t.category === cat.id &&
+                eligibleParticipantIds.has(t.nominee_member_id)
             );
             const totalVotes = catTallies.reduce((sum, t) => sum + t.vote_count, 0);
             const myVote = myVotes.find(
@@ -217,7 +228,7 @@ export function VotingPanel({
                 </div>
 
                 <div className="space-y-2">
-                  {participants.map(({ member, stat }) => {
+                  {eligibleParticipants.map(({ member, stat }) => {
                     const count =
                       catTallies.find((t) => t.nominee_member_id === member.id)
                         ?.vote_count ?? 0;

@@ -4,6 +4,7 @@ import {
   computeTeamMemberProfiles,
   type ComputedMemberProfile,
 } from '@/lib/domain/compute-team-state';
+import { filterNonGuestVoteTallies } from '@/lib/domain/sumula';
 import type {
   MatchAttendanceRow,
   MatchPlayerStatRow,
@@ -93,7 +94,7 @@ export async function loadTeamContext(teamId: string): Promise<LoadedTeamContext
     profile: Array.isArray(row.profile) ? row.profile[0] : row.profile,
   }));
 
-  const voteTallies: VoteTallyRow[] = ((talliesData ?? []) as Array<{
+  const rawVoteTallies: VoteTallyRow[] = ((talliesData ?? []) as Array<{
     match_id: string;
     category: VoteTallyRow['category'];
     nominee_member_id: string;
@@ -104,6 +105,8 @@ export async function loadTeamContext(teamId: string): Promise<LoadedTeamContext
     nominee_member_id: t.nominee_member_id,
     vote_count: Number(t.vote_count),
   }));
+
+  const voteTallies = filterNonGuestVoteTallies(rawVoteTallies, normalizedMemberRows);
 
   const profiles = computeTeamMemberProfiles(
     normalizedMemberRows,

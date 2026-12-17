@@ -1,10 +1,25 @@
 import type { ComputedMemberProfile } from './compute-team-state';
+import { computePlayerCardRatings } from './player-card';
+import { LEAGUES, XP_PER_LEVEL } from './xp';
 import type {
+  AvatarConfig,
   MatchAttendanceRow,
   MatchPlayerStatRow,
   MatchSide,
+  NormalizedMember,
+  PlayerPosition,
+  VoteTallyRow,
   VotingStatus,
 } from '@/types/database';
+
+export interface CreatedGuestMember {
+  id: string;
+  teamId: string;
+  name: string;
+  position: PlayerPosition;
+  avatar: AvatarConfig;
+  joinedAt: string;
+}
 
 export interface EditablePlayerRow {
   memberId: string;
@@ -143,4 +158,116 @@ export function filterAvailableSumulaMembers(
       return haystack.includes(normalizedQuery);
     })
     .sort((a, b) => a.member.nickname.localeCompare(b.member.nickname, 'pt-BR'));
+}
+
+export function splitSumulaParticipantsBySide(
+  profiles: ComputedMemberProfile[],
+  rows: Record<string, EditablePlayerRow>
+): { teamA: ComputedMemberProfile[]; teamB: ComputedMemberProfile[] } {
+  const teamA: ComputedMemberProfile[] = [];
+  const teamB: ComputedMemberProfile[] = [];
+
+  for (const p of profiles) {
+    const row = rows[p.member.id];
+    if (!row || !row.included) continue;
+    if (row.side === 'B') teamB.push(p);
+    else teamA.push(p);
+  }
+
+  return { teamA, teamB };
+}
+
+export function moveSumulaPlayerToSide(
+  rows: Record<string, EditablePlayerRow>,
+  memberId: string,
+  side: MatchSide
+): Record<string, EditablePlayerRow> {
+  const existing = rows[memberId];
+  const updated: EditablePlayerRow = existing
+    ? { ...existing, included: true, side }
+    : {
+        memberId,
+        included: true,
+        side,
+        goals: 0,
+        assists: 0,
+        ownGoals: 0,
+        saves: 0,
+        cleanSheet: false,
+      };
+
+  return {
+    ...rows,
+    [memberId]: updated,
+  };
+}
+
+export function buildGuestMemberProfile(
+  guest: CreatedGuestMember
+): ComputedMemberProfile {
+  const rating = computePlayerCardRatings({
+    position: guest.position,
+    matchesPlayed: 0,
+    wins: 0,
+    goals: 0,
+    assists: 0,
+    saves: 0,
+    cleanSheets: 0,
+    mvpCount: 0,
+    currentStreak: 0,
+  });
+
+  const member: NormalizedMember = {
+    id: guest.id,
+    teamId: guest.teamId,
+    userId: null,
+    role: 'player',
+    isGuest: true,
+    isActive: true,
+    displayName: guest.name,
+    nickname: guest.name,
+    position: guest.position,
+    avatar: guest.avatar,
+    joinedAt: guest.joinedAt,
+    leftAt: null,
+  };
+
+  return {
+    member,
+    matchesPlayed: 0,
+    wins: 0,
+    draws: 0,
+    losses: 0,
+    goals: 0,
+    assists: 0,
+    ownGoals: 0,
+    saves: 0,
+    cleanSheets: 0,
+    totalXp: 0,
+    level: 1,
+    xpIntoLevel: 0,
+    xpForNextLevel: XP_PER_LEVEL,
+    league: LEAGUES[0],
+    currentStreak: 0,
+    bestStreak: 0,
+    awards: { mvp: 0, garcom: 0, paredao: 0, bagre: 0 },
+    overall: rating.overall,
+    attributes: rating.attributes,
+    achievements: [],
+  };
+}
+
+export function getVotingEligibleParticipants<
+  T extends { member: Pick<NormalizedMember, 'isGuest'> }
+>(participants: T[]): T[] {
+  return participants.filter((p) => !p.member.isGuest);
+}
+
+export function filterNonGuestVoteTallies(
+  tallies: VoteTallyRow[],
+  members: Array<{ id: string; is_guest: boolean }>
+): VoteTallyRow[] {
+  const guestIds = new Set(members.filter((m) => m.is_guest).map((m) => m.id));
+  if (guestIds.size === 0) return tallies;
+  return tallies.filter((t) => !guestIds.has(t.nominee_member_id));
 }

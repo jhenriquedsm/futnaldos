@@ -3,6 +3,8 @@
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { createClient } from '@/lib/supabase/server';
+import type { CreatedGuestMember } from '@/lib/domain/sumula';
+import type { AvatarConfig, PlayerPosition } from '@/types/database';
 import type { ActionResult } from './auth';
 
 const createTeamSchema = z.object({
@@ -64,42 +66,71 @@ export async function joinTeamByCodeAction(
 
 const addGuestSchema = z.object({
   teamId: z.string().uuid(),
-  guestName: z.string().min(2, 'Nome do convidado precisa ter pelo menos 2 letras').max(36),
+  guestName: z
+    .string()
+    .trim()
+    .min(2, 'Nome do convidado precisa ter pelo menos 2 letras')
+    .max(36),
   guestPosition: z.enum(['GOL', 'ZAG', 'LAT', 'MEI', 'ATA', 'CORINGA']),
+  matchId: z.string().uuid().optional(),
 });
+
+const DEFAULT_GUEST_AVATAR: AvatarConfig = {
+  bg: '#FF9600',
+  skin: '#E0AC69',
+  hair: '#1E293B',
+  shirt: '#334155',
+  accessory: 'none',
+};
 
 export async function addGuestMemberAction(
   input: z.infer<typeof addGuestSchema>
-): Promise<ActionResult> {
+): Promise<ActionResult<{ member: CreatedGuestMember }>> {
   const parsed = addGuestSchema.safeParse(input);
   if (!parsed.success) {
     return { ok: false, error: parsed.error.issues[0]?.message ?? 'Dados inválidos' };
   }
 
   const supabase = await createClient();
-  const { error } = await supabase.from('team_members').insert({
-    team_id: parsed.data.teamId,
-    is_guest: true,
-    user_id: null,
-    role: 'player',
-    guest_name: parsed.data.guestName.trim(),
-    guest_position: parsed.data.guestPosition,
-    guest_avatar_config: {
-      bg: '#FF9600',
-      skin: '#E0AC69',
-      hair: '#1E293B',
-      shirt: '#334155',
-      accessory: 'none',
-    },
-  });
+  const { data, error } = await supabase
+    .from('team_members')
+    .insert({
+      team_id: parsed.data.teamId,
+      is_guest: true,
+      user_id: null,
+      role: 'player',
+      guest_name: parsed.data.guestName.trim(),
+      guest_position: parsed.data.guestPosition,
+      guest_avatar_config: DEFAULT_GUEST_AVATAR,
+    })
+    .select('id, team_id, guest_name, guest_position, guest_avatar_config, joined_at')
+    .single();
 
-  if (error) {
-    return { ok: false, error: error.message };
+  if (error || !data) {
+    return { ok: false, error: error?.message ?? 'Erro ao adicionar avulso' };
   }
 
   revalidatePath(`/t/${parsed.data.teamId}/elenco`);
   revalidatePath(`/t/${parsed.data.teamId}/jogos`);
-  return { ok: true };
+  if (parsed.data.matchId) {
+    revalidatePath(`/t/${parsed.data.teamId}/jogos/${parsed.data.matchId}`);
+  }
+
+  return {
+    ok: true,
+    data: {
+      member: {
+        id: data.id as string,
+        teamId: data.team_id as string,
+        name: (data.guest_name as string | null) ?? parsed.data.guestName.trim(),
+        position:
+          (data.guest_position as PlayerPosition | null) ?? parsed.data.guestPosition,
+        avatar:
+          (data.guest_avatar_config as AvatarConfig | null) ?? DEFAULT_GUEST_AVATAR,
+        joinedAt: (data.joined_at as string | null) ?? new Date().toISOString(),
+      },
+    },
+  };
 }
 
 export async function updateMemberRoleAction(input: {

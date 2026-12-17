@@ -49,8 +49,8 @@ const CATEGORIES: Array<{
   },
   {
     id: 'paredao',
-    title: '🧤 Paredão do Dia',
-    subtitle: 'Quem fechou o gol e salvou o time?',
+    title: '🛡️ Xerife',
+    subtitle: 'Quem mandou na defesa e na marcação hoje?',
     barColor: 'var(--fn-green-500)',
     xpLabel: '+60 XP',
   },

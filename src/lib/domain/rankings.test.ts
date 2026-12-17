@@ -75,6 +75,33 @@ describe('rankings & head-to-head engine', () => {
     expect(withGuests.artilheiros.find((r) => r.memberId === 'ExMembro')).toBeUndefined();
   });
 
+  it('ranks Xerife by Xerife (paredao) awards won, tie-breaking by cleanSheets and matchesPlayed', () => {
+    const xerifao = makeComputedMember('Thiago', {
+      matchesPlayed: 5,
+      cleanSheets: 2,
+      awards: { mvp: 0, garcom: 0, paredao: 3, bagre: 0 },
+    }, { position: 'ZAG' });
+    const xerife = makeComputedMember('Lucas', {
+      matchesPlayed: 4,
+      cleanSheets: 1,
+      awards: { mvp: 0, garcom: 0, paredao: 1, bagre: 0 },
+    }, { position: 'LAT' });
+    const semPremio = makeComputedMember('Goleiro', {
+      matchesPlayed: 6,
+      saves: 20,
+      cleanSheets: 3,
+      awards: { mvp: 0, garcom: 0, paredao: 0, bagre: 0 },
+    }, { position: 'GOL' });
+
+    const rank = computeRankings([semPremio, xerife, xerifao]);
+
+    expect(rank.xerife.map((r) => r.memberId)).toEqual(['Thiago', 'Lucas']);
+    expect(rank.xerife[0].value).toBe(3);
+    expect(rank.xerife[0].badge).toBe('🛡️ Xerifão');
+    expect(rank.xerife[1].value).toBe(1);
+    expect(rank.xerife[1].badge).toBe('🛡️ Xerife');
+  });
+
   it('computes head-to-head only on opposite sides in completed racha matches and flags fregues when diff >= 3', () => {
     const matches: MatchRow[] = [
       { id: 'm1', team_id: 't1', mode: 'racha', status: 'completed', played_at: '2026-10-01T20:00:00Z', location: '', team_a_name: 'A', team_b_name: 'B', score_a: 3, score_b: 1, voting_status: 'closed', created_by: 'u1', created_at: '' },

@@ -134,7 +134,7 @@ export default async function TeamHomePage({
               🗳️ Votação da Rodada Aberta!
             </div>
             <p className="text-xs font-extrabold text-[var(--text-secondary)]">
-              Vote anonimamente no Craque do Jogo (MVP), Garçom, Paredão e Bagre!
+              Vote anonimamente no Craque do Jogo (MVP), Garçom, Xerife e Bagre!
             </p>
           </div>
           <span className="fn-btn fn-btn-gold fn-btn-sm">Votar Agora →</span>

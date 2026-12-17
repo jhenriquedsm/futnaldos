@@ -42,6 +42,9 @@ export function MatchCard({
   const mvpNames = winners.mvp
     .map((id) => membersById.get(id)?.nickname)
     .filter(Boolean);
+  const xerifeNames = winners.paredao
+    .map((id) => membersById.get(id)?.nickname)
+    .filter(Boolean);
   const bagreNames = winners.bagre
     .map((id) => membersById.get(id)?.nickname)
     .filter(Boolean);
@@ -100,11 +103,16 @@ export function MatchCard({
               ⚽ <strong>Gols:</strong> {scorers.join(', ')}
             </div>
           )}
-          {(mvpNames.length > 0 || bagreNames.length > 0) && (
+          {(mvpNames.length > 0 || xerifeNames.length > 0 || bagreNames.length > 0) && (
             <div className="mt-2 flex flex-wrap gap-2">
               {mvpNames.length > 0 && (
                 <span className="fn-badge fn-badge-gold !text-[11px]">
                   👑 MVP: {mvpNames.join(', ')}
+                </span>
+              )}
+              {xerifeNames.length > 0 && (
+                <span className="fn-badge fn-badge-green !text-[11px]">
+                  🛡️ Xerife: {xerifeNames.join(', ')}
                 </span>
               )}
               {bagreNames.length > 0 && (

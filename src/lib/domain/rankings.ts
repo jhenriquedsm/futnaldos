@@ -7,7 +7,7 @@ export type RankingTabKey =
   | 'garcons'
   | 'mvp'
   | 'aproveitamento'
-  | 'paredao';
+  | 'xerife';
 
 export interface RankingEntry {
   memberId: string;
@@ -90,18 +90,22 @@ export function computeRankings(
       badge: pct >= 70 ? '🔥 Pé Quente' : pct >= 50 ? '⚡ Sólido' : '💪 Guerreiro',
     }));
 
-  const paredao = [...eligible]
-    .map((p) => ({ p, score: p.saves + p.cleanSheets * 5 }))
-    .filter((x) => x.score > 0 || x.p.member.position === 'GOL')
-    .sort((a, b) => b.score - a.score || b.p.cleanSheets - a.p.cleanSheets)
-    .map(({ p, score }) => ({
+  const xerife = [...eligible]
+    .filter((p) => p.awards.paredao > 0)
+    .sort(
+      (a, b) =>
+        b.awards.paredao - a.awards.paredao ||
+        b.cleanSheets - a.cleanSheets ||
+        b.matchesPlayed - a.matchesPlayed
+    )
+    .map((p) => ({
       ...toBase(p),
-      value: score,
-      subtitle: `${p.saves} defesas · ${p.cleanSheets} sem sofrer gol`,
-      badge: '🧤 Paredão',
+      value: p.awards.paredao,
+      subtitle: `${p.matchesPlayed} jogos · ${p.cleanSheets} sem sofrer gol`,
+      badge: p.awards.paredao >= 3 ? '🛡️ Xerifão' : '🛡️ Xerife',
     }));
 
-  return { artilheiros, garcons, mvp, aproveitamento, paredao };
+  return { artilheiros, garcons, mvp, aproveitamento, xerife };
 }
 
 export interface HeadToHeadResult {

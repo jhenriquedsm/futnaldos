@@ -4,9 +4,7 @@ import { getMemberMatchOutcome } from './xp';
 export interface PlayerCardAttributes {
   FIN: number;
   PAS: number;
-  DRI: number;
   DEF: number;
-  FIS: number;
 }
 
 export interface PlayerRatingInput {
@@ -18,7 +16,8 @@ export interface PlayerRatingInput {
   saves: number;
   cleanSheets: number;
   mvpCount: number;
-  currentStreak: number;
+  garcomCount?: number;
+  xerifeCount?: number;
 }
 
 export interface PlayerRatingResult {
@@ -34,19 +33,19 @@ const POSITION_WEIGHTS: Record<
   PlayerPosition,
   Record<keyof PlayerCardAttributes, number>
 > = {
-  ATA: { FIN: 0.35, PAS: 0.15, DRI: 0.25, DEF: 0.05, FIS: 0.2 },
-  MEI: { FIN: 0.2, PAS: 0.32, DRI: 0.25, DEF: 0.08, FIS: 0.15 },
-  LAT: { FIN: 0.08, PAS: 0.22, DRI: 0.15, DEF: 0.3, FIS: 0.25 },
-  ZAG: { FIN: 0.08, PAS: 0.15, DRI: 0.12, DEF: 0.4, FIS: 0.25 },
-  GOL: { FIN: 0.04, PAS: 0.12, DRI: 0.1, DEF: 0.54, FIS: 0.2 },
-  CORINGA: { FIN: 0.2, PAS: 0.2, DRI: 0.2, DEF: 0.2, FIS: 0.2 },
+  ATA: { FIN: 0.6, PAS: 0.3, DEF: 0.1 },
+  MEI: { FIN: 0.35, PAS: 0.5, DEF: 0.15 },
+  LAT: { FIN: 0.15, PAS: 0.35, DEF: 0.5 },
+  ZAG: { FIN: 0.1, PAS: 0.2, DEF: 0.7 },
+  GOL: { FIN: 0.05, PAS: 0.15, DEF: 0.8 },
+  CORINGA: { FIN: 0.34, PAS: 0.33, DEF: 0.33 },
 };
 
 export function computePlayerCardRatings(input: PlayerRatingInput): PlayerRatingResult {
   if (input.matchesPlayed <= 0) {
     return {
       overall: 65,
-      attributes: { FIN: 65, PAS: 65, DRI: 65, DEF: 65, FIS: 65 },
+      attributes: { FIN: 65, PAS: 65, DEF: 65 },
     };
   }
 
@@ -56,12 +55,14 @@ export function computePlayerCardRatings(input: PlayerRatingInput): PlayerRating
   const savesPerGame = input.saves / n;
   const winRate = input.wins / n;
   const mvpRate = input.mvpCount / n;
+  const garcomRate = (input.garcomCount ?? 0) / n;
+  const xerifeRate = (input.xerifeCount ?? 0) / n;
   const cleanSheetRate = input.cleanSheets / n;
 
   const FIN = clamp(60 + Math.min(39, goalsPerGame * 22), 60, 99);
-  const PAS = clamp(60 + Math.min(39, assistsPerGame * 26), 60, 99);
-  const DRI = clamp(
-    60 + Math.min(28, (goalsPerGame + assistsPerGame) * 14) + Math.min(11, mvpRate * 25),
+  const garcomBonus = Math.min(8, garcomRate * 16);
+  const PAS = clamp(
+    60 + Math.min(39, assistsPerGame * 26) + garcomBonus,
     60,
     99
   );
@@ -71,32 +72,29 @@ export function computePlayerCardRatings(input: PlayerRatingInput): PlayerRating
       : input.position === 'LAT'
       ? 5
       : 0;
+  const xerifeBonus = Math.min(12, xerifeRate * 24);
   const DEF = clamp(
     55 +
       defPositionBonus +
-      Math.min(22, savesPerGame * 4) +
-      Math.min(14, cleanSheetRate * 22) +
-      Math.min(12, winRate * 14),
+      Math.min(20, savesPerGame * 4) +
+      Math.min(12, cleanSheetRate * 20) +
+      Math.min(10, winRate * 12) +
+      xerifeBonus,
     55,
-    99
-  );
-  const FIS = clamp(
-    60 + Math.min(24, n * 2.2) + Math.min(15, input.currentStreak * 2.5),
-    60,
     99
   );
 
   const weights = POSITION_WEIGHTS[input.position] ?? POSITION_WEIGHTS.CORINGA;
+  const mvpBonus = Math.min(4, mvpRate * 8);
   const weighted =
     FIN * weights.FIN +
     PAS * weights.PAS +
-    DRI * weights.DRI +
     DEF * weights.DEF +
-    FIS * weights.FIS;
+    mvpBonus;
 
   return {
     overall: clamp(weighted, 60, 99),
-    attributes: { FIN, PAS, DRI, DEF, FIS },
+    attributes: { FIN, PAS, DEF },
   };
 }
 

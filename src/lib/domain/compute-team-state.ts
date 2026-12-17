@@ -118,7 +118,8 @@ export function computeTeamMemberProfiles(
       saves,
       cleanSheets,
       mvpCount: xp.awards.mvp,
-      currentStreak: xp.currentStreak,
+      garcomCount: xp.awards.garcom,
+      xerifeCount: xp.awards.paredao,
     });
     const achievements = computeMemberAchievements({
       memberId: member.id,

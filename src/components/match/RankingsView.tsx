@@ -10,7 +10,7 @@ const TABS: Array<{ key: RankingTabKey; label: string; unit: string; col: string
   { key: 'garcons', label: '🎯 Garçons', unit: 'assists', col: 'Assists' },
   { key: 'mvp', label: '👑 MVP Geral', unit: 'XP', col: 'XP Total' },
   { key: 'aproveitamento', label: '📈 Aproveitamento', unit: '%', col: 'Aprov.' },
-  { key: 'paredao', label: '🧤 Paredão', unit: 'pts', col: 'Índice' },
+  { key: 'xerife', label: '🛡️ Xerife', unit: 'prêmios', col: 'Xerife' },
 ];
 
 export function RankingsView({ profiles }: { profiles: ComputedMemberProfile[] }) {
@@ -63,6 +63,8 @@ export function RankingsView({ profiles }: { profiles: ComputedMemberProfile[] }
           <div className="rounded-2xl border-2 border-dashed border-[var(--border-default)] p-8 text-center text-sm font-bold text-[var(--text-secondary)]">
             {tab === 'aproveitamento'
               ? '📈 O ranking de Aproveitamento exige mínimo de 3 jogos disputados para evitar distorções!'
+              : tab === 'xerife'
+              ? '🛡️ Ainda não há vencedores de Xerife. Encerre a votação pós-jogo para eleger quem mandou na defesa e na marcação!'
               : '⚽ Ainda não há estatísticas registradas nessa categoria. Lance a primeira súmula!'}
           </div>
         ) : (

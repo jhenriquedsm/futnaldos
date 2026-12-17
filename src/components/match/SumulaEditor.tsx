@@ -833,7 +833,7 @@ export function SumulaEditor({
             />
             {match.voting_status === 'finished'
               ? 'Reabrir votação pós-jogo (desmarcado mantém resultado já encerrado)'
-              : 'Abrir votação pós-jogo (MVP, Garçom, Paredão & Bagre) ao salvar'}
+              : 'Abrir votação pós-jogo (MVP, Garçom, Xerife & Bagre) ao salvar'}
           </label>
 
           <button

@@ -51,7 +51,8 @@ export async function updateSession(request: NextRequest) {
     PUBLIC_PATHS.some((p) => pathname.startsWith(p)) ||
     pathname.startsWith('/j/') ||
     pathname === '/manifest.webmanifest' ||
-    pathname === '/icon.svg';
+    pathname === '/icon.svg' ||
+    (process.env.NODE_ENV !== 'production' && pathname.startsWith('/dev/preview'));
 
   if (!user && !isPublic) {
     const loginUrl = request.nextUrl.clone();

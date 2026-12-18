@@ -26,29 +26,29 @@ export function RankingsView({ profiles }: { profiles: ComputedMemberProfile[] }
   const rows = rankings[tab];
 
   const podiumSlots = [
-    { item: rows[1], rank: 2, medal: '🥈', bg: 'bg-slate-200 border-slate-400 text-slate-900 min-h-[84px]' },
-    { item: rows[0], rank: 1, medal: '👑', bg: 'bg-[#FFC800] border-[#D99B00] text-[#3a2500] min-h-[108px]' },
-    { item: rows[2], rank: 3, medal: '🥉', bg: 'bg-orange-200 border-orange-500 text-orange-950 min-h-[70px]' },
+    { item: rows[1], rank: 2, medal: '🥈', bg: 'bg-slate-200 border-slate-400 text-slate-900 min-h-[80px] sm:min-h-[84px]' },
+    { item: rows[0], rank: 1, medal: '👑', bg: 'bg-[#FFC800] border-[#D99B00] text-[#3a2500] min-h-[100px] sm:min-h-[108px]' },
+    { item: rows[2], rank: 3, medal: '🥉', bg: 'bg-orange-200 border-orange-500 text-orange-950 min-h-[68px] sm:min-h-[70px]' },
   ];
 
   return (
     <div className="space-y-5">
-      <div className="fn-card p-5">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap gap-2">
+      <div className="fn-card p-4 sm:p-5">
+        <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <div className="fn-scroll-x -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
             {TABS.map((t) => (
               <button
                 key={t.key}
                 type="button"
                 onClick={() => setTab(t.key)}
-                className={`fn-chip ${tab === t.key ? 'active' : ''}`}
+                className={`fn-chip shrink-0 ${tab === t.key ? 'active' : ''}`}
               >
                 {t.label}
               </button>
             ))}
           </div>
 
-          <label className="flex cursor-pointer items-center gap-2 rounded-xl border-2 border-[var(--border-default)] bg-[var(--bg-subtle)] px-3 py-1.5 text-xs font-extrabold">
+          <label className="flex w-fit cursor-pointer items-center gap-2 rounded-xl border-2 border-[var(--border-default)] bg-[var(--bg-subtle)] px-3 py-1.5 text-xs font-extrabold">
             <input
               type="checkbox"
               checked={includeGuests}
@@ -60,7 +60,7 @@ export function RankingsView({ profiles }: { profiles: ComputedMemberProfile[] }
         </div>
 
         {rows.length === 0 ? (
-          <div className="rounded-2xl border-2 border-dashed border-[var(--border-default)] p-8 text-center text-sm font-bold text-[var(--text-secondary)]">
+          <div className="rounded-2xl border-2 border-dashed border-[var(--border-default)] p-6 text-center text-sm font-bold text-[var(--text-secondary)] sm:p-8">
             {tab === 'aproveitamento'
               ? '📈 O ranking de Aproveitamento exige mínimo de 3 jogos disputados para evitar distorções!'
               : tab === 'xerife'
@@ -70,26 +70,26 @@ export function RankingsView({ profiles }: { profiles: ComputedMemberProfile[] }
         ) : (
           <>
             {/* Pódio Top 3 */}
-            <div className="my-5 grid grid-cols-3 items-end gap-3 text-center">
+            <div className="my-5 grid grid-cols-3 items-end gap-2 text-center sm:gap-3">
               {podiumSlots.map((slot) =>
                 slot.item ? (
-                  <div key={slot.rank} className="flex flex-col items-center">
+                  <div key={slot.rank} className="flex min-w-0 flex-col items-center">
                     <AvatarSVG
                       config={slot.item.avatar}
-                      size={slot.rank === 1 ? 62 : 48}
+                      size={slot.rank === 1 ? 56 : 44}
                     />
-                    <div className="mt-1 max-w-full truncate font-display text-sm font-bold">
+                    <div className="mt-1 w-full truncate px-0.5 font-display text-xs font-bold sm:text-sm">
                       {slot.item.nickname}
                     </div>
                     <div
-                      className={`mt-2 w-full rounded-t-2xl rounded-b-xl border-2 p-2.5 font-display font-bold shadow-[0_4px_0_rgba(0,0,0,0.18)] ${slot.bg}`}
+                      className={`mt-2 w-full rounded-t-2xl rounded-b-xl border-2 p-2 font-display font-bold shadow-[0_4px_0_rgba(0,0,0,0.18)] sm:p-2.5 ${slot.bg}`}
                     >
-                      <div className="text-xl">{slot.medal}</div>
-                      <div className="tabular text-2xl leading-tight">
+                      <div className="text-lg sm:text-xl">{slot.medal}</div>
+                      <div className="tabular text-xl leading-tight sm:text-2xl">
                         {slot.item.value}
                         {activeTabMeta.unit === '%' ? '%' : ''}
                       </div>
-                      <div className="text-[11px] opacity-80">
+                      <div className="truncate text-[10px] opacity-80 sm:text-[11px]">
                         {activeTabMeta.unit === '%' ? 'aprov.' : activeTabMeta.unit}
                       </div>
                     </div>
@@ -100,8 +100,46 @@ export function RankingsView({ profiles }: { profiles: ComputedMemberProfile[] }
               )}
             </div>
 
-            {/* Tabela completa */}
-            <div className="overflow-x-auto rounded-2xl border-2 border-[var(--border-default)]">
+            {/* Lista mobile nativa (sem scroll horizontal) */}
+            <div className="divide-y divide-[var(--border-default)] overflow-hidden rounded-2xl border-2 border-[var(--border-default)] sm:hidden">
+              {rows.map((r, idx) => (
+                <div
+                  key={r.memberId}
+                  className="flex items-center gap-2.5 bg-[var(--bg-surface)] px-3 py-2.5"
+                >
+                  <span className="w-6 shrink-0 text-center font-display tabular text-sm font-bold text-[var(--text-secondary)]">
+                    {idx + 1}º
+                  </span>
+                  <AvatarSVG config={r.avatar} size={34} className="shrink-0" />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-1.5">
+                      <span className="truncate font-display text-sm font-bold">
+                        {r.nickname}
+                      </span>
+                      <span className="fn-badge fn-badge-neutral shrink-0 !px-1.5 !py-0.5 !text-[10px]">
+                        {r.position}
+                      </span>
+                    </div>
+                    <div className="truncate text-[11px] font-bold text-[var(--text-secondary)]">
+                      {r.isGuest ? '⚡ Avulso · ' : ''}
+                      {r.subtitle} · <strong>{r.badge}</strong>
+                    </div>
+                  </div>
+                  <div className="shrink-0 text-right">
+                    <div className="font-display tabular text-lg font-bold leading-none text-[var(--stat-green)]">
+                      {r.value}
+                      {activeTabMeta.unit === '%' ? '%' : ''}
+                    </div>
+                    <div className="mt-0.5 text-[10px] font-extrabold text-[var(--text-muted)]">
+                      {activeTabMeta.col}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Tabela completa tablet/desktop */}
+            <div className="hidden sm:block overflow-x-auto rounded-2xl border-2 border-[var(--border-default)]">
               <table className="w-full border-collapse text-sm">
                 <thead>
                   <tr className="border-b-2 border-[var(--border-default)] bg-[var(--bg-subtle)] text-left text-[11px] font-black uppercase tracking-wider text-[var(--text-muted)]">
@@ -127,7 +165,7 @@ export function RankingsView({ profiles }: { profiles: ComputedMemberProfile[] }
                           <div>
                             <div className="font-display text-sm">{r.nickname}</div>
                             {r.isGuest && (
-                              <span className="text-[10px] font-extrabold text-[var(--fn-orange-500)]">
+                              <span className="text-[10px] font-extrabold text-[var(--fn-orange-text)]">
                                 Avulso
                               </span>
                             )}
@@ -142,7 +180,7 @@ export function RankingsView({ profiles }: { profiles: ComputedMemberProfile[] }
                       <td className="px-3.5 py-2.5 text-xs text-[var(--text-secondary)]">
                         {r.subtitle} · <strong>{r.badge}</strong>
                       </td>
-                      <td className="px-3.5 py-2.5 text-right font-display tabular text-lg font-bold text-[var(--fn-green-600)]">
+                      <td className="px-3.5 py-2.5 text-right font-display tabular text-lg font-bold text-[var(--stat-green)]">
                         {r.value}
                         {activeTabMeta.unit === '%' ? '%' : ''}
                       </td>

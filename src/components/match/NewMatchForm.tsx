@@ -64,7 +64,7 @@ export function NewMatchForm({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="fn-card p-6 space-y-5">
+    <form onSubmit={handleSubmit} className="fn-card space-y-5 p-4 sm:p-6">
       <div>
         <div className="mb-2 text-xs font-extrabold uppercase text-[var(--text-secondary)]">
           Tipo de Partida (Pelada Híbrida)

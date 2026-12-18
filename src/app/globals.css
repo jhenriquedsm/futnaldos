@@ -38,6 +38,13 @@
   --fn-orange-500: #ff9600;
   --fn-orange-600: #cc7600;
   --fn-orange-100: #fff0d6;
+  --fn-orange-text: #b85d00;
+
+  /* High-contrast stat highlight tokens (Light) */
+  --stat-green: #388e00;
+  --stat-sky: #0c7bb3;
+  --stat-gold: #b87c00;
+  --stat-orange: #cc6d00;
 
   /* Light Surfaces ("Dia de Jogo") */
   --bg-canvas: #f5f8fc;
@@ -103,10 +110,22 @@
   --fn-coral-100: rgba(255, 75, 75, 0.17);
   --fn-coral-text: #ff8787;
   --fn-orange-100: rgba(255, 150, 0, 0.18);
+  --fn-orange-text: #ffb74d;
+
+  /* High-contrast stat highlight tokens (Dark) */
+  --stat-green: #8ff242;
+  --stat-sky: #6cd1ff;
+  --stat-gold: #ffd94d;
+  --stat-orange: #ffb74d;
 
   --shadow-card: 0 4px 0 #09101e;
   --shadow-card-hover: 0 6px 0 #09101e;
   --shadow-float: 0 16px 36px rgba(0, 0, 0, 0.45), 0 4px 0 #09101e;
+}
+
+html,
+body {
+  overflow-x: clip;
 }
 
 body {
@@ -133,6 +152,7 @@ h1, h2, h3, h4, .font-display {
 /* ==========================================================================
    TACTILE 3D ARCADE PRIMITIVES
    ========================================================================== */
+@layer components {
 .fn-card {
   background: var(--bg-surface);
   border: 2px solid var(--border-default);
@@ -152,6 +172,7 @@ h1, h2, h3, h4, .font-display {
   align-items: center;
   justify-content: center;
   gap: 8px;
+  min-height: 44px;
   font-family: var(--font-display), system-ui, sans-serif;
   font-weight: 700;
   font-size: 15px;
@@ -160,6 +181,7 @@ h1, h2, h3, h4, .font-display {
   border: 2px solid transparent;
   cursor: pointer;
   user-select: none;
+  touch-action: manipulation;
   transition: transform 0.1s var(--ease-snappy), box-shadow 0.1s var(--ease-snappy), filter 0.15s ease;
 }
 
@@ -178,6 +200,7 @@ h1, h2, h3, h4, .font-display {
 }
 
 .fn-btn-sm {
+  min-height: 36px;
   font-size: 13px;
   padding: 7px 12px;
   border-radius: 11px;
@@ -267,10 +290,18 @@ h1, h2, h3, h4, .font-display {
   box-shadow: 0 0 0 4px rgba(28, 176, 246, 0.18);
 }
 
+@media (max-width: 639px) {
+  .fn-input {
+    font-size: 16px !important;
+  }
+}
+
 .fn-badge {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 5px;
+  max-width: 100%;
   font-family: var(--font-display), system-ui, sans-serif;
   font-size: 12px;
   font-weight: 700;
@@ -279,6 +310,21 @@ h1, h2, h3, h4, .font-display {
   border: 2px solid transparent;
   line-height: 1.1;
   white-space: nowrap;
+}
+
+.fn-badge-wrap {
+  white-space: normal;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.fn-scroll-x {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+.fn-scroll-x::-webkit-scrollbar {
+  display: none;
 }
 
 .fn-badge-green { background: var(--fn-green-100); color: var(--fn-green-text); border-color: var(--fn-green-500); }
@@ -307,6 +353,7 @@ h1, h2, h3, h4, .font-display {
   color: #ffffff;
   border-color: var(--fn-sky-600);
   box-shadow: 0 3px 0 var(--fn-sky-600);
+}
 }
 
 /* Evolutive Player Card Foil Effect */

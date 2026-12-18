@@ -112,23 +112,23 @@ export function BalancedDrawWidget({
   };
 
   return (
-    <div className="fn-card p-5 space-y-4">
+    <div className="fn-card space-y-4 p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
+        <div className="min-w-0">
           <span className="fn-badge fn-badge-green">
             ✅ {confirmedProfiles.length} CONFIRMADOS
           </span>
-          <h3 className="mt-1 text-xl font-bold">Lista de Presença &amp; Sorteio por OVR</h3>
+          <h3 className="mt-1 text-lg font-bold sm:text-xl">Lista de Presença &amp; Sorteio por OVR</h3>
           <p className="text-xs font-bold text-[var(--text-secondary)]">
             Goleiros (GOL) são separados automaticamente e os times ficam equilibrados pela média de OVR.
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="flex w-full flex-wrap gap-2 sm:w-auto">
           <button
             type="button"
             onClick={handleShuffle}
-            className="fn-btn fn-btn-purple fn-btn-sm"
+            className="fn-btn fn-btn-purple fn-btn-sm flex-1 sm:flex-initial"
           >
             🎲 Sortear Times
           </button>
@@ -137,7 +137,7 @@ export function BalancedDrawWidget({
               type="button"
               disabled={isPending}
               onClick={handleSaveDraw}
-              className="fn-btn fn-btn-primary fn-btn-sm"
+              className="fn-btn fn-btn-primary fn-btn-sm flex-1 sm:flex-initial"
             >
               💾 Salvar Divisão
             </button>
@@ -157,7 +157,7 @@ export function BalancedDrawWidget({
               disabled={!isManager || isPending}
               onClick={() => handleManagerToggleConfirm(p.member.id, isYes)}
               title={isManager ? 'Clique para alternar confirmação' : undefined}
-              className={`rounded-xl border-2 px-3 py-1.5 text-xs font-extrabold transition-all ${
+              className={`min-h-[38px] max-w-full truncate rounded-xl border-2 px-3 py-1.5 text-xs font-extrabold transition-all ${
                 st === 'yes'
                   ? 'border-[var(--fn-green-500)] bg-[var(--fn-green-100)] text-[var(--fn-green-text)]'
                   : st === 'maybe'
@@ -182,23 +182,23 @@ export function BalancedDrawWidget({
           ].map((col) => (
             <div
               key={col.title}
-              className="rounded-2xl border-2 border-[var(--border-default)] bg-[var(--bg-subtle)] p-3.5"
+              className="min-w-0 rounded-2xl border-2 border-[var(--border-default)] bg-[var(--bg-subtle)] p-3.5"
             >
-              <div className="mb-2 flex items-center justify-between">
-                <span className="font-display text-sm font-bold">{col.title}</span>
-                <span className={`fn-badge ${col.badge}`}>OVR {col.avg}</span>
+              <div className="mb-2 flex items-center justify-between gap-2">
+                <span className="truncate font-display text-sm font-bold">{col.title}</span>
+                <span className={`fn-badge shrink-0 ${col.badge}`}>OVR {col.avg}</span>
               </div>
               <div className="space-y-1.5">
                 {col.list.map((p) => (
                   <div
                     key={p.memberId}
-                    className="flex items-center justify-between border-b border-dashed border-[var(--border-default)] pb-1 text-sm font-extrabold last:border-none"
+                    className="flex items-center justify-between gap-2 border-b border-dashed border-[var(--border-default)] pb-1 text-sm font-extrabold last:border-none"
                   >
-                    <span>
+                    <span className="min-w-0 truncate">
                       {p.name}{' '}
                       <small className="text-[var(--text-muted)]">({p.position})</small>
                     </span>
-                    <span className="font-mono text-xs">{p.overall}</span>
+                    <span className="shrink-0 font-mono text-xs">{p.overall}</span>
                   </div>
                 ))}
               </div>

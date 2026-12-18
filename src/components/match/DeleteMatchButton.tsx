@@ -56,7 +56,7 @@ export function DeleteMatchButton({
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-2 rounded-2xl border-2 border-[var(--fn-coral-500)] bg-[var(--fn-coral-100)] px-3 py-2">
+    <div className="flex max-w-full flex-wrap items-center gap-2 rounded-2xl border-2 border-[var(--fn-coral-500)] bg-[var(--fn-coral-100)] px-3 py-2">
       <span className="text-xs font-extrabold text-[var(--fn-coral-text)]">
         {matchStatus === 'completed'
           ? 'Excluir partida concluída? Gols, XP e votos serão removidos.'

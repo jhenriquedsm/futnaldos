@@ -313,23 +313,23 @@ export function SumulaEditor({
         draggable={isDraggable}
         onDragStart={(e) => handleCardDragStart(e, p.member.id)}
         onDragEnd={handleCardDragEnd}
-        className={`rounded-2xl border-2 border-[var(--border-default)] bg-[var(--bg-surface)] p-3 transition-all ${
-          isDraggable ? 'cursor-grab active:cursor-grabbing' : ''
+        className={`min-w-0 rounded-2xl border-2 border-[var(--border-default)] bg-[var(--bg-surface)] p-3 transition-all ${
+          isDraggable ? 'lg:cursor-grab lg:active:cursor-grabbing' : ''
         } ${isBeingDragged ? 'opacity-50 scale-[0.98]' : ''}`}
       >
         <div className="mb-2 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 min-w-0">
+          <div className="flex min-w-0 items-center gap-2">
             {isDraggable && (
               <span
                 aria-hidden="true"
                 title="Arraste para mover de time"
-                className="select-none text-sm font-bold text-[var(--text-muted)]"
+                className="hidden select-none text-sm font-bold text-[var(--text-muted)] lg:inline"
               >
                 ⠿
               </span>
             )}
             <AvatarSVG config={p.member.avatar} size={34} />
-            <div className="min-w-0">
+            <div className="min-w-0 flex-1">
               <div className="truncate font-display text-sm font-bold">
                 {p.member.nickname}
               </div>
@@ -459,17 +459,17 @@ export function SumulaEditor({
   };
 
   return (
-    <div className="fn-card p-5 space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
+    <div className="fn-card space-y-5 p-4 sm:p-5">
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+        <div className="min-w-0">
           <span className="fn-badge fn-badge-green">⚡ SÚMULA RÁPIDA</span>
-          <h2 className="mt-1 text-2xl font-bold">
+          <h2 className="mt-1 text-xl font-bold sm:text-2xl">
             {isManager ? 'Lançar Gols, Assistências & Defesas' : 'Resumo da Súmula'}
           </h2>
         </div>
 
         {isManager && (
-          <div className="inline-flex gap-1 rounded-2xl border-2 border-[var(--border-default)] bg-[var(--bg-subtle)] p-1">
+          <div className="grid w-full grid-cols-2 gap-1 rounded-2xl border-2 border-[var(--border-default)] bg-[var(--bg-subtle)] p-1 sm:inline-flex sm:w-auto">
             <button
               type="button"
               onClick={() => {
@@ -477,7 +477,7 @@ export function SumulaEditor({
                 setTeamAName('Time Coletes');
                 setTeamBName('Sem Colete');
               }}
-              className={`rounded-xl px-3 py-1.5 font-display text-xs font-bold ${
+              className={`min-h-[38px] rounded-xl px-2.5 py-1.5 font-display text-xs font-bold transition-colors sm:px-3 ${
                 mode === 'racha' ? 'bg-[var(--bg-surface)] shadow-sm' : 'text-[var(--text-muted)]'
               }`}
             >
@@ -490,7 +490,7 @@ export function SumulaEditor({
                 setTeamAName('Nosso Time');
                 setTeamBName('Adversário');
               }}
-              className={`rounded-xl px-3 py-1.5 font-display text-xs font-bold ${
+              className={`min-h-[38px] rounded-xl px-2.5 py-1.5 font-display text-xs font-bold transition-colors sm:px-3 ${
                 mode === 'adversario' ? 'bg-[var(--bg-surface)] shadow-sm' : 'text-[var(--text-muted)]'
               }`}
             >
@@ -501,54 +501,56 @@ export function SumulaEditor({
       </div>
 
       {/* Placar Automático */}
-      <div className="grid grid-cols-3 items-center gap-3 rounded-2xl border-2 border-[var(--border-default)] bg-[var(--bg-subtle)] p-4 text-center">
-        <div>
+      <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 rounded-2xl border-2 border-[var(--border-default)] bg-[var(--bg-subtle)] p-3 text-center sm:gap-4 sm:p-4">
+        <div className="min-w-0">
           {isManager ? (
             <input
               type="text"
               value={teamAName}
               onChange={(e) => setTeamAName(e.target.value)}
-              className="fn-input !py-1.5 text-center font-display !text-sm"
+              aria-label="Nome do Time A"
+              className="fn-input min-w-0 !py-1.5 text-center font-display sm:!text-sm"
             />
           ) : (
-            <div className="font-display text-base font-bold">{teamAName}</div>
+            <div className="truncate font-display text-sm font-bold sm:text-base">{teamAName}</div>
           )}
-          <div className="mt-1 font-display tabular text-4xl font-bold text-[var(--fn-green-600)]">
+          <div className="mt-1 font-display tabular text-3xl font-bold text-[var(--stat-green)] sm:text-4xl">
             {scoreboard.scoreA}
           </div>
         </div>
 
-        <div className="font-display text-2xl font-bold text-[var(--text-muted)]">×</div>
+        <div className="px-1 font-display text-xl font-bold text-[var(--text-muted)] sm:text-2xl">×</div>
 
-        <div>
+        <div className="min-w-0">
           {isManager ? (
             <input
               type="text"
               value={teamBName}
               onChange={(e) => setTeamBName(e.target.value)}
-              className="fn-input !py-1.5 text-center font-display !text-sm"
+              aria-label="Nome do Time B"
+              className="fn-input min-w-0 !py-1.5 text-center font-display sm:!text-sm"
             />
           ) : (
-            <div className="font-display text-base font-bold">{teamBName}</div>
+            <div className="truncate font-display text-sm font-bold sm:text-base">{teamBName}</div>
           )}
-          <div className="mt-1 flex items-center justify-center gap-2">
+          <div className="mt-1 flex items-center justify-center gap-1.5 sm:gap-2">
             {isManager && mode === 'adversario' && (
               <button
                 type="button"
                 onClick={() => setManualOppGoals((g) => Math.max(0, g - 1))}
-                className="fn-btn fn-btn-outline fn-btn-sm"
+                className="fn-btn fn-btn-outline fn-btn-sm !px-2.5"
               >
                 −
               </button>
             )}
-            <span className="font-display tabular text-4xl font-bold text-[var(--fn-sky-600)]">
+            <span className="font-display tabular text-3xl font-bold text-[var(--stat-sky)] sm:text-4xl">
               {scoreboard.scoreB}
             </span>
             {isManager && mode === 'adversario' && (
               <button
                 type="button"
                 onClick={() => setManualOppGoals((g) => g + 1)}
-                className="fn-btn fn-btn-sky fn-btn-sm"
+                className="fn-btn fn-btn-sky fn-btn-sm !px-2.5"
               >
                 +
               </button>
@@ -602,7 +604,7 @@ export function SumulaEditor({
                   onDragOver={(e) => handleColumnDragOver(e, col.side)}
                   onDragLeave={(e) => handleColumnDragLeave(e, col.side)}
                   onDrop={(e) => handleColumnDrop(e, col.side)}
-                  className={`rounded-2xl border-2 bg-[var(--bg-subtle)] p-3.5 space-y-3 transition-all ${
+                  className={`min-w-0 space-y-3 rounded-2xl border-2 bg-[var(--bg-subtle)] p-3 transition-all sm:p-3.5 ${
                     isDropTarget ? col.ringClass : 'border-[var(--border-default)]'
                   }`}
                 >
@@ -668,7 +670,7 @@ export function SumulaEditor({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
             <input
               type="text"
               required
@@ -678,13 +680,13 @@ export function SumulaEditor({
               onChange={(e) => setGuestName(e.target.value)}
               placeholder="Nome do avulso (ex: Pedrinho)"
               aria-label="Nome do jogador avulso"
-              className="fn-input !w-full sm:!w-auto flex-1 !py-2 !text-sm"
+              className="fn-input col-span-2 !py-2 sm:!w-auto sm:flex-1 sm:!text-sm"
             />
             <select
               value={guestPosition}
               onChange={(e) => setGuestPosition(e.target.value as PlayerPosition)}
               aria-label="Posição do jogador avulso"
-              className="fn-input !w-auto !py-2 !text-sm"
+              className="fn-input col-span-2 !py-2 sm:!w-auto sm:!text-sm"
             >
               <option value="CORINGA">CORINGA</option>
               <option value="ATA">ATA</option>
@@ -695,11 +697,11 @@ export function SumulaEditor({
             </select>
 
             {mode === 'racha' && (
-              <div className="inline-flex rounded-xl border-2 border-[var(--border-default)] bg-[var(--bg-surface)] p-0.5">
+              <div className="col-span-2 grid grid-cols-2 rounded-xl border-2 border-[var(--border-default)] bg-[var(--bg-surface)] p-0.5 sm:inline-flex">
                 <button
                   type="button"
                   onClick={() => setGuestSide('A')}
-                  className={`rounded-lg px-2.5 py-1.5 font-display text-xs font-bold transition-colors ${
+                  className={`whitespace-nowrap rounded-lg px-2 py-1.5 font-display text-xs font-bold transition-colors sm:px-2.5 ${
                     guestSide === 'A'
                       ? 'bg-[var(--fn-green-500)] text-white'
                       : 'text-[var(--text-muted)]'
@@ -710,7 +712,7 @@ export function SumulaEditor({
                 <button
                   type="button"
                   onClick={() => setGuestSide('B')}
-                  className={`rounded-lg px-2.5 py-1.5 font-display text-xs font-bold transition-colors ${
+                  className={`whitespace-nowrap rounded-lg px-2 py-1.5 font-display text-xs font-bold transition-colors sm:px-2.5 ${
                     guestSide === 'B'
                       ? 'bg-[var(--fn-sky-500)] text-white'
                       : 'text-[var(--text-muted)]'
@@ -724,7 +726,7 @@ export function SumulaEditor({
             <button
               type="submit"
               disabled={isAddingGuest || guestName.trim().length < 2}
-              className="fn-btn fn-btn-sky fn-btn-sm"
+              className="fn-btn fn-btn-sky fn-btn-sm col-span-2 w-full sm:w-auto"
             >
               {isAddingGuest
                 ? 'Adicionando...'
@@ -772,13 +774,13 @@ export function SumulaEditor({
                   draggable={mode === 'racha'}
                   onDragStart={(e) => handleCardDragStart(e, p.member.id)}
                   onDragEnd={handleCardDragEnd}
-                  className={`flex items-center justify-between gap-2 rounded-xl border-2 border-[var(--border-default)] bg-[var(--bg-subtle)] px-3 py-2 ${
-                    mode === 'racha' ? 'cursor-grab active:cursor-grabbing' : ''
+                  className={`flex min-w-0 items-center justify-between gap-2 rounded-xl border-2 border-[var(--border-default)] bg-[var(--bg-subtle)] px-3 py-2 ${
+                    mode === 'racha' ? 'lg:cursor-grab lg:active:cursor-grabbing' : ''
                   }`}
                 >
-                  <div className="flex items-center gap-2 min-w-0">
+                  <div className="flex min-w-0 flex-1 items-center gap-2">
                     <AvatarSVG config={p.member.avatar} size={28} />
-                    <div className="min-w-0">
+                    <div className="min-w-0 flex-1">
                       <div className="truncate font-display text-xs font-bold">
                         {p.member.nickname}
                       </div>
@@ -823,13 +825,13 @@ export function SumulaEditor({
       )}
 
       {isManager && (
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-[var(--border-default)] pt-4">
+        <div className="flex flex-col gap-3 border-t-2 border-[var(--border-default)] pt-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
           <label className="flex cursor-pointer items-center gap-2 text-xs font-extrabold text-[var(--text-secondary)]">
             <input
               type="checkbox"
               checked={openVoting}
               onChange={(e) => setOpenVoting(e.target.checked)}
-              className="h-4 w-4 accent-[var(--fn-green-500)]"
+              className="h-4 w-4 shrink-0 accent-[var(--fn-green-500)]"
             />
             {match.voting_status === 'finished'
               ? 'Reabrir votação pós-jogo (desmarcado mantém resultado já encerrado)'
@@ -840,7 +842,7 @@ export function SumulaEditor({
             type="button"
             disabled={isPending}
             onClick={handleSave}
-            className="fn-btn fn-btn-primary fn-btn-lg"
+            className="fn-btn fn-btn-primary fn-btn-lg w-full sm:w-auto"
           >
             {isPending ? 'Salvando súmula...' : '✅ Salvar Súmula & Distribuir XP'}
           </button>

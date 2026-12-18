@@ -20,12 +20,12 @@ export function PlayerCard({ profile, teamName, compact = false }: PlayerCardPro
 
   return (
     <div
-      className={`player-card ${RARITY_CLASS[league.rarity]} ${
+      className={`player-card min-w-0 ${RARITY_CLASS[league.rarity]} ${
         compact ? 'w-full max-w-[236px]' : 'w-full max-w-[258px]'
       }`}
     >
-      <div className="mb-1 flex items-start justify-between">
-        <div>
+      <div className="mb-1 flex items-start justify-between gap-2">
+        <div className="shrink-0">
           <div className="font-display tabular text-4xl font-bold leading-none">
             {overall}
           </div>
@@ -33,7 +33,7 @@ export function PlayerCard({ profile, teamName, compact = false }: PlayerCardPro
             {member.position}
           </span>
         </div>
-        <span className="rounded-full border border-black/15 bg-white/85 px-2.5 py-1 font-display text-[11px] font-bold uppercase text-[#1e293b]">
+        <span className="truncate rounded-full border border-black/15 bg-white/85 px-2.5 py-1 font-display text-[11px] font-bold uppercase text-[#1e293b]">
           {league.icon} {league.label}
         </span>
       </div>

@@ -136,11 +136,11 @@ export function VotingPanel({
   return (
     <div className="space-y-4">
       <div className="fn-card flex flex-wrap items-center justify-between gap-3 p-4">
-        <div>
-          <div className="flex items-center gap-2">
-            <h3 className="text-xl font-bold">🗳️ Prêmios da Rodada</h3>
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="text-lg font-bold sm:text-xl">🗳️ Prêmios da Rodada</h3>
             <span
-              className={`fn-badge ${
+              className={`fn-badge fn-badge-wrap ${
                 match.voting_status === 'open'
                   ? 'fn-badge-green'
                   : match.voting_status === 'finished'
@@ -155,7 +155,7 @@ export function VotingPanel({
                 : 'FECHADA'}
             </span>
           </div>
-          <p className="mt-0.5 text-xs font-bold text-[var(--text-secondary)]">
+          <p className="mt-1 text-xs font-bold text-[var(--text-secondary)]">
             {match.voting_status === 'open'
               ? 'Ninguém vê em quem você votou — a parcial atualiza ao vivo. Somente membros cadastrados que jogaram entram na disputa (avulsos ficam de fora).'
               : match.voting_status === 'finished'
@@ -165,13 +165,13 @@ export function VotingPanel({
         </div>
 
         {isManager && (
-          <div className="flex gap-2">
+          <div className="flex w-full gap-2 sm:w-auto">
             {match.voting_status !== 'open' && (
               <button
                 type="button"
                 disabled={isPending}
                 onClick={() => handleStatusChange('open')}
-                className="fn-btn fn-btn-sky fn-btn-sm"
+                className="fn-btn fn-btn-sky fn-btn-sm w-full sm:w-auto"
               >
                 🔓 Abrir Votação
               </button>
@@ -181,7 +181,7 @@ export function VotingPanel({
                 type="button"
                 disabled={isPending}
                 onClick={() => handleStatusChange('finished')}
-                className="fn-btn fn-btn-gold fn-btn-sm"
+                className="fn-btn fn-btn-gold fn-btn-sm w-full sm:w-auto"
               >
                 🏆 Encerrar &amp; Premiar
               </button>
@@ -214,15 +214,15 @@ export function VotingPanel({
               : 0;
 
             return (
-              <div key={cat.id} className="fn-card p-4">
+              <div key={cat.id} className="fn-card min-w-0 p-4">
                 <div className="mb-3 flex items-start justify-between gap-2">
-                  <div>
+                  <div className="min-w-0">
                     <h4 className="text-base font-bold">{cat.title}</h4>
                     <p className="text-xs font-bold text-[var(--text-secondary)]">
                       {cat.subtitle}
                     </p>
                   </div>
-                  <span className="fn-badge fn-badge-neutral !text-[10px]">
+                  <span className="fn-badge fn-badge-neutral shrink-0 !text-[10px]">
                     {cat.xpLabel}
                   </span>
                 </div>
@@ -270,7 +270,7 @@ export function VotingPanel({
                               {isWinner ? ' 🏆' : ''}
                               {isSelfBlocked ? ' (você)' : ''}
                             </span>
-                            <span className="font-mono tabular text-xs font-bold">
+                            <span className="shrink-0 font-mono tabular text-xs font-bold">
                               {pct}% ({count})
                             </span>
                           </div>

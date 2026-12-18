@@ -131,11 +131,11 @@ export function TeamSquadClient({
     <div className="space-y-6">
       {/* CONVITE WHATSAPP + CONFIG ADMIN */}
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="fn-card border-[var(--fn-green-500)] bg-[var(--fn-green-100)] p-5">
+        <div className="fn-card min-w-0 border-[var(--fn-green-500)] bg-[var(--fn-green-100)] p-4 sm:p-5">
           <div className="text-xs font-black uppercase text-[var(--fn-green-text)]">
             📲 Convidar Amigos no WhatsApp
           </div>
-          <h3 className="mt-1 text-xl font-bold">{team.name}</h3>
+          <h3 className="mt-1 truncate text-xl font-bold">{team.name}</h3>
           <p className="mt-1 text-xs font-bold text-[var(--text-secondary)]">
             Envie o link ou o código abaixo. Quem entrar já aparece no elenco e nas votações!
           </p>
@@ -146,7 +146,7 @@ export function TeamSquadClient({
             <button
               type="button"
               onClick={copyInviteLink}
-              className="fn-btn fn-btn-primary fn-btn-sm"
+              className="fn-btn fn-btn-primary fn-btn-sm flex-1 sm:flex-initial"
             >
               📋 Copiar Link de Convite
             </button>
@@ -155,26 +155,26 @@ export function TeamSquadClient({
 
         {/* ADICIONAR JOGADOR AVULSO */}
         {isManager && (
-          <div className="fn-card p-5">
+          <div className="fn-card min-w-0 p-4 sm:p-5">
             <div className="text-xs font-black uppercase text-[var(--fn-sky-text)]">
               ⚡ Jogador Avulso (Sem Conta)
             </div>
             <p className="mt-1 text-xs font-bold text-[var(--text-secondary)]">
               Veio um amigo de última hora? Cadastre aqui para lançar na súmula e no sorteio!
             </p>
-            <form onSubmit={handleAddGuest} className="mt-3 flex flex-wrap gap-2">
+            <form onSubmit={handleAddGuest} className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
               <input
                 type="text"
                 required
                 value={guestName}
                 onChange={(e) => setGuestName(e.target.value)}
                 placeholder="Nome do convidado"
-                className="fn-input !w-auto flex-1 !py-2 !text-sm"
+                className="fn-input col-span-2 !py-2 sm:!w-auto sm:flex-1 sm:!text-sm"
               />
               <select
                 value={guestPosition}
                 onChange={(e) => setGuestPosition(e.target.value as PlayerPosition)}
-                className="fn-input !w-auto !py-2 !text-sm"
+                className="fn-input !py-2 sm:!w-auto sm:!text-sm"
               >
                 <option value="CORINGA">CORINGA</option>
                 <option value="ATA">ATA</option>
@@ -186,7 +186,7 @@ export function TeamSquadClient({
               <button
                 type="submit"
                 disabled={isPending}
-                className="fn-btn fn-btn-sky fn-btn-sm"
+                className="fn-btn fn-btn-sky fn-btn-sm w-full sm:w-auto"
               >
                 + Adicionar
               </button>
@@ -198,7 +198,7 @@ export function TeamSquadClient({
       {/* CARTINHAS EVOLUTIVAS DO ELENCO */}
       <section>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-2xl font-bold">
+          <h2 className="text-xl font-bold sm:text-2xl">
             🃏 Cartinhas do Elenco ({activeRegular.length})
           </h2>
           <span className="text-xs font-extrabold text-[var(--text-muted)]">
@@ -225,7 +225,7 @@ export function TeamSquadClient({
 
       {/* CONQUISTAS DO JOGADOR SELECIONADO */}
       <section className="space-y-3">
-        <h2 className="text-2xl font-bold">
+        <h2 className="text-xl font-bold sm:text-2xl">
           🏅 Medalhas &amp; Conquistas — {selectedProfile.member.nickname}
         </h2>
         <AchievementsGrid achievements={selectedProfile.achievements} />
@@ -242,15 +242,15 @@ export function TeamSquadClient({
       </section>
 
       {/* GESTÃO DE PAPÉIS, AVULSOS E CONFIGURAÇÕES */}
-      <section className="fn-card p-5 space-y-4">
+      <section className="fn-card space-y-4 p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h3 className="text-xl font-bold">🛡️ Gestão de Membros &amp; Regras</h3>
+          <h3 className="text-lg font-bold sm:text-xl">🛡️ Gestão de Membros &amp; Regras</h3>
           {isAdmin && (
             <button
               type="button"
               disabled={isPending}
               onClick={handleToggleBagre}
-              className={`fn-btn fn-btn-sm ${
+              className={`fn-btn fn-btn-sm w-full sm:w-auto ${
                 team.bagre_voting_enabled ? 'fn-btn-gold' : 'fn-btn-outline'
               }`}
             >
@@ -265,16 +265,16 @@ export function TeamSquadClient({
             return (
               <div
                 key={p.member.id}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border-2 border-[var(--border-default)] bg-[var(--bg-subtle)] px-3.5 py-2.5"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border-2 border-[var(--border-default)] bg-[var(--bg-subtle)] px-3 py-2.5 sm:px-3.5"
               >
-                <div>
-                  <span className="font-display text-sm font-bold">
+                <div className="min-w-0 flex-1">
+                  <div className="truncate font-display text-sm font-bold">
                     {p.member.nickname} {isSelf ? '(Você)' : ''}
-                  </span>
-                  <span className="ml-2 text-xs font-extrabold text-[var(--text-muted)]">
+                  </div>
+                  <div className="text-xs font-extrabold text-[var(--text-muted)]">
                     {p.member.position} · OVR {p.overall}{' '}
                     {p.member.isGuest ? '· Avulso' : ''}
-                  </span>
+                  </div>
                 </div>
 
                 <div className="flex items-center gap-2">
@@ -286,7 +286,7 @@ export function TeamSquadClient({
                       onChange={(e) =>
                         handleRoleChange(p.member.id, e.target.value as TeamRole)
                       }
-                      className="rounded-xl border-2 border-[var(--border-default)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-extrabold"
+                      className="rounded-xl border-2 border-[var(--border-default)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-base font-extrabold sm:text-xs"
                     >
                       <option value="admin">🛡️ Admin</option>
                       <option value="captain">⭐ Capitão</option>

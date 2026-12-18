@@ -6,6 +6,7 @@ import { useState, useTransition } from 'react';
 import { signInWithPassword, signUpWithPassword } from '@/app/actions/auth';
 import { createClient } from '@/lib/supabase/client';
 import { CrestSVG } from '@/components/ui/CrestSVG';
+import { ThemeToggleButton } from '@/components/ui/ThemeToggleButton';
 import { useToast } from '@/components/ui/ToastProvider';
 
 interface AuthFormProps {
@@ -83,10 +84,13 @@ export function AuthForm({ mode, nextPath }: AuthFormProps) {
   const nextQuery = nextPath ? `?next=${encodeURIComponent(nextPath)}` : '';
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-4 py-10">
+    <main className="relative mx-auto flex min-h-screen max-w-md flex-col justify-center px-4 py-8 sm:py-10">
+      <div className="absolute right-4 top-4">
+        <ThemeToggleButton compact />
+      </div>
       <div className="mb-6 flex flex-col items-center text-center">
         <CrestSVG size={72} />
-        <h1 className="mt-3 text-4xl font-bold">FutNaldos</h1>
+        <h1 className="mt-3 text-3xl font-bold sm:text-4xl">FutNaldos</h1>
         <p className="mt-1 text-sm font-bold text-[var(--text-secondary)]">
           {mode === 'login'
             ? 'Bora pro racha! Entre na sua conta.'
@@ -94,7 +98,7 @@ export function AuthForm({ mode, nextPath }: AuthFormProps) {
         </p>
       </div>
 
-      <div className="fn-card p-6">
+      <div className="fn-card p-5 sm:p-6">
         <button
           type="button"
           onClick={handleGoogleLogin}

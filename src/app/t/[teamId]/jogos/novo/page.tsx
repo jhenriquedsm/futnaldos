@@ -26,7 +26,7 @@ export default async function NewMatchPage({
         >
           ← Voltar para Jogos
         </Link>
-        <h1 className="mt-1 text-3xl font-bold">Criar Nova Partida</h1>
+        <h1 className="mt-1 text-2xl font-bold sm:text-3xl">Criar Nova Partida</h1>
         <p className="text-sm font-bold text-[var(--text-secondary)]">
           Escolha se é um Racha Interno ou jogo Contra Adversário. Na tela seguinte você já pode sortear os times ou lançar a súmula!
         </p>

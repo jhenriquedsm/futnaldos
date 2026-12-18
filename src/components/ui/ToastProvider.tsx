@@ -41,12 +41,12 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
       {children}
       <div
         aria-live="polite"
-        className="fixed bottom-20 right-4 z-[300] flex flex-col gap-2 pointer-events-none lg:bottom-6"
+        className="fixed inset-x-4 bottom-24 z-[300] flex flex-col items-center gap-2 pointer-events-none sm:inset-x-auto sm:right-6 sm:items-end lg:bottom-6"
       >
         {items.map((item) => (
           <div
             key={item.id}
-            className={`fn-toast-anim pointer-events-auto rounded-2xl border-2 px-4 py-3 font-display text-sm font-bold shadow-lg ${VARIANT_STYLES[item.variant]}`}
+            className={`fn-toast-anim pointer-events-auto w-full max-w-sm rounded-2xl border-2 px-4 py-3 text-center font-display text-sm font-bold shadow-lg sm:w-auto sm:text-left ${VARIANT_STYLES[item.variant]}`}
           >
             {item.message}
           </div>

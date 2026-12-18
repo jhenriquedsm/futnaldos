@@ -56,22 +56,22 @@ export function H2HCompare({
   const pctB = 100 - pctA - pctD;
 
   return (
-    <div className="fn-card p-5">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <div>
+    <div className="fn-card p-4 sm:p-5">
+      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+        <div className="min-w-0">
           <span className="fn-badge fn-badge-coral">⚔️ RIVALIDADE · H2H</span>
-          <h3 className="mt-1 text-xl font-bold">Quem é Freguês de Quem?</h3>
+          <h3 className="mt-1 text-lg font-bold sm:text-xl">Quem é Freguês de Quem?</h3>
           <p className="text-xs font-bold text-[var(--text-secondary)]">
             Considera apenas rachas internos em que os dois jogaram em times opostos.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:flex sm:w-auto">
           <select
             aria-label="Jogador A"
             value={memberAId}
             onChange={(e) => setMemberAId(e.target.value)}
-            className="fn-input !w-auto !py-2 !text-sm"
+            className="fn-input min-w-0 !py-2 sm:!w-auto sm:!text-sm"
           >
             {regularActive.map((p) => (
               <option key={p.member.id} value={p.member.id}>
@@ -79,12 +79,12 @@ export function H2HCompare({
               </option>
             ))}
           </select>
-          <span className="font-display font-bold text-[var(--text-muted)]">VS</span>
+          <span className="font-display text-xs font-bold text-[var(--text-muted)] sm:text-sm">VS</span>
           <select
             aria-label="Jogador B"
             value={memberBId}
             onChange={(e) => setMemberBId(e.target.value)}
-            className="fn-input !w-auto !py-2 !text-sm"
+            className="fn-input min-w-0 !py-2 sm:!w-auto sm:!text-sm"
           >
             {regularActive.map((p) => (
               <option key={p.member.id} value={p.member.id}>
@@ -97,46 +97,46 @@ export function H2HCompare({
 
       {playerA && playerB && (
         <>
-          <div className="grid grid-cols-3 items-center gap-3 text-center">
-            <div>
+          <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 text-center sm:gap-3">
+            <div className="min-w-0">
               <div className="flex justify-center">
-                <AvatarSVG config={playerA.member.avatar} size={62} />
+                <AvatarSVG config={playerA.member.avatar} size={56} />
               </div>
-              <div className="mt-1 font-display text-lg font-bold">
+              <div className="mt-1 truncate font-display text-sm font-bold sm:text-lg">
                 {playerA.member.nickname}
               </div>
-              <div className="font-display tabular text-3xl font-bold text-[var(--fn-green-600)]">
+              <div className="font-display tabular text-2xl font-bold text-[var(--stat-green)] sm:text-3xl">
                 {h2h.winsA} V
               </div>
-              <div className="text-xs font-extrabold text-[var(--text-muted)]">
-                {h2h.goalsA} gols no confronto
+              <div className="text-[11px] font-extrabold text-[var(--text-muted)] sm:text-xs">
+                {h2h.goalsA} gols
               </div>
             </div>
 
-            <div>
-              <span className="fn-badge fn-badge-neutral">
+            <div className="px-1">
+              <span className="fn-badge fn-badge-neutral !text-[10px] sm:!text-xs">
                 {h2h.totalMatches} JOGOS
               </span>
-              <div className="my-1 font-display text-2xl font-bold text-[var(--text-muted)]">
+              <div className="my-1 font-display text-xl font-bold text-[var(--text-muted)] sm:text-2xl">
                 VS
               </div>
-              <div className="text-xs font-extrabold text-[var(--text-muted)]">
-                {h2h.draws} empates
+              <div className="text-[11px] font-extrabold text-[var(--text-muted)] sm:text-xs">
+                {h2h.draws} emp.
               </div>
             </div>
 
-            <div>
+            <div className="min-w-0">
               <div className="flex justify-center">
-                <AvatarSVG config={playerB.member.avatar} size={62} />
+                <AvatarSVG config={playerB.member.avatar} size={56} />
               </div>
-              <div className="mt-1 font-display text-lg font-bold">
+              <div className="mt-1 truncate font-display text-sm font-bold sm:text-lg">
                 {playerB.member.nickname}
               </div>
-              <div className="font-display tabular text-3xl font-bold text-[var(--fn-sky-600)]">
+              <div className="font-display tabular text-2xl font-bold text-[var(--stat-sky)] sm:text-3xl">
                 {h2h.winsB} V
               </div>
-              <div className="text-xs font-extrabold text-[var(--text-muted)]">
-                {h2h.goalsB} gols no confronto
+              <div className="text-[11px] font-extrabold text-[var(--text-muted)] sm:text-xs">
+                {h2h.goalsB} gols
               </div>
             </div>
           </div>
@@ -148,7 +148,7 @@ export function H2HCompare({
           </div>
 
           <div className="text-center">
-            <span className="fn-badge fn-badge-gold">
+            <span className="fn-badge fn-badge-gold fn-badge-wrap">
               {h2h.freguesSide === 'B'
                 ? `🔥 ${playerB.member.nickname} é freguês oficial de ${playerA.member.nickname}!`
                 : h2h.freguesSide === 'A'

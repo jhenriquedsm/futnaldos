@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { CrestSVG } from '@/components/ui/CrestSVG';
 import { SetupRequiredScreen } from '@/components/ui/SetupRequiredScreen';
+import { ThemeToggleButton } from '@/components/ui/ThemeToggleButton';
 import { JoinInviteButton } from '@/components/teams/JoinInviteButton';
 import { isSupabaseConfigured } from '@/lib/supabase/env';
 import { createClient } from '@/lib/supabase/server';
@@ -37,8 +38,11 @@ export default async function InvitePage({
 
   if (!preview) {
     return (
-      <main className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center p-6 text-center">
-        <div className="fn-card w-full p-8">
+      <main className="relative mx-auto flex min-h-screen max-w-md flex-col items-center justify-center p-4 text-center sm:p-6">
+        <div className="absolute right-4 top-4">
+          <ThemeToggleButton compact />
+        </div>
+        <div className="fn-card w-full p-6 sm:p-8">
           <div className="text-5xl">🔍</div>
           <h1 className="mt-3 text-2xl font-bold">Convite não encontrado</h1>
           <p className="mt-2 text-sm font-bold text-[var(--text-secondary)]">
@@ -53,13 +57,16 @@ export default async function InvitePage({
   }
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center p-6">
-      <div className="fn-card w-full p-7 text-center">
+    <main className="relative mx-auto flex min-h-screen max-w-md flex-col items-center justify-center p-4 sm:p-6">
+      <div className="absolute right-4 top-4">
+        <ThemeToggleButton compact />
+      </div>
+      <div className="fn-card w-full p-5 text-center sm:p-7">
         <span className="fn-badge fn-badge-green">📲 CONVITE DE PELADA</span>
         <div className="mt-4 flex justify-center">
           <CrestSVG config={preview.crest_config} size={84} />
         </div>
-        <h1 className="mt-3 text-3xl font-bold">{preview.name}</h1>
+        <h1 className="mt-3 text-2xl font-bold sm:text-3xl">{preview.name}</h1>
         <p className="mt-1 text-sm font-bold text-[var(--text-secondary)]">
           {preview.schedule_label} · {preview.member_count} jogadores ativos
         </p>

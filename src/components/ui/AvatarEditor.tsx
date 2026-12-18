@@ -53,7 +53,7 @@ export function AvatarEditor({ value, onChange }: AvatarEditorProps) {
             key={hex}
             type="button"
             onClick={() => onChange({ ...normalized, [field]: hex })}
-            className={`h-8 w-8 rounded-xl border-2 transition-transform ${
+            className={`h-9 w-9 rounded-xl border-2 transition-transform sm:h-8 sm:w-8 ${
               normalized[field] === hex
                 ? 'scale-110 border-[var(--text-primary)] ring-2 ring-[var(--fn-sky-500)]'
                 : 'border-[var(--border-strong)]'
@@ -68,14 +68,20 @@ export function AvatarEditor({ value, onChange }: AvatarEditorProps) {
 
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-      <div className="flex flex-col items-center gap-2 rounded-2xl border-2 border-[var(--border-default)] bg-[var(--bg-subtle)] p-4">
-        <AvatarSVG config={normalized} size={96} />
-        <span className="text-xs font-extrabold text-[var(--text-muted)]">
-          Seu Personagem
-        </span>
+      <div className="sticky top-3 z-10 flex flex-row items-center gap-3 rounded-2xl border-2 border-[var(--border-default)] bg-[var(--bg-subtle)]/95 p-3 shadow-sm backdrop-blur-sm sm:static sm:flex-col sm:p-4 sm:shadow-none">
+        <AvatarSVG config={normalized} size={76} className="sm:hidden" />
+        <AvatarSVG config={normalized} size={96} className="hidden sm:block" />
+        <div className="min-w-0 sm:text-center">
+          <div className="font-display text-sm font-bold text-[var(--text-primary)] sm:hidden">
+            Prévia ao vivo
+          </div>
+          <span className="text-xs font-extrabold text-[var(--text-muted)]">
+            Seu Personagem
+          </span>
+        </div>
       </div>
 
-      <div className="flex-1 space-y-3">
+      <div className="min-w-0 flex-1 space-y-3">
         {renderSwatches('Fundo', BG_COLORS, 'bg')}
         {renderSwatches('Pele', SKIN_TONES, 'skin')}
 
@@ -123,7 +129,7 @@ export function AvatarEditor({ value, onChange }: AvatarEditorProps) {
                   key={hex}
                   type="button"
                   onClick={() => onChange(resolveHairColorSelection(normalized, hex))}
-                  className={`h-8 w-8 rounded-xl border-2 transition-transform ${
+                  className={`h-9 w-9 rounded-xl border-2 transition-transform sm:h-8 sm:w-8 ${
                     isSelected
                       ? 'scale-110 border-[var(--text-primary)] ring-2 ring-[var(--fn-sky-500)]'
                       : 'border-[var(--border-strong)]'

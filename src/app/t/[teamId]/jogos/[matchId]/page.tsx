@@ -35,15 +35,15 @@ export default async function MatchDetailPage({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-0">
           <Link
             href={`/t/${teamId}/jogos`}
             className="text-xs font-extrabold uppercase text-[var(--fn-sky-500)] hover:underline"
           >
             ← Voltar para Jogos
           </Link>
-          <h1 className="mt-1 text-3xl font-bold">
+          <h1 className="mt-1 text-2xl font-bold sm:text-3xl">
             {match.team_a_name} × {match.team_b_name}
           </h1>
           <p className="text-sm font-bold text-[var(--text-secondary)]">

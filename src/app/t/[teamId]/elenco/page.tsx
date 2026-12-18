@@ -13,7 +13,7 @@ export default async function SquadPage({
     <div className="space-y-5">
       <div>
         <span className="fn-badge fn-badge-purple">🃏 ELENCO &amp; RESENHA</span>
-        <h1 className="mt-1 text-3xl font-bold">Cartinhas, Medalhas &amp; Rivalidade</h1>
+        <h1 className="mt-1 text-2xl font-bold sm:text-3xl">Cartinhas, Medalhas &amp; Rivalidade</h1>
         <p className="text-sm font-bold text-[var(--text-secondary)]">
           Veja a evolução da galera, convide novos jogadores e compare confrontos diretos (H2H).
         </p>

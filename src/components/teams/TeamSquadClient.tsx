@@ -286,7 +286,7 @@ export function TeamSquadClient({
                       onChange={(e) =>
                         handleRoleChange(p.member.id, e.target.value as TeamRole)
                       }
-                      className="rounded-xl border-2 border-[var(--border-default)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-extrabold"
+                      className="rounded-xl border-2 border-[var(--border-default)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-base font-extrabold sm:text-xs"
                     >
                       <option value="admin">🛡️ Admin</option>
                       <option value="captain">⭐ Capitão</option>

@@ -59,7 +59,7 @@ export function AvatarSVG({ config, size = 56, className = '' }: AvatarSVGProps)
       height={size}
       viewBox="0 0 64 64"
       fill="none"
-      className={className}
+      className={`shrink-0 ${className}`.trim()}
       aria-hidden="true"
     >
       {/* Frame */}

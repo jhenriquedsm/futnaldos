@@ -174,4 +174,19 @@ describe('SumulaEditor UI', () => {
     expect(html).not.toContain('Lançar Jogador Avulso na Súmula');
     expect(html).not.toContain('Adicionar Membros do Time');
   });
+
+  it('gives the guest side toggle a full mobile row (col-span-2) so Time A/B buttons never clip at 360px', () => {
+    const html = renderToStaticMarkup(
+      <SumulaEditor
+        teamId="team-1"
+        match={makeMatch({ mode: 'racha' })}
+        profiles={[pA, pB, pAvail]}
+        attendance={[]}
+        existingStats={existingStats}
+        isManager
+      />
+    );
+
+    expect(html).toContain('col-span-2 grid grid-cols-2 rounded-xl');
+  });
 });

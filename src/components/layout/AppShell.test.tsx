@@ -67,4 +67,23 @@ describe('AppShell responsive layout', () => {
     expect(html).not.toContain('grid-cols-5');
     expect(html).not.toContain('Ver Jogos');
   });
+
+  it('uses >= 16px (text-base sm:text-sm) on mobile team switcher select to prevent iOS Safari zoom', () => {
+    const html = renderToStaticMarkup(
+      <AppShell
+        currentTeam={TEAM}
+        userTeams={[TEAM]}
+        myRole="admin"
+        myLevel={3}
+        myStreak={2}
+        myXpIntoLevel={120}
+        myXpForNextLevel={300}
+      >
+        <div>Conteúdo</div>
+      </AppShell>
+    );
+
+    const mobileHeader = html.slice(html.indexOf('<header'), html.indexOf('</header>'));
+    expect(mobileHeader).toContain('text-base sm:text-sm');
+  });
 });

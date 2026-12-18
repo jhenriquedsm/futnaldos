@@ -105,4 +105,9 @@ describe('AvatarSVG', () => {
       expect(apexY).toBeGreaterThanOrEqual(6);
     }
   });
+
+  it('applies shrink-0 so flex rows never squash the avatar beside long nicknames', () => {
+    const html = renderToStaticMarkup(<AvatarSVG size={34} />);
+    expect(html).toContain('shrink-0');
+  });
 });

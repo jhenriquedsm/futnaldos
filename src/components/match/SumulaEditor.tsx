@@ -329,7 +329,7 @@ export function SumulaEditor({
               </span>
             )}
             <AvatarSVG config={p.member.avatar} size={34} />
-            <div className="min-w-0">
+            <div className="min-w-0 flex-1">
               <div className="truncate font-display text-sm font-bold">
                 {p.member.nickname}
               </div>
@@ -670,7 +670,7 @@ export function SumulaEditor({
             </p>
           </div>
 
-          <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-2 sm:flex sm:flex-wrap sm:items-center">
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
             <input
               type="text"
               required
@@ -686,9 +686,7 @@ export function SumulaEditor({
               value={guestPosition}
               onChange={(e) => setGuestPosition(e.target.value as PlayerPosition)}
               aria-label="Posição do jogador avulso"
-              className={`fn-input !w-auto !py-2 sm:!text-sm ${
-                mode === 'racha' ? '' : 'col-span-2 !w-full sm:!w-auto'
-              }`}
+              className="fn-input col-span-2 !py-2 sm:!w-auto sm:!text-sm"
             >
               <option value="CORINGA">CORINGA</option>
               <option value="ATA">ATA</option>
@@ -699,7 +697,7 @@ export function SumulaEditor({
             </select>
 
             {mode === 'racha' && (
-              <div className="grid grid-cols-2 rounded-xl border-2 border-[var(--border-default)] bg-[var(--bg-surface)] p-0.5 sm:inline-flex">
+              <div className="col-span-2 grid grid-cols-2 rounded-xl border-2 border-[var(--border-default)] bg-[var(--bg-surface)] p-0.5 sm:inline-flex">
                 <button
                   type="button"
                   onClick={() => setGuestSide('A')}
@@ -780,9 +778,9 @@ export function SumulaEditor({
                     mode === 'racha' ? 'lg:cursor-grab lg:active:cursor-grabbing' : ''
                   }`}
                 >
-                  <div className="flex items-center gap-2 min-w-0">
+                  <div className="flex min-w-0 flex-1 items-center gap-2">
                     <AvatarSVG config={p.member.avatar} size={28} />
-                    <div className="min-w-0">
+                    <div className="min-w-0 flex-1">
                       <div className="truncate font-display text-xs font-bold">
                         {p.member.nickname}
                       </div>

@@ -181,7 +181,7 @@ export function AppShell({
               if (e.target.value === '__all__') router.push('/times');
               else router.push(`/t/${e.target.value}`);
             }}
-            className="min-w-0 flex-1 max-w-[180px] truncate rounded-xl border-2 border-[var(--border-default)] bg-[var(--bg-subtle)] px-2 py-1.5 font-display text-sm font-bold text-[var(--text-primary)]"
+            className="min-w-0 flex-1 max-w-[180px] truncate rounded-xl border-2 border-[var(--border-default)] bg-[var(--bg-subtle)] px-2 py-1 font-display text-base sm:text-sm font-bold text-[var(--text-primary)]"
           >
             {userTeams.map((t) => (
               <option key={t.id} value={t.id}>

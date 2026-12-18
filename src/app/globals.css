@@ -152,6 +152,7 @@ h1, h2, h3, h4, .font-display {
 /* ==========================================================================
    TACTILE 3D ARCADE PRIMITIVES
    ========================================================================== */
+@layer components {
 .fn-card {
   background: var(--bg-surface);
   border: 2px solid var(--border-default);
@@ -352,6 +353,7 @@ h1, h2, h3, h4, .font-display {
   color: #ffffff;
   border-color: var(--fn-sky-600);
   box-shadow: 0 3px 0 var(--fn-sky-600);
+}
 }
 
 /* Evolutive Player Card Foil Effect */

@@ -670,7 +670,7 @@ export function SumulaEditor({
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
+          <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-2 sm:flex sm:flex-wrap sm:items-center">
             <input
               type="text"
               required
@@ -686,8 +686,8 @@ export function SumulaEditor({
               value={guestPosition}
               onChange={(e) => setGuestPosition(e.target.value as PlayerPosition)}
               aria-label="Posição do jogador avulso"
-              className={`fn-input !py-2 sm:!w-auto sm:!text-sm ${
-                mode === 'racha' ? '' : 'col-span-2'
+              className={`fn-input !w-auto !py-2 sm:!text-sm ${
+                mode === 'racha' ? '' : 'col-span-2 !w-full sm:!w-auto'
               }`}
             >
               <option value="CORINGA">CORINGA</option>
@@ -703,7 +703,7 @@ export function SumulaEditor({
                 <button
                   type="button"
                   onClick={() => setGuestSide('A')}
-                  className={`rounded-lg px-2 py-1.5 font-display text-xs font-bold transition-colors sm:px-2.5 ${
+                  className={`whitespace-nowrap rounded-lg px-2 py-1.5 font-display text-xs font-bold transition-colors sm:px-2.5 ${
                     guestSide === 'A'
                       ? 'bg-[var(--fn-green-500)] text-white'
                       : 'text-[var(--text-muted)]'
@@ -714,7 +714,7 @@ export function SumulaEditor({
                 <button
                   type="button"
                   onClick={() => setGuestSide('B')}
-                  className={`rounded-lg px-2 py-1.5 font-display text-xs font-bold transition-colors sm:px-2.5 ${
+                  className={`whitespace-nowrap rounded-lg px-2 py-1.5 font-display text-xs font-bold transition-colors sm:px-2.5 ${
                     guestSide === 'B'
                       ? 'bg-[var(--fn-sky-500)] text-white'
                       : 'text-[var(--text-muted)]'

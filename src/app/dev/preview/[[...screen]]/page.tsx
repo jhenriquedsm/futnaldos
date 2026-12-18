@@ -16,6 +16,7 @@ import { ProfileEditorForm } from '@/components/profile/ProfileEditorForm';
 import { TeamsHubClient } from '@/components/teams/TeamsHubClient';
 import { TeamSquadClient } from '@/components/teams/TeamSquadClient';
 import { AvatarSVG } from '@/components/ui/AvatarSVG';
+import { ThemeToggleButton } from '@/components/ui/ThemeToggleButton';
 import {
   buildPreviewData,
   isDevPreviewAllowed,
@@ -439,9 +440,12 @@ export default async function DevPreviewPage({
     case 'times':
       body = (
         <main className="mx-auto max-w-4xl px-4 py-6 sm:py-8">
-          <header className="mb-6 flex flex-wrap items-center justify-between gap-4 sm:mb-8">
-            <div className="min-w-0">
-              <span className="fn-badge fn-badge-gold">⚽ FUTNALDOS HUB</span>
+          <header className="mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center justify-between gap-2">
+                <span className="fn-badge fn-badge-gold">⚽ FUTNALDOS HUB</span>
+                <ThemeToggleButton compact className="sm:hidden" />
+              </div>
               <h1 className="mt-1 text-2xl font-bold sm:text-3xl">
                 Fala, {data.userProfile.nickname}!
               </h1>
@@ -449,20 +453,23 @@ export default async function DevPreviewPage({
                 Escolha sua pelada, crie um novo time ou entre com código de convite.
               </p>
             </div>
-            <Link
-              href="/dev/preview/perfil"
-              className="fn-card fn-card-interactive flex w-full items-center gap-3 px-4 py-2.5 sm:w-auto"
-            >
-              <AvatarSVG config={data.userProfile.avatar_config} size={42} />
-              <div className="min-w-0">
-                <div className="truncate font-display text-sm font-bold">
-                  {data.userProfile.nickname}
+            <div className="flex items-center gap-2">
+              <Link
+                href="/dev/preview/perfil"
+                className="fn-card fn-card-interactive flex min-w-0 flex-1 items-center gap-3 px-4 py-2.5 sm:flex-initial"
+              >
+                <AvatarSVG config={data.userProfile.avatar_config} size={42} />
+                <div className="min-w-0">
+                  <div className="truncate font-display text-sm font-bold">
+                    {data.userProfile.nickname}
+                  </div>
+                  <div className="text-xs font-extrabold text-[var(--fn-sky-500)]">
+                    Editar Avatar &amp; Conta
+                  </div>
                 </div>
-                <div className="text-xs font-extrabold text-[var(--fn-sky-500)]">
-                  Editar Avatar &amp; Conta
-                </div>
-              </div>
-            </Link>
+              </Link>
+              <ThemeToggleButton compact className="hidden sm:flex" />
+            </div>
           </header>
           <TeamsHubClient
             teams={data.userTeams.map((t, i) => ({
@@ -476,7 +483,7 @@ export default async function DevPreviewPage({
     case 'perfil':
       body = (
         <main className="mx-auto max-w-2xl px-4 py-6 sm:py-8">
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+          <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0">
               <Link
                 href="/dev/preview/times"
@@ -489,6 +496,7 @@ export default async function DevPreviewPage({
                 chefenaldo@futnaldos.app
               </p>
             </div>
+            <ThemeToggleButton compact />
           </div>
           <div className="fn-card p-4 sm:p-6">
             <ProfileEditorForm profile={data.userProfile} />

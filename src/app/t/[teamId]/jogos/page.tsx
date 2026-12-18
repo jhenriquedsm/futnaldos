@@ -34,16 +34,16 @@ export default async function MatchesPage({
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
+        <div className="min-w-0">
           <span className="fn-badge fn-badge-green">⚽ PELADA HÍBRIDA</span>
-          <h1 className="mt-1 text-3xl font-bold">Jogos, Presença &amp; Sorteio</h1>
+          <h1 className="mt-1 text-2xl font-bold sm:text-3xl">Jogos, Presença &amp; Sorteio</h1>
           <p className="text-sm font-bold text-[var(--text-secondary)]">
             Acompanhe o próximo racha, sorteie times equilibrados por OVR e consulte o histórico completo.
           </p>
         </div>
 
         {isManager && (
-          <Link href={`/t/${ctx.team.id}/jogos/novo`} className="fn-btn fn-btn-primary">
+          <Link href={`/t/${ctx.team.id}/jogos/novo`} className="fn-btn fn-btn-primary w-full sm:w-auto">
             + Novo Jogo / Súmula
           </Link>
         )}
@@ -102,7 +102,7 @@ export default async function MatchesPage({
             {schedule.secondaryScheduled.map(({ match, isOverdue }) => (
               <div
                 key={match.id}
-                className={`fn-card flex flex-col justify-between gap-3 p-4 ${
+                className={`fn-card flex min-w-0 flex-col justify-between gap-3 p-4 ${
                   isOverdue ? 'border-[var(--fn-coral-500)]' : ''
                 }`}
               >

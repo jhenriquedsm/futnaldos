@@ -46,12 +46,12 @@ export function AttendanceWidget({
   };
 
   return (
-    <div className="inline-flex flex-wrap gap-1.5 rounded-2xl border-2 border-white/30 bg-black/20 p-1.5">
+    <div className="grid w-full grid-cols-3 gap-1.5 rounded-2xl border-2 border-white/30 bg-black/20 p-1.5 sm:inline-flex sm:w-auto">
       <button
         type="button"
         disabled={isPending}
         onClick={() => handleSelect('yes')}
-        className={`rounded-xl px-3.5 py-2 font-display text-xs font-bold transition-all ${
+        className={`flex min-h-[40px] items-center justify-center rounded-xl px-2.5 py-2 font-display text-xs font-bold transition-all sm:px-3.5 ${
           currentStatus === 'yes'
             ? 'bg-[var(--fn-gold-500)] text-[#3a2500] shadow-[0_2px_0_var(--fn-gold-600)]'
             : 'bg-white/15 text-white hover:bg-white/25'
@@ -63,7 +63,7 @@ export function AttendanceWidget({
         type="button"
         disabled={isPending}
         onClick={() => handleSelect('maybe')}
-        className={`rounded-xl px-3.5 py-2 font-display text-xs font-bold transition-all ${
+        className={`flex min-h-[40px] items-center justify-center rounded-xl px-2.5 py-2 font-display text-xs font-bold transition-all sm:px-3.5 ${
           currentStatus === 'maybe'
             ? 'bg-[var(--fn-sky-500)] text-white shadow-[0_2px_0_var(--fn-sky-600)]'
             : 'bg-white/15 text-white hover:bg-white/25'
@@ -75,7 +75,7 @@ export function AttendanceWidget({
         type="button"
         disabled={isPending}
         onClick={() => handleSelect('no')}
-        className={`rounded-xl px-3.5 py-2 font-display text-xs font-bold transition-all ${
+        className={`flex min-h-[40px] items-center justify-center rounded-xl px-2.5 py-2 font-display text-xs font-bold transition-all sm:px-3.5 ${
           currentStatus === 'no'
             ? 'bg-[var(--fn-coral-500)] text-white shadow-[0_2px_0_var(--fn-coral-600)]'
             : 'bg-white/15 text-white hover:bg-white/25'

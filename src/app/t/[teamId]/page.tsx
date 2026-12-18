@@ -39,7 +39,7 @@ export default async function TeamHomePage({
   return (
     <div className="space-y-6">
       {/* HERO: PRÓXIMO JOGO OU CTA PARA CRIAR */}
-      <section className="rounded-3xl border-3 border-[#2d6a00] bg-gradient-to-br from-[#22c55e] via-[#58cc02] to-[#1cb0f6] p-6 text-white shadow-[0_6px_0_#2d6a00]">
+      <section className="rounded-3xl border-3 border-[#2d6a00] bg-gradient-to-br from-[#22c55e] via-[#58cc02] to-[#1cb0f6] p-4 text-white shadow-[0_6px_0_#2d6a00] sm:p-6">
         {upcomingMatch ? (
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -59,7 +59,7 @@ export default async function TeamHomePage({
             </div>
 
             <div>
-              <h1 className="text-3xl font-bold drop-shadow-sm">
+              <h1 className="text-2xl font-bold leading-tight drop-shadow-sm sm:text-3xl">
                 {upcomingMatch.team_a_name} × {upcomingMatch.team_b_name}
               </h1>
               <p className="mt-1 text-sm font-bold opacity-95">
@@ -67,7 +67,7 @@ export default async function TeamHomePage({
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
               <AttendanceWidget
                 teamId={ctx.team.id}
                 matchId={upcomingMatch.id}
@@ -76,25 +76,25 @@ export default async function TeamHomePage({
               />
               <Link
                 href={`/t/${ctx.team.id}/jogos/${upcomingMatch.id}`}
-                className="fn-btn fn-btn-outline fn-btn-sm"
+                className="fn-btn fn-btn-outline fn-btn-sm w-full sm:w-auto"
               >
                 🎲 Ver Lista / Súmula
               </Link>
             </div>
           </div>
         ) : (
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <span className="rounded-full bg-black/20 px-3 py-1 font-mono text-xs font-bold">
+          <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+            <div className="min-w-0">
+              <span className="inline-block rounded-full bg-black/20 px-3 py-1 font-mono text-xs font-bold">
                 ⚽ {ctx.team.schedule_label}
               </span>
-              <h1 className="mt-2 text-3xl font-bold">{ctx.team.name}</h1>
+              <h1 className="mt-2 text-2xl font-bold sm:text-3xl">{ctx.team.name}</h1>
               <p className="mt-1 text-sm font-bold opacity-95">
                 Chuteira limpa demais! {isManager ? 'Agende o próximo jogo ou lance a súmula agora.' : 'Aguardando o próximo jogo ser agendado.'}
               </p>
             </div>
             {isManager && (
-              <Link href={`/t/${ctx.team.id}/jogos/novo`} className="fn-btn fn-btn-gold">
+              <Link href={`/t/${ctx.team.id}/jogos/novo`} className="fn-btn fn-btn-gold w-full sm:w-auto">
                 + Novo Jogo / Súmula
               </Link>
             )}
@@ -108,7 +108,7 @@ export default async function TeamHomePage({
           href={`/t/${ctx.team.id}/jogos#pendentes`}
           className="fn-card fn-card-interactive flex flex-wrap items-center justify-between gap-3 border-[var(--fn-coral-500)] bg-[var(--fn-coral-100)] p-4"
         >
-          <div>
+          <div className="min-w-0">
             <div className="font-display text-base font-bold text-[var(--fn-coral-text)]">
               ⚠️ {schedule.pendingOtherCount}{' '}
               {schedule.pendingOtherCount === 1
@@ -119,7 +119,7 @@ export default async function TeamHomePage({
               Feche a súmula ou exclua jogos antigos que não ocorreram.
             </p>
           </div>
-          <span className="fn-btn fn-btn-coral fn-btn-sm">Ver Pendentes →</span>
+          <span className="fn-btn fn-btn-coral fn-btn-sm w-full sm:w-auto">Ver Pendentes →</span>
         </Link>
       )}
 
@@ -129,7 +129,7 @@ export default async function TeamHomePage({
           href={`/t/${ctx.team.id}/jogos/${openVotingMatch.id}#votacao`}
           className="fn-card fn-card-interactive flex flex-wrap items-center justify-between gap-3 border-[var(--fn-gold-500)] bg-[var(--fn-gold-100)] p-4"
         >
-          <div>
+          <div className="min-w-0">
             <div className="font-display text-lg font-bold text-[var(--fn-gold-text)]">
               🗳️ Votação da Rodada Aberta!
             </div>
@@ -137,50 +137,52 @@ export default async function TeamHomePage({
               Vote anonimamente no Craque do Jogo (MVP), Garçom, Xerife e Bagre!
             </p>
           </div>
-          <span className="fn-btn fn-btn-gold fn-btn-sm">Votar Agora →</span>
+          <span className="fn-btn fn-btn-gold fn-btn-sm w-full sm:w-auto">Votar Agora →</span>
         </Link>
       )}
 
       {/* MEU RESUMO + MINHA CARTINHA */}
-      <div className="grid gap-6 lg:grid-cols-[1fr_270px]">
-        <div className="space-y-5">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_272px]">
+        <div className="min-w-0 space-y-5">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div className="fn-card p-4 text-center">
+            <div className="fn-card min-w-0 p-3.5 text-center sm:p-4">
               <div className="text-[11px] font-black uppercase text-[var(--text-muted)]">
                 Seus Gols
               </div>
-              <div className="mt-1 font-display tabular text-3xl font-bold text-[var(--fn-green-600)]">
+              <div className="mt-1 font-display tabular text-3xl font-bold text-[var(--stat-green)]">
                 {ctx.myMember.goals}
               </div>
             </div>
-            <div className="fn-card p-4 text-center">
+            <div className="fn-card min-w-0 p-3.5 text-center sm:p-4">
               <div className="text-[11px] font-black uppercase text-[var(--text-muted)]">
                 Assists
               </div>
-              <div className="mt-1 font-display tabular text-3xl font-bold text-[var(--fn-sky-600)]">
+              <div className="mt-1 font-display tabular text-3xl font-bold text-[var(--stat-sky)]">
                 {ctx.myMember.assists}
               </div>
             </div>
-            <div className="fn-card p-4 text-center">
+            <div className="fn-card min-w-0 p-3.5 text-center sm:p-4">
               <div className="text-[11px] font-black uppercase text-[var(--text-muted)]">
                 MVPs
               </div>
-              <div className="mt-1 font-display tabular text-3xl font-bold text-[var(--fn-gold-600)]">
-                {ctx.myMember.awards.mvp} 👑
+              <div className="mt-1 inline-flex items-center justify-center gap-1 font-display tabular text-3xl font-bold text-[var(--stat-gold)]">
+                <span>{ctx.myMember.awards.mvp}</span>
+                <span className="text-2xl">👑</span>
               </div>
             </div>
-            <div className="fn-card p-4 text-center">
+            <div className="fn-card min-w-0 p-3.5 text-center sm:p-4">
               <div className="text-[11px] font-black uppercase text-[var(--text-muted)]">
                 Streak
               </div>
-              <div className="mt-1 font-display tabular text-3xl font-bold text-[var(--fn-orange-500)]">
-                {ctx.myMember.currentStreak} 🔥
+              <div className="mt-1 inline-flex items-center justify-center gap-1 font-display tabular text-3xl font-bold text-[var(--stat-orange)]">
+                <span>{ctx.myMember.currentStreak}</span>
+                <span className="text-2xl">🔥</span>
               </div>
             </div>
           </div>
 
-          <div className="fn-card p-5 space-y-3">
-            <div className="flex items-center justify-between">
+          <div className="fn-card space-y-3 p-4 sm:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-lg font-bold">🪜 Sua Trilha de Ligas</h2>
               <span className="fn-badge fn-badge-purple font-mono">
                 {ctx.myMember.totalXp} XP
@@ -191,7 +193,7 @@ export default async function TeamHomePage({
 
           {lastCompleted && (
             <div className="space-y-2">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <h2 className="text-lg font-bold">⚽ Último Resultado</h2>
                 <Link
                   href={`/t/${ctx.team.id}/jogos`}
@@ -211,9 +213,12 @@ export default async function TeamHomePage({
           )}
         </div>
 
-        <div className="flex flex-col items-center gap-3">
+        <div className="min-w-0 flex flex-col items-center gap-3">
           <PlayerCard profile={ctx.myMember} teamName={ctx.team.name} />
-          <Link href={`/t/${ctx.team.id}/elenco`} className="fn-btn fn-btn-outline fn-btn-sm w-full">
+          <Link
+            href={`/t/${ctx.team.id}/elenco`}
+            className="fn-btn fn-btn-outline fn-btn-sm w-full max-w-[258px]"
+          >
             Ver Elenco &amp; Conquistas
           </Link>
         </div>

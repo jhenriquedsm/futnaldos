@@ -70,7 +70,7 @@ export function TeamsHubClient({ teams }: { teams: TeamWithRole[] }) {
       {/* LISTA DE TIMES */}
       {teams.length > 0 && (
         <section>
-          <div className="mb-3 flex items-center justify-between">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-xl font-bold">Suas Peladas ({teams.length})</h2>
             <button
               type="button"
@@ -85,7 +85,7 @@ export function TeamsHubClient({ teams }: { teams: TeamWithRole[] }) {
               <Link
                 key={team.id}
                 href={`/t/${team.id}`}
-                className="fn-card fn-card-interactive flex items-center gap-4 p-5"
+                className="fn-card fn-card-interactive flex min-w-0 items-center gap-3.5 p-4 sm:gap-4 sm:p-5"
               >
                 <CrestSVG config={team.crest_config} size={58} />
                 <div className="min-w-0 flex-1">
@@ -141,7 +141,7 @@ export function TeamsHubClient({ teams }: { teams: TeamWithRole[] }) {
 
       {/* CRIAR NOVO TIME */}
       {showCreate && (
-        <section className="fn-card p-6">
+        <section className="fn-card p-4 sm:p-6">
           <span className="fn-badge fn-badge-green">🛡️ NOVO GRUPO / TIME</span>
           <h2 className="mt-2 text-2xl font-bold">Criar Sua Pelada no FutNaldos</h2>
           <p className="mt-1 text-sm font-bold text-[var(--text-secondary)]">

@@ -56,6 +56,23 @@ export function AppShell({
 
   const xpPct = Math.min(100, Math.round((myXpIntoLevel / myXpForNextLevel) * 100));
 
+  const renderBottomTab = (item: (typeof navItems)[number]) => {
+    const Icon = item.icon;
+    const active = isActive(item.href, item.exact);
+    return (
+      <Link
+        key={item.href}
+        href={item.href}
+        className={`flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl py-1 font-display text-[11px] font-bold transition-colors ${
+          active ? 'text-[var(--fn-green-500)]' : 'text-[var(--text-muted)]'
+        }`}
+      >
+        <Icon className="h-5 w-5 shrink-0" />
+        <span className="truncate">{item.label}</span>
+      </Link>
+    );
+  };
+
   return (
     <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       {/* DESKTOP SIDEBAR */}
@@ -63,7 +80,7 @@ export function AppShell({
         <div className="mb-4 flex items-center gap-3 border-b-2 border-[var(--border-default)] pb-4">
           <CrestSVG config={currentTeam.crest_config} size={44} />
           <div className="min-w-0 flex-1">
-            <div className="font-display text-lg font-bold leading-tight truncate">
+            <div className="truncate font-display text-lg font-bold leading-tight">
               FutNaldos
             </div>
             <select
@@ -99,8 +116,8 @@ export function AppShell({
                     : 'border-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]'
                 }`}
               >
-                <Icon className="h-5 w-5" />
-                {item.label}
+                <Icon className="h-5 w-5 shrink-0" />
+                <span className="truncate">{item.label}</span>
               </Link>
             );
           })}
@@ -118,7 +135,7 @@ export function AppShell({
 
         <div className="mt-auto space-y-3 pt-4">
           <div className="rounded-2xl border-2 border-[var(--fn-orange-500)] bg-[var(--fn-orange-100)] p-3">
-            <div className="flex items-center justify-between text-xs font-extrabold">
+            <div className="flex items-center justify-between gap-2 text-xs font-extrabold">
               <span className="font-display text-sm">🔥 {myStreak} seg.</span>
               <span className="fn-badge fn-badge-gold text-[10px]">NV {myLevel}</span>
             </div>
@@ -126,7 +143,8 @@ export function AppShell({
               <div className="xp-fill" style={{ width: `${xpPct}%` }} />
             </div>
             <div className="mt-1 text-[11px] font-extrabold text-[var(--text-secondary)]">
-              {myXpIntoLevel} / {myXpForNextLevel} XP · {myStreak >= 3 ? '+20% Bônus ON' : 'Jogue 3x p/ bônus'}
+              {myXpIntoLevel} / {myXpForNextLevel} XP ·{' '}
+              {myStreak >= 3 ? '+20% Bônus ON' : 'Jogue 3x p/ bônus'}
             </div>
           </div>
 
@@ -142,8 +160,9 @@ export function AppShell({
             </button>
             <Link
               href="/perfil"
-              className="fn-btn fn-btn-outline fn-btn-sm"
+              className="fn-btn fn-btn-outline fn-btn-sm shrink-0"
               title="Meu Perfil"
+              aria-label="Meu Perfil"
             >
               <UserCircle2 className="h-4 w-4" />
             </Link>
@@ -152,9 +171,9 @@ export function AppShell({
       </aside>
 
       {/* MOBILE TOP HEADER */}
-      <header className="sticky top-0 z-30 flex items-center justify-between border-b-2 border-[var(--border-default)] bg-[var(--bg-surface)] px-3.5 py-2.5 lg:hidden">
-        <div className="flex items-center gap-2 min-w-0">
-          <CrestSVG config={currentTeam.crest_config} size={34} />
+      <header className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b-2 border-[var(--border-default)] bg-[var(--bg-surface)]/95 px-3 py-2 backdrop-blur-md lg:hidden">
+        <div className="flex min-w-0 flex-1 items-center gap-2">
+          <CrestSVG config={currentTeam.crest_config} size={32} />
           <select
             aria-label="Trocar de time"
             value={currentTeam.id}
@@ -162,7 +181,7 @@ export function AppShell({
               if (e.target.value === '__all__') router.push('/times');
               else router.push(`/t/${e.target.value}`);
             }}
-            className="max-w-[160px] truncate rounded-xl border-2 border-[var(--border-default)] bg-[var(--bg-subtle)] px-2 py-1 font-display text-sm font-bold"
+            className="min-w-0 flex-1 max-w-[180px] truncate rounded-xl border-2 border-[var(--border-default)] bg-[var(--bg-subtle)] px-2 py-1.5 font-display text-sm font-bold text-[var(--text-primary)]"
           >
             {userTeams.map((t) => (
               <option key={t.id} value={t.id}>
@@ -173,25 +192,25 @@ export function AppShell({
           </select>
         </div>
 
-        <div className="flex items-center gap-1.5">
-          <span className="fn-badge fn-badge-gold !px-2 !py-1 !text-[11px]">
+        <div className="flex shrink-0 items-center gap-1.5">
+          <span className="fn-badge fn-badge-gold tabular !px-2 !py-1 !text-[11px]">
             🔥 {myStreak}
           </span>
-          <span className="fn-badge fn-badge-green !px-2 !py-1 !text-[11px]">
+          <span className="fn-badge fn-badge-green tabular !px-2 !py-1 !text-[11px]">
             NV {myLevel}
           </span>
           <button
             type="button"
             onClick={toggleTheme}
             aria-label="Alternar tema"
-            className="rounded-xl border-2 border-[var(--border-default)] bg-[var(--bg-subtle)] p-1.5"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-2 border-[var(--border-default)] bg-[var(--bg-subtle)]"
           >
             {theme === 'dark' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
           </button>
           <Link
             href="/perfil"
             aria-label="Perfil"
-            className="rounded-xl border-2 border-[var(--border-default)] bg-[var(--bg-subtle)] p-1.5"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-2 border-[var(--border-default)] bg-[var(--bg-subtle)]"
           >
             <UserCircle2 className="h-4 w-4" />
           </Link>
@@ -199,57 +218,37 @@ export function AppShell({
       </header>
 
       {/* MAIN WORKSPACE */}
-      <main className="mx-auto max-w-5xl px-4 pb-28 pt-5 lg:ml-68 lg:px-8 lg:pb-14 lg:pt-8">
-        {children}
-      </main>
+      <div className="lg:pl-68">
+        <main className="mx-auto w-full max-w-5xl min-w-0 px-3.5 pb-28 pt-4 sm:px-6 lg:px-8 lg:pb-14 lg:pt-8">
+          {children}
+        </main>
+      </div>
 
-      {/* MOBILE BOTTOM TAB BAR + CENTER 3D FAB */}
-      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 items-center border-t-2 border-[var(--border-default)] bg-[var(--bg-surface)] px-2 pb-2 pt-1.5 lg:hidden">
-        <Link
-          href={base}
-          className={`flex flex-col items-center gap-0.5 py-1 font-display text-[11px] font-bold ${
-            isActive(base, true) ? 'text-[var(--fn-green-500)]' : 'text-[var(--text-muted)]'
-          }`}
-        >
-          <Home className="h-5 w-5" />
-          Início
-        </Link>
-        <Link
-          href={`${base}/rankings`}
-          className={`flex flex-col items-center gap-0.5 py-1 font-display text-[11px] font-bold ${
-            isActive(`${base}/rankings`, false) ? 'text-[var(--fn-green-500)]' : 'text-[var(--text-muted)]'
-          }`}
-        >
-          <Trophy className="h-5 w-5" />
-          Rankings
-        </Link>
-        <div className="flex justify-center">
-          <Link
-            href={isManager ? `${base}/jogos/novo` : `${base}/jogos`}
-            aria-label={isManager ? 'Novo Jogo ou Súmula' : 'Ver Jogos'}
-            className="-mt-6 flex h-13 w-13 items-center justify-center rounded-2xl border-2 border-[var(--fn-green-600)] bg-[var(--fn-green-500)] text-white shadow-[0_4px_0_var(--fn-green-600)] active:translate-y-[2px]"
-          >
-            <Plus className="h-7 w-7" />
-          </Link>
-        </div>
-        <Link
-          href={`${base}/elenco`}
-          className={`flex flex-col items-center gap-0.5 py-1 font-display text-[11px] font-bold ${
-            isActive(`${base}/elenco`, false) ? 'text-[var(--fn-green-500)]' : 'text-[var(--text-muted)]'
-          }`}
-        >
-          <Users className="h-5 w-5" />
-          Elenco
-        </Link>
-        <Link
-          href={`${base}/jogos`}
-          className={`flex flex-col items-center gap-0.5 py-1 font-display text-[11px] font-bold ${
-            isActive(`${base}/jogos`, false) ? 'text-[var(--fn-green-500)]' : 'text-[var(--text-muted)]'
-          }`}
-        >
-          <CalendarDays className="h-5 w-5" />
-          Jogos
-        </Link>
+      {/* MOBILE BOTTOM TAB BAR */}
+      <nav
+        aria-label="Navegação principal"
+        className={`fixed inset-x-0 bottom-0 z-40 grid ${
+          isManager ? 'grid-cols-5' : 'grid-cols-4'
+        } items-end border-t-2 border-[var(--border-default)] bg-[var(--bg-surface)]/95 px-1.5 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-md lg:hidden`}
+      >
+        {renderBottomTab(navItems[0])}
+        {renderBottomTab(navItems[1])}
+        {isManager && (
+          <div className="flex flex-col items-center justify-end">
+            <Link
+              href={`${base}/jogos/novo`}
+              aria-label="Novo Jogo ou Súmula"
+              className="-mt-5 flex h-12 w-12 items-center justify-center rounded-2xl border-2 border-[var(--fn-green-600)] bg-[var(--fn-green-500)] text-white shadow-[0_4px_0_var(--fn-green-600)] active:translate-y-[2px]"
+            >
+              <Plus className="h-6 w-6" />
+            </Link>
+            <span className="mt-0.5 font-display text-[10px] font-bold text-[var(--fn-green-text)]">
+              Novo
+            </span>
+          </div>
+        )}
+        {renderBottomTab(navItems[2])}
+        {renderBottomTab(navItems[3])}
       </nav>
     </div>
   );
